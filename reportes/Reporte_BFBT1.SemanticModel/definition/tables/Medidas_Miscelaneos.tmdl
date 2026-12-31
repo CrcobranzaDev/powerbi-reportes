@@ -1,0 +1,24 @@
+table Medidas_Miscelaneos
+	lineageTag: 03531577-74b6-4410-b7f0-bbacafec79bc
+
+	measure Fecha_Ultimo_Gestion = "Gestiones hasta: "&MAX(Fotogestion_General_SP[call_date])
+		lineageTag: e27a26f3-2bdc-48d9-b8a5-e450ba0ea33c
+
+	measure Fecha_Ultimo_Contencion = "Contención hasta: "&MAX(Pagos_General_SP[dFECHA_PAGO])
+		lineageTag: 7bfcb692-8a9a-42e0-9168-5b6814319dc2
+
+	measure Fecha_Ult_Ges_Cont = [Fecha_Ultimo_Gestion]&" - "&[Fecha_Ultimo_Contencion]
+		lineageTag: 08bbcaa3-4b90-4065-89a4-25af710d70f6
+
+	partition Medidas_Miscelaneos = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

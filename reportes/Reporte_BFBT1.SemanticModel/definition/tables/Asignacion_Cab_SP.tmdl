@@ -1,0 +1,260 @@
+table Asignacion_Cab_SP
+	lineageTag: 1a21d5e5-87f0-4bd8-a73f-53cef34fdd7e
+
+	refreshPolicy
+		policyType: basic
+		rollingWindowGranularity: month
+		rollingWindowPeriods: 4
+		incrementalGranularity: month
+		incrementalPeriods: 3
+		sourceExpression =
+			let
+			    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_ASIGNACION_CABECERA_BFBTRAMOS_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"]),
+			    #"Filtrado Rango Exacto" = Table.SelectRows(Origen, each [dFEC_PERIODO] >= RangeStart and [dFEC_PERIODO] < RangeEnd),
+			    #"Added Custom" = Table.AddColumn(#"Filtrado Rango Exacto", "ID_ASIGRESUMEN_PQ", each Text.Combine(
+			    {
+			        if [cPERIODO] = null then "" else Text.From([cPERIODO]),
+			        if [campaign_id] = null then "" else Text.From([campaign_id]),
+			        if [RANGO_CAPITAL] = null then "" else Text.From([RANGO_CAPITAL]),
+			        if [RANGO_MORA] = null then "" else Text.From([RANGO_MORA]),
+			        if [cTIP_PRODUCTO] = null then "" else Text.From([cTIP_PRODUCTO]),
+			        if [cTIP_RIESGO] = null then "" else Text.From([cTIP_RIESGO]),
+			        if [cNOM_PRODUCTO] = null then "" else Text.From([cNOM_PRODUCTO]),
+			       if [DIAVENC] = null then "" else Text.From([DIAVENC]),
+			        if [cTRAMO] = null then "" else Text.From([cTRAMO]),
+			        if [ASIGNADO] = null then "" else Text.From([ASIGNADO]),
+			        if [cCOR_CLIENTE] = null then "" else Text.From([cCOR_CLIENTE])
+			    },
+			    "-"
+			)),
+			    #"Removed Duplicates" = Table.Distinct(#"Added Custom", {"ID_ASIGRESUMEN_PQ"}),
+			    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates", {"ID_ASIGRESUMEN_PQ"})
+			in
+			    #"Removed Duplicates1"
+
+	column CANT_DNI
+		dataType: int64
+		formatString: 0
+		lineageTag: ad520f7d-04e4-4152-81e9-2e66fc69718d
+		summarizeBy: sum
+		sourceColumn: CANT_DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANT_CTA
+		dataType: int64
+		formatString: 0
+		lineageTag: 4118a464-0879-47de-af93-c0acf26424cd
+		summarizeBy: sum
+		sourceColumn: CANT_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PART_DNI
+		dataType: int64
+		formatString: 0
+		lineageTag: be0978b1-7ada-42b4-9a51-76292654c0e1
+		summarizeBy: sum
+		sourceColumn: PART_DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column PART_CTA
+		dataType: int64
+		formatString: 0
+		lineageTag: cde5364c-0fb9-41df-a369-d6bf59601780
+		summarizeBy: sum
+		sourceColumn: PART_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PART_CAP
+		dataType: double
+		lineageTag: 9483c0ce-30a7-472c-8841-51a50e3b89d3
+		summarizeBy: sum
+		sourceColumn: PART_CAP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PART_MIN_FACT
+		dataType: double
+		lineageTag: 9cc707bf-3d65-47bb-85bf-fa93733d760f
+		summarizeBy: sum
+		sourceColumn: PART_MIN_FACT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Total_Capital
+		dataType: double
+		lineageTag: 3549ab09-c4fa-4419-90b9-1b06760ceecd
+		summarizeBy: sum
+		sourceColumn: Total_Capital
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERO
+		dataType: double
+		lineageTag: a554cd6f-a5f8-4f27-a991-5421fff75911
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cPERIODO
+		dataType: string
+		lineageTag: af49589e-5314-49b8-a0b0-79b72d5a73b2
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column peri_n
+		dataType: int64
+		formatString: 0
+		lineageTag: dabe8ee4-3b98-4275-ba06-07e717d9883f
+		summarizeBy: sum
+		sourceColumn: peri_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 7b8fb6ca-96f8-4863-a452-f7932bcd9895
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_PRODUCTO
+		dataType: string
+		lineageTag: 5ebb8191-824d-4f76-bdeb-32d6d4dfd72e
+		summarizeBy: none
+		sourceColumn: cNOM_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: a6e11c82-d469-4fee-940e-ec32cb3efee9
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cCOR_CLIENTE
+		dataType: string
+		lineageTag: df1f25b6-825a-40ac-a5d2-660b23853262
+		summarizeBy: none
+		sourceColumn: cCOR_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_CAPITAL
+		dataType: string
+		lineageTag: 7ea9e55a-0d3a-4edc-9507-fd7f66ec0a55
+		summarizeBy: none
+		sourceColumn: RANGO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_MORA
+		dataType: string
+		lineageTag: 7c591472-a325-44f0-8b70-3e5dc36e4bfc
+		summarizeBy: none
+		sourceColumn: RANGO_MORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_RIESGO
+		dataType: string
+		lineageTag: 5c5b2cdf-55c6-46d2-89ba-b0f825256aaf
+		summarizeBy: none
+		sourceColumn: cTIP_RIESGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: c6a1ef0b-7416-4d74-a324-c053acd31b21
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASIGNADO
+		dataType: string
+		lineageTag: 743eff32-39fc-463c-9d78-a5d08caac20c
+		summarizeBy: none
+		sourceColumn: ASIGNADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAVENC
+		dataType: string
+		lineageTag: 8792f9b4-499f-4b73-a3bd-f72cb40a38e0
+		summarizeBy: none
+		sourceColumn: DIAVENC
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFEC_PERIODO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3d7594ff-351c-40ca-b5fa-0bf6c08d4a2b
+		summarizeBy: none
+		sourceColumn: dFEC_PERIODO
+
+		variation Variación
+			isDefault
+			relationship: 62f5e5a0-8a1c-4452-9768-4198a1ea782a
+			defaultHierarchy: LocalDateTable_0fef46a1-d9d9-47e0-b6a4-82b71654ed47.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGRESUMEN
+		dataType: string
+		lineageTag: 955e66f6-4f7f-4e1c-8e3c-c78fad6f5197
+		summarizeBy: none
+		sourceColumn: ID_ASIGRESUMEN_PQ
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab_SP = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_ASIGNACION_CABECERA_BFBTRAMOS_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"]),
+				    #"Filtrado Rango Exacto" = Table.SelectRows(Origen, each [dFEC_PERIODO] >= RangeStart and [dFEC_PERIODO] < RangeEnd),
+				    #"Added Custom" = Table.AddColumn(#"Filtrado Rango Exacto", "ID_ASIGRESUMEN_PQ", each Text.Combine(
+				    {
+				        if [cPERIODO] = null then "" else Text.From([cPERIODO]),
+				        if [campaign_id] = null then "" else Text.From([campaign_id]),
+				        if [RANGO_CAPITAL] = null then "" else Text.From([RANGO_CAPITAL]),
+				        if [RANGO_MORA] = null then "" else Text.From([RANGO_MORA]),
+				        if [cTIP_PRODUCTO] = null then "" else Text.From([cTIP_PRODUCTO]),
+				        if [cTIP_RIESGO] = null then "" else Text.From([cTIP_RIESGO]),
+				        if [cNOM_PRODUCTO] = null then "" else Text.From([cNOM_PRODUCTO]),
+				       if [DIAVENC] = null then "" else Text.From([DIAVENC]),
+				        if [cTRAMO] = null then "" else Text.From([cTRAMO]),
+				        if [ASIGNADO] = null then "" else Text.From([ASIGNADO]),
+				        if [cCOR_CLIENTE] = null then "" else Text.From([cCOR_CLIENTE])
+				    },
+				    "-"
+				)),
+				    #"Removed Duplicates" = Table.Distinct(#"Added Custom", {"ID_ASIGRESUMEN_PQ"}),
+				    #"Removed Duplicates1" = Table.Distinct(#"Removed Duplicates", {"ID_ASIGRESUMEN_PQ"})
+				in
+				    #"Removed Duplicates1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,961 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "ANALISIS DE PAGO - ACTUAL",
+  "name": "Bookmark91a5c64267b7e68c4271",
+  "options": {
+    "targetVisualNames": [
+      "d079a17a58cd847c1869",
+      "fec447b5771fd1e21309",
+      "8e6af83290c83a67893b",
+      "45db78e8d8a2d6d80a20",
+      "40960697219da23efa91",
+      "e6952bca3f94f0bd5b18",
+      "8a77c6f0c5a13883c673",
+      "96b80359f405665bb2bc",
+      "70865cc02c584c9011c9",
+      "e33e026692a932a031f9",
+      "5d4a8b4bd2b6c359889f",
+      "5a86f8dbd81b54289c0c",
+      "2273119246ab54200586",
+      "fc56e1e150bf955b46d9",
+      "3c943ac5793b031a1319",
+      "8a09a8dd2eafaa9aac2e",
+      "c13c8ba7b6e80a4f569f",
+      "bffc751375de18382259",
+      "d2f2e7a234fd670f1a74",
+      "220712c8be478b2b849d"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection0a732cade8185cadb3e0",
+    "sections": {
+      "ReportSection0a732cade8185cadb3e0": {
+        "visualContainers": {
+          "d079a17a58cd847c1869": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "fec447b5771fd1e21309": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "e33e026692a932a031f9": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "5d4a8b4bd2b6c359889f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a50e24c807dc10d7e0ac",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Miscelaneos"
+                        }
+                      },
+                      "Property": "Fecha_Ult_Ges_Cont"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "5a86f8dbd81b54289c0c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "eccafb9ec2386a358c50",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ae5c562ae1094982ba02",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1b4be268e03470ee9068",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "baca4d5f82b5d08a3e90",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c4743ca0383502c60a16",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "30039176e9169052d045",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2273119246ab54200586": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a7fb3e61263a9996917a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f564b7942b63c884aa07",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "48f23199c3dc6bb73a21",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f4e26f9e8c620a075b70",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cce1cc1506230731714c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "275c0a4226bdb2140c46",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "fc56e1e150bf955b46d9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9dc59170731966d00c39",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f067afc5b1dd096eb550",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8566c522ed567e2265bb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "13c703dadd0188b3401c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2833f27ba0eededd050a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2f67f3b320d04eae82cc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3c943ac5793b031a1319": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "758ec0cdbb683455aba3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a394b2bb022923940bd3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f042bc6011481d01b418",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "de55ac180e7c7d1d7d1e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "383c9b515960eae79443",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8a09a8dd2eafaa9aac2e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0b070d077c73d664c953",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a06161e95a5bc8e88d03",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bece0a507160b7b2a867",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "16f96d1bb78ad32225c9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "RANGO_DIAVENC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e3ff985601005231aa00",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "RANGO_DIAVENC"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "RANGO_DIAVENC"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c13c8ba7b6e80a4f569f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c7d4ff16734e3db6d620",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c162cc50d889e7036991",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e9f09b5ab49add09097e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "771a60143c3cd84b008b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4fabe60950524ea6ce24",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "bffc751375de18382259": {
+            "singleVisual": {
+              "visualType": "bookmarkNavigator",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

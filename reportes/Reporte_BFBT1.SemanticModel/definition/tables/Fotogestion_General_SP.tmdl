@@ -1,0 +1,300 @@
+table Fotogestion_General_SP
+	lineageTag: f4e54da4-2014-49f4-8bef-3c444eeaaff2
+
+	refreshPolicy
+		policyType: basic
+		rollingWindowGranularity: month
+		rollingWindowPeriods: 4
+		incrementalGranularity: month
+		incrementalPeriods: 3
+		sourceExpression = ```
+			let
+			    Source = Sql.Database(
+			        "192.168.1.15", 
+			        "BD_CR_MAESTRA", 
+			        [Query="EXEC dbo.SP_PBI_FOTOGESTION_DET_BFB_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"]
+			    ),
+			    #"Changed Type" = Table.TransformColumnTypes(Source, {{"FEC_GESTION", type date}})
+			in
+			    #"Changed Type"
+			```
+
+	column PERIODO
+		dataType: string
+		lineageTag: 80642378-60ca-405a-bd20-530f6c252057
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: a73aa39a-ec9a-4284-95fc-217ace863196
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DNI
+		dataType: string
+		lineageTag: 413cdcc4-d198-4a72-a645-6d26a142c20f
+		summarizeBy: none
+		sourceColumn: DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: 9744d8cd-03b6-4df8-9c72-b23b725a530f
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: dab03366-b490-4572-b4d5-2dbbd74b0ce4
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column HOR_GESTION
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 39281bbf-1e86-465c-8909-e2b7dbf4019c
+		summarizeBy: none
+		sourceColumn: HOR_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column status
+		dataType: string
+		lineageTag: 813be593-f6fc-45ef-884f-f0f7f1343641
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA_PDP
+		dataType: string
+		lineageTag: e873c59f-cc34-4832-a558-2684cd35add0
+		summarizeBy: none
+		sourceColumn: FECHA_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_PDP
+		dataType: string
+		lineageTag: 1ef23bd6-bc4f-407b-b94c-d220c081ff7b
+		summarizeBy: none
+		sourceColumn: MONTO_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 42284bef-6b30-4fbf-8519-611368939945
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column call_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de045652-656b-427e-8376-f44515aef662
+		summarizeBy: none
+		sourceColumn: call_date
+
+		variation Variación
+			isDefault
+			relationship: 72165620-e7fb-4e42-8351-d38088d743dc
+			defaultHierarchy: LocalDateTable_0e2297cd-f417-43de-8967-3ef66c9b7406.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD
+		dataType: int64
+		formatString: 0
+		lineageTag: 77dfde67-f6d4-4a1c-85ba-2c83834e2fbf
+		summarizeBy: sum
+		sourceColumn: CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: 4be5fffd-215c-47cf-a38d-05cc1ba28619
+		summarizeBy: sum
+		sourceColumn: PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CI
+		dataType: int64
+		formatString: 0
+		lineageTag: f340664c-551c-4c05-8d4e-539c2be82103
+		summarizeBy: sum
+		sourceColumn: CI
+
+		annotation SummarizationSetBy = Automatic
+
+	column NC
+		dataType: string
+		lineageTag: cf5a182a-1619-49f6-b813-7ddae3d66fe4
+		summarizeBy: none
+		sourceColumn: NC
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOC
+		dataType: string
+		lineageTag: 4d3db6bb-963f-49ee-af22-32fdb7366366
+		summarizeBy: none
+		sourceColumn: NOC
+
+		annotation SummarizationSetBy = Automatic
+
+	column IL
+		dataType: string
+		lineageTag: c6f52373-9841-4342-a018-ea500f214ae0
+		summarizeBy: none
+		sourceColumn: IL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TGESTHUMAN
+		dataType: int64
+		formatString: 0
+		lineageTag: b5088769-df0e-4d17-ab9b-dbce18c83945
+		summarizeBy: sum
+		sourceColumn: TGESTHUMAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TGESTION
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b4b9e04-1918-4fa9-aa40-dea765f09b0f
+		summarizeBy: sum
+		sourceColumn: TGESTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column herramienta
+		dataType: string
+		lineageTag: 52557768-64af-4fae-985b-b15e04fa0d2a
+		summarizeBy: none
+		sourceColumn: herramienta
+
+		annotation SummarizationSetBy = Automatic
+
+	column G_COBER
+		dataType: int64
+		formatString: 0
+		lineageTag: 533984c4-9d9b-4b81-973c-865bea323401
+		summarizeBy: sum
+		sourceColumn: G_COBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column G_CD
+		dataType: int64
+		formatString: 0
+		lineageTag: 13e6cd67-efb0-4655-a351-8aa194c2de72
+		summarizeBy: sum
+		sourceColumn: G_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column G_CI
+		dataType: int64
+		formatString: 0
+		lineageTag: 568166e0-cc32-46be-9a28-e9fa1de5e433
+		summarizeBy: sum
+		sourceColumn: G_CI
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_CD
+		dataType: int64
+		formatString: 0
+		lineageTag: c0a2afe5-405e-4379-ac4a-040470e24fba
+		summarizeBy: sum
+		sourceColumn: Total_CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFEC_PERIODO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e973cdad-00ec-4a0d-9953-efe0492932ff
+		summarizeBy: none
+		sourceColumn: dFEC_PERIODO
+
+		variation Variación
+			isDefault
+			relationship: df1cb3a4-3c18-49e9-ac42-13c7077a16ab
+			defaultHierarchy: LocalDateTable_ae7c72f1-9912-4151-a395-68c4d462bc75.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CONTACTABILIDAD = Fotogestion_General_SP[CD]+Fotogestion_General_SP[CI]
+		formatString: 0
+		lineageTag: 16646b0c-dc7c-4878-89d2-1b3947aafe30
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_N = DAY(Fotogestion_General_SP[FEC_GESTION])
+		formatString: 0
+		lineageTag: 902dafd1-593d-4e92-843f-d86b2ae287ce
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_semana = FORMAT(Fotogestion_General_SP[FEC_GESTION],"DDDD")
+		lineageTag: 46d824c7-3c5a-4083-809b-05868db3bbd8
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT = FORMAT(Fotogestion_General_SP[FEC_GESTION],"DD")
+		lineageTag: dabf8e0f-9c94-45d3-bb84-5759bf91020e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGESTION = Fotogestion_General_SP[PERIODO]&"-"&Fotogestion_General_SP[DNI]
+		lineageTag: 2b5398b8-e53c-4260-b16b-f683b0249a5c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_General_SP = m
+		mode: import
+		source = ```
+				let
+				    Source = Sql.Database(
+				        "192.168.1.15", 
+				        "BD_CR_MAESTRA", 
+				        [Query="EXEC dbo.SP_PBI_FOTOGESTION_DET_BFB_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"]
+				    ),
+				    #"Changed Type" = Table.TransformColumnTypes(Source, {{"FEC_GESTION", type date}})
+				in
+				    #"Changed Type"
+				```
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

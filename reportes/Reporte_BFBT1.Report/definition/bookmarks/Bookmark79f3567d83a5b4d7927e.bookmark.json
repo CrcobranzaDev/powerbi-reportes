@@ -1,0 +1,4761 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.3.0/schema.json",
+  "displayName": "RANGO CAPITAL",
+  "name": "Bookmark79f3567d83a5b4d7927e",
+  "options": {
+    "targetVisualNames": [
+      "9ee10deb5f4708190a23",
+      "8f27c9a4afac9fe210ee",
+      "4ad0094621d868cbd1a1",
+      "78f5ff19f459a7c8beb6",
+      "faa69a07f05eface3053",
+      "e71af2f3b12929566d1e",
+      "1bc2270c97a0cd760c26",
+      "33c6b5b60c47fee92786",
+      "6c994b0e866d8ddefa23",
+      "24ecf9af6f77e22d25d2",
+      "fca91f5f6edb9030b4b1",
+      "37e2c16622c142241eb9",
+      "6a0ab62b707624a0004e",
+      "d3e7e030a98671ef0c25",
+      "3806ea195d39ffafd49d",
+      "bc37bd12f2a54d0f85ba",
+      "94629ba6318dbb08369f",
+      "d139c4558f663657d05b",
+      "38d65dc9dc4a6d7041f0",
+      "0cba4b577ddf9a91e186",
+      "d94a514a3d9a8f83cb56",
+      "26a7322cac791f96cd7a"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSection3bd80e297b37a1842c14",
+    "sections": {
+      "ReportSection3bd80e297b37a1842c14": {
+        "visualContainers": {
+          "9ee10deb5f4708190a23": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "8f27c9a4afac9fe210ee": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "24ecf9af6f77e22d25d2": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "fca91f5f6edb9030b4b1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "68242259b987016259e7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Miscelaneos"
+                        }
+                      },
+                      "Property": "Fecha_Ult_Ges_Cont"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "37e2c16622c142241eb9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f21a6b07e8c374e350c9",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e6ba8f75d4ee33035594",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "62eac87fd0000c710c1a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Cuentas_Unicas"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Cuentas_Unicas"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2cdde6f6642c02a700ba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Cuentas_Unicas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7c0a3fe2c9540230ade0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1ffae0b00210ce8741b9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c75d7e1801e0a3cc94d3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_CAPITAL"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_CAPITAL"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2ac8bf18469e89b6a000",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_CAPITAL"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7b8802fd620027408808",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d5c12892eabb5b32ed06",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_VENCIDO_PEN"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_VENCIDO_PEN"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dd363e005a700113c0b4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_VENCIDO_PEN"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "645bcc426d10beb70dc4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0652d13a15dc2936208c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bd36bbc89951166c71b9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d369fe644a379d065018",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ebd89653410222275480",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3184ab9de9765edacb5c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "633bd119410ba33e0604",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e41ee7c6e2c75288131c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Efectividad"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.cTRAMO"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6a0ab62b707624a0004e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "924e3804083340d0a766",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1af2eb5043b7d90a8ded",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "34d04998c2a00500d2b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d45cdd7b05e0183480b5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ba461700e1e82b6ea9e0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_TGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5223dee2c51010a0b2db",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "02ae86389e46be78eae3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_HGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1610236e3ae1700d1072",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bef1c47139d3c14b853b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7a06969e090087bb3677",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5c8d657f1d08566002c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "56de59a55201d058cba0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "debe93d41c7d678ac062",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4108c7c287d009deeca0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c052e93f3e5d62692090",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Tot"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f77aba0340376601a04e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d6b22670a3044523d865",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ee4882f25089d4027d2b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "15fc41aa509e3d0965c6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2737efc06cdec716c300",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.cTRAMO"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3806ea195d39ffafd49d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b7e5df7024c0b0628401",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "98776740b118b076086b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Cuentas_Unicas"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Cuentas_Unicas"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2df963c5622804a39842",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Cuentas_Unicas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "206653a544cd08a2a023",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "21b992870001bc0b7b70",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5cb74dfde990baa4e45a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_CAPITAL"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_CAPITAL"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "15b9e0f2702d214371bd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_CAPITAL"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ad17c25aad100214ee06",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f47f2cdeb310aa01e001",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_VENCIDO_PEN"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_VENCIDO_PEN"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ef6efe5635473960033b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_VENCIDO_PEN"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4365c5198b7000cbe45c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0a9ea17f677a05b64e20",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f29327bf2dbc883078e1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d3f4ad29d40ba407a507",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1fba20998e91281eada3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "edcee7701e78b958ceb5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a4ff5fb605ed145cc249",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3acd06b08d74daebb624",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Efectividad"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b9069d0928880c54b84e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.SEG_RG_CUOTA"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "bc37bd12f2a54d0f85ba": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d46167cfdb5094b13188",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2b4a668013ceb569032a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bfaad803c403087193ea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "920410506e5ea8329c01",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_TGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1011393b3224eae1e77c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d90e8b3a3e076120c37c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_HGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6de57ddf2b1d84a4ea89",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2f6c3cf303bb0201ddec",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "baf6e31a1bda6e227bdd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b0fe780da0d42050c136",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ac091086227b67c67457",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1ad51fe32a1312c5274d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7f9846549671bbd8ab00",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9a7e22b17ed86ea0a25d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Tot"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "007bd96d591068318a01",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cd373f5e38e98180092c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8e25f6360d267dd3a575",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "faa2de09e30346176384",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "90c87a449e6d520864bd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d200c794b52074d38d16",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CUOTA"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.SEG_RG_CUOTA"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "94629ba6318dbb08369f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5e522a6d3167c516c103",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ad8a3506de66cd6ba656",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Cuentas_Unicas"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Cuentas_Unicas"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b32ca195671a9959457b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Cuentas_Unicas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f9050f989710a42a2a4d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "25075f2ad2c7d520b704",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7be068b4bbd8b0cbb540",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_CAPITAL"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_CAPITAL"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5e4acf077166e5b914c1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_CAPITAL"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9ebc808197680482c6e5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "03fd47b8a489d8e200c9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_VENCIDO_PEN"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_VENCIDO_PEN"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8c945351b1301690d408",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_VENCIDO_PEN"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "05a01d7a54c9e5c7073e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "531c0769746323ad3538",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "88dd12d2dd9ab502617a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f77400c4bc5946822a8b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ecc72f05d52553529a1d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1993cde5b3a041cd6850",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "573bf2df563b9dc2c002",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f59501c91d3ad0417963",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Efectividad"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a9312fc6c04094d9d3d6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.SEG_RG_CAPITAL"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "d139c4558f663657d05b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e81550b93d02aa9774db",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d65f53f2dec53b0ec5d1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6695fe44bd6c7b76918a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6ac303510a5023b09210",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_TGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "54c21b50c606c698e0dd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "96aec37baa6dd184855d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_HGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f356449e510b4801ba0c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "81ff01e4554991a58492",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a8ba455e0ce38bc5ecb4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f0b48ba9c77b0a27202b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2b1ac6973e242be03162",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d7c8f5fa65032cc86d51",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8a1a2c80ec25003e11b3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c687f6dbde5801993816",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Tot"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "15a0898778b4c0acb10c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f1033fb1cc1c53772025",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b884ad2bd4660c80c044",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c45a19a2aa931e5012d2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6090c1685978a1be5a0c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bff67ab9ac1023406795",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "SEG_RG_CAPITAL"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.SEG_RG_CAPITAL"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ]
+            }
+          },
+          "38d65dc9dc4a6d7041f0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2df14892e96c6a090659",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e8f400129d035c374d9d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Cuentas_Unicas"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Cuentas_Unicas"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3e509392467116d77445",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Cuentas_Unicas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2cc4c545b0b400709969",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dc2225c50331ace0981b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89b699a6808864548b47",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_CAPITAL"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_CAPITAL"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "02026a22230d896e2b01",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_CAPITAL"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e1b55a1921414588dcee",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f4527b76d1ae5641dc20",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_VENCIDO_PEN"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_VENCIDO_PEN"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a892d2fab2c21091bb80",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_VENCIDO_PEN"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "74cb858ae7970540a3a8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f33bc61b54c224da9440",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "15f2901f4a6223ac4346",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e6944f704db8c354b432",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "00e97b300ebc308b5b2e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e0179fae40cd9369be90",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7cb3ea0509b2dbdd2699",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "19f882db6d9902ae5178",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Efectividad"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "81d14845b41542756c86",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cNOM_PRODUCTO"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "0cba4b577ddf9a91e186": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e576811843a8d064b0a6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f41db404574310e64127",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f740046e3aed614907a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a131ff44e5850ac30270",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_TGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1168b75b9a1cb7ea8bb1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "428b0fe656488538073a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_HGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b27e402080537b0d40b3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7ab116d1ecc547010906",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "af150a2eb0484408cb47",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "30609b28ce32230cea56",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "299fa577849aea212ede",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9283aca56cc3c9e932c9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "141ce4a1e9002e054d39",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6ab45eb6a23cdb10b6b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Tot"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "099fbd35140590c07a85",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8c4bbcddac9e5238c2e5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5894f4b95aad9201ba51",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "231d2c350a50d60d7360",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fae346c96c0142cba93e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "06ee72854bb522396879",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cNOM_PRODUCTO"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "d94a514a3d9a8f83cb56": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "8dd084e5175e32c2b10c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3aeb2bf5e1847e428391",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Cuentas_Unicas"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Cuentas_Unicas"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "801c8fa3e0a44b4a2018",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Cuentas_Unicas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "730851940267c7a200e2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bcc6f34ac6ad89d41a61",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "673375e2043080a046d8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_CAPITAL"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_CAPITAL"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e5dfa8e60ab0ad97de85",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_CAPITAL"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b1067a2d878c71537b09",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Eficiencia"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2469a060857dd345d14d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Aggregation": {
+                          "Expression": {
+                            "Column": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Asignacion_Det_SP"
+                                }
+                              },
+                              "Property": "nMON_VENCIDO_PEN"
+                            }
+                          },
+                          "Function": 0
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Aggregation": {
+                              "Expression": {
+                                "Column": {
+                                  "Expression": {
+                                    "SourceRef": {
+                                      "Entity": "Asignacion_Det_SP"
+                                    }
+                                  },
+                                  "Property": "nMON_VENCIDO_PEN"
+                                }
+                              },
+                              "Function": 0
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a984e3fea20990799bb2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det_SP"
+                            }
+                          },
+                          "Property": "nMON_VENCIDO_PEN"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5244c908047793c0e07a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nMONTO_CONSIDERADO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b0b44bc98d08a26901e8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Pagos_General_SP"
+                            }
+                          },
+                          "Property": "nSTATUS"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f240d941625d6ad1aee",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "A_Ticket_Pago"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8761189990820dbea604",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c6135108a06b1a75bbc5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cfd80f8062a2b5e72a05",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "90850969d318c2ea2534",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "18b69fa563b9e711209e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Efectividad"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d1a9d45110097c12cb1a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "Segmento_A"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "Segmento_A"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.Segmento_A"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "26a7322cac791f96cd7a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e73a8ef3ce34d13e0408",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ee8dbdb10e5b64378a50",
+                  "type": "Advanced",
+                  "expression": {
+                    "Arithmetic": {
+                      "Left": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas_Asignacion"
+                            }
+                          },
+                          "Property": "Clientes_Unicos"
+                        }
+                      },
+                      "Right": {
+                        "ScopedEval": {
+                          "Expression": {
+                            "Measure": {
+                              "Expression": {
+                                "SourceRef": {
+                                  "Entity": "Medidas_Asignacion"
+                                }
+                              },
+                              "Property": "Clientes_Unicos"
+                            }
+                          },
+                          "Scope": [
+                            {
+                              "RoleRef": {
+                                "Role": "Columns"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      "Operator": 3
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "59fd45c231098d2cdeb6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Asignacion"
+                        }
+                      },
+                      "Property": "Clientes_Unicos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "96428029bb0d4ba0067a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_TGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "103d6340010680108b6c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Total"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4eee3a2da69ee3a6b1e9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Cob_HGest"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "40dab0993c88493ebcb5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Cob_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9d6630f631a79cb659a1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1d16e57477064b559adc",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9c9592db0355ed543d41",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "961588808630070b5eb4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c78cdbea8788474a803e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "81d4c57500c82103a968",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%Tasa_Cierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "04b1529572e0309c9754",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Tot"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "775e606750dd3d5400d9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e250d7f820753715dd2d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "16e9f340b1595780162e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_Gest_Hum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "73c86440526cc2467903",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "016d941800534ab81365",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_KPI"
+                        }
+                      },
+                      "Property": "KPI_%_CDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6433c2b17b1d83960320",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "Segmento_A"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab_SP"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Det_SP"
+                        }
+                      },
+                      "Property": "Segmento_A"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Asignacion_Cab_SP.cPERIODO"
+                      ],
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Asignacion_Cab_SP"
+                              }
+                            },
+                            "Property": "cPERIODO"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Asignacion_Det_SP.Segmento_A"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

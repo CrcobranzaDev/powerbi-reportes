@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b266a5f73b1f01abe039",
+  "position": {
+    "x": 0,
+    "y": 74.12658227848101,
+    "z": 0,
+    "height": 39.122362869198312,
+    "width": 2440,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_Miscelaneos"
+                    }
+                  },
+                  "Property": "Fecha_Ult_Ges_Cont"
+                }
+              },
+              "queryRef": "Medidas_Miscelaneos.Fecha_Ult_Ges_Cont",
+              "nativeQueryRef": "Fecha_Ult_Ges_Cont"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "22D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

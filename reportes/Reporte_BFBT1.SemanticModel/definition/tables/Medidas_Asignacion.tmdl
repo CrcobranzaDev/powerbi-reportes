@@ -1,0 +1,104 @@
+table Medidas_Asignacion
+	lineageTag: b7928ac4-c947-443f-b7b1-48d7068bef7a
+
+	measure A_Recupero = SUM(Pagos_General_SP[nMONTO_CONSIDERADO])
+		formatString: #,0
+		lineageTag: 90cf059a-59d3-4a7c-9c1a-6baa731bbce9
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure A_Importe_Capital = SUM(Asignacion_Det_SP[nMON_CAPITAL])
+		formatString: #,0
+		lineageTag: c0b28378-0aec-4700-8627-b28745bde0a4
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Eficiencia = DIVIDE([A_Recupero],SUM(Asignacion_Det_SP[nMON_CAPITAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 69e1310d-050c-4974-a914-0d9477719932
+
+	measure Clientes_Unicos = DISTINCTCOUNT(Asignacion_Det_SP[cNUM_DOCUMENTO])
+		formatString: #,0
+		lineageTag: 6f05ae21-e50f-4eec-bd63-8a275726d5d3
+
+	measure A_Ticket_Deuda_K = DIVIDE(Medidas_Asignacion[A_Importe_Capital],[Clientes_Unicos],0)
+		formatString: #,0
+		lineageTag: 741eea07-3ca3-4043-8e5a-397e59e338b8
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Cant_Pagos = SUM(Pagos_General_SP[nSTATUS])
+		formatString: #,0
+		lineageTag: 6a55194e-6c68-40d8-a609-541729daee39
+
+	measure A_Ticket_Pago = DIVIDE([A_Recupero],Medidas_Asignacion[Cant_Pagos],0)
+		formatString: #,0
+		lineageTag: 246eac5e-7449-400b-b7d1-1e0d24d969d5
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Cuentas_Unicas = DISTINCTCOUNT(Asignacion_Det_SP[cNUM_CUENTA])
+		formatString: #,0
+		lineageTag: 6c49d740-7b6a-499d-abe7-e2fac05e09bd
+
+	measure A_%Part_Pagos = DIVIDE(CALCULATE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),Pagos_General_SP[cPERIODO]),CALCULATE(AVERAGE(Pagos_General_SP[RECUPERO]),Asignacion_Cab_SP[cPERIODO]),0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d8383058-478f-4111-b053-f4b30419d38d
+
+	measure A_Ticket_Pago_det = DIVIDE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),SUM(Pagos_General_SP[nSTATUS]),0)
+		formatString: #,0
+		lineageTag: e559977d-7795-4f27-b744-7b7264c2cae0
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure A_%_Meta = DIVIDE(SUM(Asignacion_Det_SP[METAS_INDIVIDUAL]),SUM(Asignacion_Det_SP[nMON_CAPITAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 15e78eab-ff78-4d56-af2c-ca9360b32628
+
+	measure Efectividad = DIVIDE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),SUM(Asignacion_Det_SP[METAS_INDIVIDUAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 904417ab-ff0c-4925-bf83-11649a6c2bf7
+
+	measure A_%Efic_Acum = DIVIDE([Pagos_Acum_Timing],SUM(Asignacion_Det_SP[nMON_CAPITAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 3d013af6-8739-468f-9efd-38fd5092eeb9
+
+	measure Pagos_Acum = CALCULATE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),FILTER(ALLSELECTED(Pagos_General_SP[dFECHA_PAGO]),Pagos_General_SP[dFECHA_PAGO]<=MAX(Pagos_General_SP[dFECHA_PAGO]) && MONTH(Pagos_General_SP[dFECHA_PAGO])=MONTH(MAX(Pagos_General_SP[dFECHA_PAGO]))))
+		formatString: #,0
+		lineageTag: dab3addd-7325-4f26-b75f-5dd6b0c9fe01
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Meta_Acum% = DIVIDE([Pagos_Acum],CALCULATE(SUM(Asignacion_Det_SP[nMON_CAPITAL]),REMOVEFILTERS(Pagos_General_SP[DIA_TXT_PAGO])),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b55a13c4-cde5-4426-aafd-2f0c9a117a5b
+
+	measure Meta_Acum%_Comp = DIVIDE([Pagos_Acum],CALCULATE(SUM(Asignacion_Det_SP[nMON_CAPITAL]),REMOVEFILTERS(Pagos_General_SP[DIA_N])),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ea909a9f-65e5-4316-a647-92f595b5a016
+
+	measure Pagos_Diario = SUM(Pagos_General_SP[nMONTO_CONSIDERADO])
+		lineageTag: 3664dd9c-487c-49e8-a4e9-a783ef34c611
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Meta_Diario% = DIVIDE([Pagos_Diario],CALCULATE(SUM(Asignacion_Det_SP[nMON_CAPITAL]),REMOVEFILTERS(Pagos_General_SP[DIA_TXT_PAGO])),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ddde82bb-0194-42ae-9899-03072d192d17
+
+	measure Meta_Diaria%_Comp = DIVIDE([Pagos_Diario],CALCULATE(SUM(Asignacion_Det_SP[nMON_CAPITAL]),REMOVEFILTERS(Pagos_General_SP[DIA_N])),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 64ed6f84-72e9-46d9-a2c4-520c66372a94
+
+	partition Medidas_Asignacion = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

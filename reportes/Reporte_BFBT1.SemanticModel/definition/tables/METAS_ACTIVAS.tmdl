@@ -1,0 +1,68 @@
+table METAS_ACTIVAS
+	lineageTag: 1d05c917-c208-4133-b90b-5ac48a7aea2e
+
+	column PERIODO
+		dataType: string
+		lineageTag: 098c1cf0-c47c-4dc7-9175-7e43012c89a6
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_ID
+		dataType: string
+		lineageTag: e2d127aa-7b4b-4307-9c8a-e4d2332e221e
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO
+		dataType: string
+		lineageTag: 5630ff06-cc36-45a2-a0c3-1e940035a9fd
+		summarizeBy: none
+		sourceColumn: TRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIP_PRODUCTO
+		dataType: string
+		lineageTag: 125eeda4-d5fd-4b79-924a-6c53dddf6d50
+		summarizeBy: none
+		sourceColumn: TIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column %MONTO_META
+		dataType: double
+		lineageTag: e06f65d8-7cb4-47c6-883a-4af9ed8a58e1
+		summarizeBy: none
+		sourceColumn: %MONTO_META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGMETAS = METAS_ACTIVAS[PERIODO]&"-"&METAS_ACTIVAS[TRAMO]&"-"&METAS_ACTIVAS[TIP_PRODUCTO]
+		lineageTag: cd8a89b5-6099-4e77-91cf-efe97c358962
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition METAS_ACTIVAS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\BFB-TRAMOS\METAS_ACTIVAS_BFB_T0_T1.xlsx"), null, true),
+				    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAIGN_ID", type text}, {"TRAMO", type text}, {"TIP_PRODUCTO", type text}, {"%MONTO_META", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

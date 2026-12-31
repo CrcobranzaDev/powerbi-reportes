@@ -1,0 +1,86 @@
+relationship 86129bab-24af-49d6-8566-4f69ee4e5f5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario_Fotogestion.Date
+	toColumn: LocalDateTable_976c9a13-64cb-4bb5-8c22-e80271001cc8.Date
+
+relationship f1dd67c6-f175-4855-9aad-1809a277db9e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario_Pagos.Date
+	toColumn: LocalDateTable_7954c6fb-f551-42ca-bc52-434981f8b06d.Date
+
+relationship 62f5e5a0-8a1c-4452-9768-4198a1ea782a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Cab_SP.dFEC_PERIODO
+	toColumn: LocalDateTable_0fef46a1-d9d9-47e0-b6a4-82b71654ed47.Date
+
+relationship 248b93cc-6403-4df9-b91d-7598cc07885e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_ACE
+	toColumn: LocalDateTable_fbb9c1be-1224-44cd-8e2c-e0ae4cc6bd67.Date
+
+relationship 7c705fdd-2743-40c5-8b19-ee79481b4144
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_VENCIMIENTO
+	toColumn: LocalDateTable_e30c870d-2cb2-4f09-a929-097c9516ce04.Date
+
+relationship 04cd5c77-7069-42d6-8117-b87ca3f520f6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_VENCIMIENTO02
+	toColumn: LocalDateTable_91b332e7-1473-4ee8-bcbb-0a662cf29bde.Date
+
+relationship 3198104c-e584-4473-81b5-16293efec7ef
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_VENCIMIENTO03
+	toColumn: LocalDateTable_86441a54-a6dd-4b03-9aae-c08eae93c784.Date
+
+relationship e5d65473-dc19-4bdc-8ecb-90855ba9e92f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_ULT_PAGO
+	toColumn: LocalDateTable_69d770da-e209-4152-8f6d-ed517b1ab5d0.Date
+
+relationship d45a2f05-0165-4a4d-82d9-bcb7d25ff5a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det_SP.dFEC_PERIODO
+	toColumn: LocalDateTable_9d8ee60c-cd7d-4edb-ae9b-5794db36fca7.Date
+
+relationship 72165620-e7fb-4e42-8351-d38088d743dc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_General_SP.call_date
+	toColumn: LocalDateTable_0e2297cd-f417-43de-8967-3ef66c9b7406.Date
+
+relationship df1cb3a4-3c18-49e9-ac42-13c7077a16ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_General_SP.dFEC_PERIODO
+	toColumn: LocalDateTable_ae7c72f1-9912-4151-a395-68c4d462bc75.Date
+
+relationship 4da707db-9f10-4541-a6b2-9d16852c5ee0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pagos_General_SP.ULT_PAGO
+	toColumn: LocalDateTable_72126bec-5d7b-45a2-839e-1fa8a20e4b28.Date
+
+relationship d0f9221e-32db-7ccb-98ba-633878c27555
+	fromColumn: Pagos_General_SP.ID_ASIGPAGOS
+	toColumn: Asignacion_Det_SP.ID_ASIGPAGOS
+
+relationship 612aa998-ed14-f056-8102-556d82a52cf5
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Fotogestion_General_SP.ID_ASIGESTION
+	toColumn: Asignacion_Det_SP.ID_ASIGESTION
+
+relationship eddee318-9b58-6754-2e4a-24e8a04c4ac7
+	fromColumn: Asignacion_Det_SP.ID_ASIGMETAS
+	toColumn: METAS_ACTIVAS.ID_ASIGMETAS
+
+relationship 84a8f131-f1bd-3d3c-4a19-ac625c739d68
+	fromColumn: Fotogestion_General_SP.FEC_GESTION
+	toColumn: Calendario_Fotogestion.Date
+
+relationship 720d1d83-7dc0-1ce9-8408-ae9baf784042
+	fromColumn: Pagos_General_SP.dFECHA_PAGO
+	toColumn: Calendario_Pagos.Date
+
+relationship Asignacion_Det_SP_ID_ASIGRESUMEN_Asignacion_Cab_SP_ID_ASIGRESUMEN
+	fromColumn: Asignacion_Det_SP.ID_ASIGRESUMEN
+	toColumn: Asignacion_Cab_SP.ID_ASIGRESUMEN
+

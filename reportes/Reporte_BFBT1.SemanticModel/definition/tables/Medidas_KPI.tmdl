@@ -1,0 +1,95 @@
+table Medidas_KPI
+	lineageTag: 8924d500-bdb7-4da2-9471-859763099f55
+
+	measure KPI_Cob_TGest = CALCULATE(DISTINCTCOUNT(Fotogestion_General_SP[DNI]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[TGESTION]=1)
+		formatString: #,0
+		lineageTag: 41c100db-935f-40da-a9ca-8bdb45bdef59
+
+	measure KPI_%Cob_Total = DIVIDE([KPI_Cob_TGest],[Clientes_Unicos],0)
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: bbd11beb-b26b-4ecd-9107-82ea1b098f71
+
+	measure KPI_Cob_HGest = CALCULATE(DISTINCTCOUNT(Fotogestion_General_SP[DNI]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[TGESTHUMAN]=1)
+		formatString: #,0
+		lineageTag: e1517cbd-114c-40c1-8367-30326836887b
+
+	measure KPI_%Cob_Hum = DIVIDE([KPI_Cob_HGest],[Clientes_Unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b6134069-536c-4540-9802-b80770616b1e
+
+	measure KPI_CD = CALCULATE(DISTINCTCOUNT(Fotogestion_General_SP[DNI]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[CD]=1)
+		formatString: #,0
+		lineageTag: 6e7ca5c2-3290-4532-b273-5de419ed7d4b
+
+	measure KPI_PDP = CALCULATE(DISTINCTCOUNT(Fotogestion_General_SP[DNI]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[PDP]=1)
+		formatString: #,0
+		lineageTag: f709726a-8f38-40b0-9788-7f6bec479f13
+
+	measure KPI_%Tasa_Cierre = DIVIDE([KPI_PDP],[KPI_CD],0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: e04242d9-f414-4ddf-8a84-e9af02f16f60
+
+	measure KPI_Gest_Tot = CALCULATE(SUM(Fotogestion_General_SP[TGESTION]),Asignacion_Det_SP[cPERIODO])
+		formatString: #,0
+		lineageTag: 0dabb844-814e-4ad1-ad52-7ea14d07a4cf
+
+	measure KPI_Gest_Hum = CALCULATE(SUM(Fotogestion_General_SP[TGESTHUMAN]),Asignacion_Det_SP[cPERIODO])
+		formatString: #,0
+		lineageTag: a5dccaf5-96ff-454f-8eb3-7ace94a3c006
+
+	measure KPI_Gest_CD = CALCULATE(SUM(Fotogestion_General_SP[TGESTION]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[CD]=1)
+		formatString: #,0
+		lineageTag: 740ee7ee-3cba-466b-98a6-278b026b2998
+
+	measure KPI_Int_CD = DIVIDE([KPI_Gest_CD],[KPI_CD],0)
+		formatString: #,0.0
+		lineageTag: 73d28ac0-c92a-41c3-bdb8-0df304867979
+
+	measure KPI_Int_H = DIVIDE([KPI_Gest_Hum],[KPI_Cob_HGest],0)
+		formatString: #,0.0
+		lineageTag: b4432923-3be8-4994-a9a2-1b55c3c6837a
+
+	measure KPI_Int_T = DIVIDE([KPI_Gest_Tot],[KPI_Cob_TGest],0)
+		formatString: #,0.0
+		lineageTag: ff1b95ea-28b0-4125-92af-b945f9989526
+
+	measure KPI_%_CD = DIVIDE([KPI_CD],[Clientes_Unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 51a0e51d-1b0f-49dc-8846-97a7b901c01e
+
+	measure KPI_CTC = CALCULATE(DISTINCTCOUNT(Fotogestion_General_SP[DNI]),Fotogestion_General_SP[PERIODO],Fotogestion_General_SP[CONTACTABILIDAD]=1)
+		formatString: #,0
+		lineageTag: 52165a73-4739-495d-b747-36b41598ab7d
+
+	measure KPI_%_CTC = DIVIDE([KPI_CTC],[Clientes_Unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: c1aaff8f-1f22-43d1-9288-9fa046f3dcf9
+
+	measure KPI_CDP = CALCULATE(SUM(Asignacion_Det_SP[Marca_CDP]),Asignacion_Det_SP[cPERIODO])
+		formatString: #,0
+		lineageTag: 605f1796-a387-4d92-b66e-091f4337153a
+
+	measure KPI_%_CDP = DIVIDE([KPI_CDP],[KPI_PDP],0)
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: f4776409-6ca7-430e-8cad-1737dbbea473
+
+	measure KPI_T_CDP = CALCULATE(DISTINCTCOUNT(Asignacion_Det_SP[cNUM_DOCUMENTO]),Asignacion_Det_SP[cPERIODO],Asignacion_Det_SP[Marca_CDP]=1)
+		formatString: 0
+		lineageTag: 041b24c9-8adf-45a3-9b3b-df1566de5ac7
+
+	measure KPI_%Efec_PDP = DIVIDE([KPI_T_CDP],[KPI_PDP],0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: 13d15e4d-d031-436d-8b59-3e2eb92fad83
+
+	partition Medidas_KPI = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

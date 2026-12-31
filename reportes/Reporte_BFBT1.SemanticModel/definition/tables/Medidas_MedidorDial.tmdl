@@ -1,0 +1,47 @@
+table Medidas_MedidorDial
+	lineageTag: 2178f68d-5c1c-4e96-9b22-5ee86b1b1431
+
+	measure DIAL_Act_Acum_Pago = CALCULATE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),Pagos_General_SP[cPERIODO]=FORMAT(TODAY(),"yyyymm"),FILTER(ALL(Pagos_General_SP[dFECHA_PAGO]),Pagos_General_SP[dFECHA_PAGO]<=MAX(Pagos_General_SP[dFECHA_PAGO]) && MONTH(Pagos_General_SP[dFECHA_PAGO])=MONTH(MAX(Pagos_General_SP[dFECHA_PAGO]))))
+		lineageTag: 92532e5d-49e1-423d-a179-7819dc39526d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure DIAL_Act_Meta = CALCULATE(SUM(Asignacion_Det_SP[METAS_INDIVIDUAL]),Asignacion_Det_SP[cPERIODO]=FORMAT(TODAY(),"yyyymm"))
+		formatString: #,0
+		lineageTag: e5992fce-8bd7-4658-ba5d-b9e0d8b38987
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure DIAL_Act_Contencion = CALCULATE(SUM(Pagos_General_SP[nMONTO_CONSIDERADO]),Pagos_General_SP[cPERIODO]=FORMAT(TODAY(),"yyyymm"))
+		formatString: #,0
+		lineageTag: 367da77b-f4b9-40de-ac6f-8de2cd883795
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure DIAL_Act_Efectividad = DIVIDE([DIAL_Act_Contencion],[DIAL_Act_Meta],0)
+		lineageTag: 1c973398-340b-4b0b-a069-cc1d00a014a6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Medidor_Regular_Recuperado = [DIAL_Act_Meta]*0.85
+		lineageTag: c5e570c7-0c09-48d8-89b8-d6a4ccfaaa22
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Medidor_Malo_Recuperado = [DIAL_Act_Meta]*0.25
+		lineageTag: 0c823b8e-d73a-4108-9414-102d4de208be
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas_MedidorDial = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

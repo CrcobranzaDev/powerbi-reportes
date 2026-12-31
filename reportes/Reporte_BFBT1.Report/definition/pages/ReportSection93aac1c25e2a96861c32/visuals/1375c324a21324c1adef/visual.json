@@ -1,0 +1,223 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1375c324a21324c1adef",
+  "position": {
+    "x": 24.708860759493671,
+    "y": 619.78059071729956,
+    "z": 30000,
+    "height": 214.1434599156118,
+    "width": 312.9789029535865,
+    "tabOrder": 30000
+  },
+  "visual": {
+    "visualType": "dg5AAA90EFEFE747CB9357C4FC19B85A58",
+    "query": {
+      "queryState": {
+        "max": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_MedidorDial"
+                    }
+                  },
+                  "Property": "DIAL_Act_Meta"
+                }
+              },
+              "queryRef": "Medidas_MedidorDial.DIAL_Act_Meta",
+              "nativeQueryRef": "DIAL_Act_Meta"
+            }
+          ]
+        },
+        "yellowEnd": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_MedidorDial"
+                    }
+                  },
+                  "Property": "Medidor_Regular_Recuperado"
+                }
+              },
+              "queryRef": "Medidas_MedidorDial.Medidor_Regular_Recuperado",
+              "nativeQueryRef": "Medidor_Regular_Recuperado"
+            }
+          ]
+        },
+        "redEnd": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_MedidorDial"
+                    }
+                  },
+                  "Property": "Medidor_Malo_Recuperado"
+                }
+              },
+              "queryRef": "Medidas_MedidorDial.Medidor_Malo_Recuperado",
+              "nativeQueryRef": "Medidor_Malo_Recuperado"
+            }
+          ]
+        },
+        "pointerValue": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_MedidorDial"
+                    }
+                  },
+                  "Property": "DIAL_Act_Acum_Pago"
+                }
+              },
+              "queryRef": "Medidas_MedidorDial.DIAL_Act_Acum_Pago",
+              "nativeQueryRef": "DIAL_Act_Acum_Pago"
+            }
+          ]
+        },
+        "percentage": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas_MedidorDial"
+                    }
+                  },
+                  "Property": "DIAL_Act_Efectividad"
+                }
+              },
+              "queryRef": "Medidas_MedidorDial.DIAL_Act_Efectividad",
+              "nativeQueryRef": "DIAL_Act_Efectividad"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas_MedidorDial"
+                  }
+                },
+                "Property": "DIAL_Act_Meta"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "generalFormat": [
+        {
+          "properties": {
+            "decimalprecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CONTENCION DEL MES'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#9FD83E'"
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

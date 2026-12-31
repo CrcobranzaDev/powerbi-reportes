@@ -1,0 +1,199 @@
+table Pagos_General_SP
+	lineageTag: def59580-1f57-4197-895a-be51b3200018
+
+	refreshPolicy
+		policyType: basic
+		rollingWindowGranularity: month
+		rollingWindowPeriods: 4
+		incrementalGranularity: month
+		incrementalPeriods: 3
+		sourceExpression =
+			let
+			    Source = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_PAGOS_DETALLE_BFBTRAMOS_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"])
+			in
+			    Source
+
+	column cCAMPAIGN_ID
+		dataType: string
+		lineageTag: 77d46472-a417-430c-bb3c-d50877629cde
+		summarizeBy: none
+		sourceColumn: cCAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_CUENTA
+		dataType: string
+		lineageTag: edd6d805-a9ed-41db-b8f2-698510dfa675
+		summarizeBy: none
+		sourceColumn: cNUM_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: 8e7bede1-33eb-4d2a-920e-165272ee8fcd
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cOBSERVACION
+		dataType: string
+		lineageTag: 33db5ed4-50c4-46f9-bf1f-316736ab14d8
+		summarizeBy: none
+		sourceColumn: cOBSERVACION
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: b481c281-0193-4a9c-9e9e-41268d1760b2
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2b3b20be-bf68-4c41-9d85-b6320d88e5ed
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMONEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: a219cc23-1b44-4650-aed4-18fdf68da686
+		summarizeBy: sum
+		sourceColumn: nMONEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMONTO
+		dataType: double
+		lineageTag: 4c03e14a-36be-4d13-af65-0b528da903c6
+		summarizeBy: sum
+		sourceColumn: nMONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nMONTO_CONSIDERADO
+		dataType: double
+		lineageTag: 7f6b4cb9-4751-4858-b098-ea3a38da84e8
+		summarizeBy: sum
+		sourceColumn: nMONTO_CONSIDERADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nSTATUS
+		dataType: int64
+		formatString: 0
+		lineageTag: 1dd7a073-1b8a-4f1c-8f9f-0617554f9e28
+		summarizeBy: sum
+		sourceColumn: nSTATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 06413bb2-9dba-4874-aea2-8bd9e8771faa
+		summarizeBy: sum
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ULT_PAGO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0db67e45-4086-4919-b034-9e4bb848d7c6
+		summarizeBy: none
+		sourceColumn: ULT_PAGO
+
+		variation Variación
+			isDefault
+			relationship: 4da707db-9f10-4541-a6b2-9d16852c5ee0
+			defaultHierarchy: LocalDateTable_72126bec-5d7b-45a2-839e-1fa8a20e4b28.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANT_PAGO
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b2bcca4-b0a2-4629-8550-f0ddddc7eafc
+		summarizeBy: sum
+		sourceColumn: CANT_PAGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column IMPTOTAL_CUENTA
+		dataType: double
+		lineageTag: 7ee08200-c203-4afe-97b7-56d87cbcdcb5
+		summarizeBy: sum
+		sourceColumn: IMPTOTAL_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERO
+		dataType: double
+		lineageTag: dc977437-6012-4a03-93c9-e524355a753d
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIA_N = DAY(Pagos_General_SP[dFECHA_PAGO])
+		formatString: 0
+		lineageTag: 7a15bc98-fb87-4f6d-9518-9d8f6f508ee9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana = FORMAT(Pagos_General_SP[dFECHA_PAGO],"dddd")
+		lineageTag: 5f8a0ebf-a9e3-49b0-95bb-36db3f886942
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT_PAGO = FORMAT(Pagos_General_SP[dFECHA_PAGO],"DD")
+		lineageTag: fe55ab7e-1f8f-4669-a32c-d535f2ad0198
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGPAGOS = Pagos_General_SP[cPERIODO]&"-"&Pagos_General_SP[cNUM_CUENTA]
+		lineageTag: 675d8d50-cc96-4516-b887-34b623c93fd6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RG_PAGO = IF(Pagos_General_SP[nMONTO_CONSIDERADO]<500,"6.[0-500]",IF(Pagos_General_SP[nMONTO_CONSIDERADO]<1000,"5.[500-1000]",IF(Pagos_General_SP[nMONTO_CONSIDERADO]<2000,"4.[1000-2000]",IF(Pagos_General_SP[nMONTO_CONSIDERADO]<3000,"3.[2000-3000]",IF(Pagos_General_SP[nMONTO_CONSIDERADO]<5000,"2.[3000-5000]","1.[5000 a Más]")))))
+		lineageTag: bf8b7e58-60d7-4be2-b903-58dbeadde7dc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pagos_General_SP = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_PAGOS_DETALLE_BFBTRAMOS_T1 @RangeStart = '" & DateTime.ToText(RangeStart, "yyyy-MM-dd HH:mm:ss") & "', @RangeEnd = '" & DateTime.ToText(RangeEnd, "yyyy-MM-dd HH:mm:ss") & "'"])
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_IsMQueryFoldable = True
+

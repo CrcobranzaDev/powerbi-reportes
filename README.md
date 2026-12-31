@@ -16,7 +16,10 @@ El modelo de BFBT1 usa **actualización incremental** (RangeStart/RangeEnd en As
 ```
 PILOTO_GIT_BFBT1/
 ├── .github/workflows/deploy-pbi.yml   la Action
-├── deploy/deploy.py                   script que publica con fabric-cicd
+├── deploy/cambios.py                  decide qué reportes cambiaron en el push
+├── deploy/validar.py                  revisa que los reportes no estén rotos
+├── deploy/deploy.py                   publica solo esos reportes con fabric-cicd
+├── deploy/notificar.py                envía el correo con el resultado
 ├── deploy/requirements.txt
 ├── reportes/
 │   ├── Reporte_BFBT1.Report/          (lo genera Desktop al guardar como .pbip)
@@ -77,6 +80,39 @@ PILOTO_GIT_BFBT1/
 1. Abrir `reportes\Reporte_BFBT1.pbip` en Desktop, hacer cambios y guardar (Ctrl+S).
 2. `git add .` → `git commit -m "qué cambió"` → `git push`.
 3. La Action publica el reporte en uno o dos minutos. Los datos no se tocan.
+
+## Cómo funciona la Action (3 pasos)
+
+| Paso | Qué hace |
+|---|---|
+| **Validar** | Detecta qué carpetas `*.Report` cambiaron en el push y las revisa: que no se suban datos (`cache.abf`, `.pbix`), que ningún JSON esté dañado y que ningún visual, página o filtro use tablas, columnas o medidas que no existan en el modelo. Si hay errores, **no se despliega nada**. Los campos inexistentes en marcadores salen solo como aviso. |
+| **Desplegar** | Publica **solo los reportes que cambiaron**. Si el push no cambió ningún reporte (solo README, scripts o el modelo), no publica nada. |
+| **Notificar por correo** | Envía el resultado (desplegado, falló la validación con la lista de errores, o falló el despliegue) con el enlace a la ejecución. Si no cambió ningún reporte, no envía nada. |
+
+**Despliegue manual** (por ejemplo, para republicar todo): Actions → Desplegar reportes Power BI → Run workflow → escribir los nombres separados por coma, o `todos`.
+
+## Agregar un reporte nuevo
+
+1. En Desktop: Archivo → Guardar como → `.pbip` → carpeta `reportes\`, con **el mismo nombre que tiene en CR Cobranzas**.
+2. Verificar que el modelo de ese reporte ya esté publicado en CR Cobranzas con ese nombre.
+3. `git add .` → `git commit` → `git push`. Solo se valida y despliega ese reporte.
+
+## Configurar el correo (una sola vez)
+
+La Action envía el correo desde una cuenta de Gmail con una **contraseña de aplicación** (no la contraseña normal):
+
+1. En la cuenta de Gmail que enviará los correos: **Cuenta de Google → Seguridad → Verificación en 2 pasos** (debe estar activa).
+2. **Cuenta de Google → Seguridad → Contraseñas de aplicaciones** → crear una llamada `github-powerbi` → copiar las 16 letras.
+3. En GitHub, **Settings → Secrets and variables → Actions**, crear:
+
+| Secret | Valor |
+|---|---|
+| `SMTP_USUARIO` | El correo de Gmail que envía (ej. la cuenta de la empresa) |
+| `SMTP_CLAVE` | La contraseña de aplicación de 16 letras (sin espacios) |
+| `CORREO_DESTINO` | Quién recibe; varios separados por coma |
+
+Opcionales, solo si se usa otro servidor distinto de Gmail: `SMTP_SERVIDOR` (por defecto `smtp.gmail.com`) y `SMTP_PUERTO` (por defecto `587`).
+Mientras no existan estos secrets, la Action funciona igual y solo muestra un aviso de que no envió correo.
 
 ## Advertencias
 

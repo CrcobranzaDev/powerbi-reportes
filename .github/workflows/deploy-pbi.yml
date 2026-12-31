@@ -1,16 +1,20 @@
 name: Desplegar reportes Power BI
 
 on:
-  # Automático: al hacer push a main con cambios en un reporte
+  # Automático: al hacer push a main
   push:
     branches: [main]
     paths:
-      - 'reportes/*.Report/**'
+      - 'reportes/**'
       - 'deploy/**'
       - '.github/workflows/deploy-pbi.yml'
-  # Manual: desde la pestaña Actions -> Run workflow
+  # Manual: pestaña Actions -> Desplegar reportes Power BI -> Run workflow
   workflow_dispatch:
     inputs:
+      reportes:
+        description: 'Reportes a desplegar, separados por coma (ej. Reporte_BFBT1,Reporte_SANT), o "todos"'
+        required: true
+        default: 'todos'
       tipos:
         description: 'Qué desplegar (el modelo solo cuando se haya probado, ver README)'
         type: choice
@@ -27,23 +31,85 @@ permissions:
   contents: read
 
 jobs:
-  deploy:
+  validar:
+    name: Validar
+    runs-on: ubuntu-latest
+    outputs:
+      reportes: ${{ steps.cambios.outputs.reportes }}
+      errores: ${{ steps.validar.outputs.errores }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # historial completo para comparar con el push anterior
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Detectar reportes cambiados
+        id: cambios
+        run: python deploy/cambios.py
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          DESPUES: ${{ github.sha }}
+          ENTRADA: ${{ github.event.inputs.reportes }}
+
+      - name: Validar que los reportes no estén rotos
+        id: validar
+        if: steps.cambios.outputs.reportes != ''
+        run: python deploy/validar.py
+        env:
+          REPORTES: ${{ steps.cambios.outputs.reportes }}
+
+  desplegar:
+    name: Desplegar
+    needs: validar
+    if: needs.validar.outputs.reportes != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
       - name: Instalar dependencias
         run: pip install -r deploy/requirements.txt
 
-      - name: Desplegar
+      - name: Desplegar en Power BI
         run: python deploy/deploy.py
         env:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
           WORKSPACE_ID: ${{ secrets.WORKSPACE_ID }}
+          REPORTES: ${{ needs.validar.outputs.reportes }}
           ITEM_TYPES: ${{ github.event.inputs.tipos || 'Report' }}
+
+  notificar:
+    name: Notificar por correo
+    needs: [validar, desplegar]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: deploy
+
+      - name: Enviar correo
+        run: python3 deploy/notificar.py
+        env:
+          RES_VALIDAR: ${{ needs.validar.result }}
+          RES_DESPLEGAR: ${{ needs.desplegar.result }}
+          REPORTES: ${{ needs.validar.outputs.reportes }}
+          ERRORES_VALIDACION: ${{ needs.validar.outputs.errores }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          AUTOR: ${{ github.actor }}
+          SHA: ${{ github.sha }}
+          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
+          SMTP_PUERTO: ${{ secrets.SMTP_PUERTO }}
+          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
+          SMTP_CLAVE: ${{ secrets.SMTP_CLAVE }}
+          CORREO_DESTINO: ${{ secrets.CORREO_DESTINO }}

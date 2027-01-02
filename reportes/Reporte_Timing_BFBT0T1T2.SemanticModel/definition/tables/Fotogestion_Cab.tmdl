@@ -1,0 +1,90 @@
+table Fotogestion_Cab
+	lineageTag: 36eb0098-9d01-4df6-ab93-c07cef6b20dc
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c60e835-f831-4864-b3a2-fc2bf686fff3
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9f7a170e-60bf-4e9b-b1c3-08cc74c1d30b
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: bc3af348-6684-4e51-9e70-94972ebb90f9
+			defaultHierarchy: LocalDateTable_106552e1-7e35-4c3b-b540-b690e4d76b0c.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column PERIODO
+		dataType: string
+		lineageTag: 0317b2c8-5fe3-4937-867f-f4019c361fd9
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: ecc2d112-a1c4-45aa-82e3-68e8da8b2251
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column conteo
+		dataType: int64
+		formatString: 0
+		lineageTag: d0d31e55-8f6a-465b-9b7b-be2f9546f3d2
+		summarizeBy: sum
+		sourceColumn: conteo
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana = FORMAT(Fotogestion_Cab[FEC_GESTION],"dddd")
+		lineageTag: a3f99813-dac1-4086-b4ac-5c6d28aa9f1c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TEXT = FORMAT(Fotogestion_Cab[RowNum],"00")
+		lineageTag: b56799db-54f1-413c-aa2f-33f77a186090
+		summarizeBy: none
+		sortByColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eb5f2d4-03c5-4218-aff1-2ad518046d36
+		summarizeBy: sum
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab-72c192b5-aa86-4a05-a271-bbdfc1ec9493 = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [RowNum]#(lf)      ,[FEC_GESTION]#(lf)      ,[PERIODO]#(lf)      ,[CAMPANIA]#(lf)      ,[conteo]#(lf)      ,[DIA]#(lf)  FROM [BD_CR_MAESTRA].[dbo].[DA_V_ACT_PBI_TIMING_FGC_BFB_T0T2]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}, {"DIA", Int64.Type}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

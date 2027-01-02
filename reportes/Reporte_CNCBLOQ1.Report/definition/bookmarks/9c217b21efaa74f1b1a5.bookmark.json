@@ -1,0 +1,2883 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "COBERTURA - INTENSIDADES",
+  "name": "9c217b21efaa74f1b1a5",
+  "options": {
+    "targetVisualNames": [
+      "0345eed2d412eeebcc0a",
+      "e57d89db27722605408d",
+      "c4580f4d7903a0122dfa",
+      "d42857662b6f25be3131",
+      "58b891b5b277af8debf1",
+      "9fb4233021a8c7fadac2",
+      "8fd8f1e7be3b68ee36ec",
+      "c4a07cec2f72e17675fe",
+      "43c671d200bfcef48fad",
+      "801e2a2e942c845b8fbe",
+      "56f68157f97c276f98db",
+      "e1cbc646ff9740530b4c",
+      "2455397c9c030f511ab8",
+      "f16af4063e342e891a3b",
+      "2bb823f4cf5980101d6d",
+      "bdcf371c03df15c2e09a",
+      "6478471ec79e282290dd",
+      "4cc959840e68eaa8ec1c",
+      "c1130e9b0339a222d0f0",
+      "95e49ff2806b44834a8e",
+      "92ff795c567b9ef1b9e3",
+      "caa349289ce59a254c8a",
+      "9b48898f23753ac424f2",
+      "7335b85e71868a870c4b",
+      "9dff9ccf7f5c9ff2c2e3",
+      "77eed9f54bb3a8d59d5a",
+      "cf7db2cdec7927676292",
+      "3c40f3d8e435cebfd849",
+      "72e8d4c86baaa1ef7a56",
+      "9af7c1d01f490eaa6008",
+      "696458d52371fb01c7a0",
+      "3c80c6d874651e5b5fa1",
+      "f98b9cb110c2ab04a54a",
+      "b35408e8564567769115",
+      "ebcb168d16983d65d111",
+      "1fd180894c9023b56f6f",
+      "3b61f5bb7824614c14ae",
+      "ac59b13b45d4ebca7a59",
+      "61f70791eec4a4e60dc1",
+      "022f0dba741d3a1c37d5",
+      "344d17d7f67f1fc6ed4d",
+      "2b4391416e29114efa8c"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "f9fcd066a5e7f8c83b32",
+    "sections": {
+      "f9fcd066a5e7f8c83b32": {
+        "visualContainers": {
+          "0345eed2d412eeebcc0a": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "e57d89db27722605408d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "c4580f4d7903a0122dfa": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "d42857662b6f25be3131": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "90af9922849c341112b2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fecha_Gest_Pago_Corte"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "58b891b5b277af8debf1": {
+            "filters": {
+              "byName": {
+                "Filteree6cff7e6e86e6c35ac3": {
+                  "name": "Filteree6cff7e6e86e6c35ac3",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "a",
+                        "Entity": "Asignacion_Cab",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "cPERIODO"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9fb4233021a8c7fadac2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2da24d3bb0dc2b597201",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tramo_Mora"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tramo_Mora"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8fd8f1e7be3b68ee36ec": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6136a464b03772c03113",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Fec_Facturacion"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Fec_Facturacion"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c4a07cec2f72e17675fe": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ba8d8570006cc3c0cc85",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Cartera"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Cartera"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "43c671d200bfcef48fad": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "54cf82e589c7d9e5d151",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Zona"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Zona"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "801e2a2e942c845b8fbe": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b6d224bd0587302471b4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "CLASF_RCC"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "CLASF_RCC"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "56f68157f97c276f98db": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "70ecc49a61982d149156",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Estado_Civil"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Estado_Civil"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "e1cbc646ff9740530b4c": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9b285f16ea9e7bc85566",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2455397c9c030f511ab8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9d908bebb085a1b8000a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MIN_FACTURADO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MIN_FACTURADO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "f16af4063e342e891a3b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "02eb7064bd90db6d6607",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sit_Laboral"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sit_Laboral"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2bb823f4cf5980101d6d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d1f23d27d4b30002ba30",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tipo_Tarjeta"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tipo_Tarjeta"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "bdcf371c03df15c2e09a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "cf7f7359ee00ce8bcb65",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sexo"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sexo"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6478471ec79e282290dd": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c69d0b1ae47e4800b06c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "COD_ACCION"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "COD_ACCION"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4cc959840e68eaa8ec1c": {
+            "filters": {
+              "byName": {
+                "Filteree6cff7e6e86e6c35ac3": {
+                  "name": "Filteree6cff7e6e86e6c35ac3",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "a",
+                        "Entity": "Asignacion_Cab",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "cPERIODO"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 1
+                }
+              },
+              "byExpr": [
+                {
+                  "name": "ccdccbb11c5ca6e29ac6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Before'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c1130e9b0339a222d0f0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "751b3f07006c4b095127",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "55f6c667bade2c92e660",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fa85f5176007023099e4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_T"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "95e49ff2806b44834a8e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "356251350e0540d5d752",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "864f725d04b86d01ce8c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f08e5d91a949229cd7e7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_H"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "92ff795c567b9ef1b9e3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d600024803143923710c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b0d5b978b936da4b4761",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f90343084ce676c454b9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_CD"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "caa349289ce59a254c8a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a3af1d5f9c903200cdb1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8f7f6058c5782da7b77b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "114d594452add8a158de",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_PDP"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9b48898f23753ac424f2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f826c42512896ec94099",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d5d09e537809a9078e33",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0ac95aea1b3b269e9011",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_T"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7335b85e71868a870c4b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "11905d87bdb207a4c49c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "37ecf95b84b27e795d2b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3529202928e41c116aa0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_H"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9dff9ccf7f5c9ff2c2e3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "76e061305bdb025b291d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b3a3d9ff66ec5565111b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6a5424f90468574d939e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CD"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "77eed9f54bb3a8d59d5a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "365a94871603a7ca130a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e40793b4e342a80050c8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "41aa27dea82ae7ed5be7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_PDP"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "cf7db2cdec7927676292": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "83547d23b0cd4087944a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Cob_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6b27f480a3179742e07a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Cob_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "91406bdb8b3a7cd6a694",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Cob_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "982218400b552e8cda31",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Cob_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7baeeb622168c980248c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Int_T"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2393f83209905e1c2670",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Int_H"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8831fe54d04ca694c035",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Int_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ab3155877a88103b8c36",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Int_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "multiRowCard",
+              "objects": {}
+            }
+          },
+          "3c40f3d8e435cebfd849": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "538c20023a479004a0d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_TasaCierre"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "58e12b423e0b6a605018",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Cob_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ac71f1a10dc450a95b42",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_Int_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "multiRowCard",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_TasaCierre"
+                    }
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "72e8d4c86baaa1ef7a56": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1ae6bdf01525620b905e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6141bb311365c630eee2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2474f80e0eb3309b7bba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TC"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9af7c1d01f490eaa6008": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a34d9fd55bbdadb69158",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "021645bf298cc7dcb8b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f5aa4a161288277de2a4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Cob_CTC"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "696458d52371fb01c7a0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "660b1955e26adb42d0be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f7f9e6318b797c710ce",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "18b82e1017cd104a0060",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CTC"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3c80c6d874651e5b5fa1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "62be4bbf0281c60219b1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ec5cff338e044dbd9d33",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TT_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7913d0a850c0230bbcab",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TT_Acumulado"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f98b9cb110c2ab04a54a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "802ea9f93c341e00cc0e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2c108160627b2145e029",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TA_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f95960428244e206d249",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TA_Acumulado"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "b35408e8564567769115": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c11a7136008d0b80ba8e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "29e926612b3e9820eb0b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TT_Diaria"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b2efa8f188059ed106d7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TT_Diaria"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ebcb168d16983d65d111": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4c78ecf3e970b044d0b6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "775f38b0e90578b0a133",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TA_Diario"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "428ecc5696ca109e07ea",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TA_Diario"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1fd180894c9023b56f6f": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1d501663a0037a0b9edd",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "47492a6b015277c048c5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "de737610252570938a87",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Diario"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Diario"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "3b61f5bb7824614c14ae": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a19930c0164d5363d172",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fc30fcf77190733997eb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bc38c700bee57d6908b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Tic_Pagos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Tic_Pagos"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ac59b13b45d4ebca7a59": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "72fa2e03be634080766c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1d087f7d62133a022eb3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "f4e58878ecec016ecaae",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Acumulado"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "61f70791eec4a4e60dc1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6afacbff90c974c7805e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "20888cbe030c647086b5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4b11bb96e56a640c3547",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Efic_Recupero_Capital"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Efic_Recupero_Capital"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "022f0dba741d3a1c37d5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "64ebef6669501d7b0e13",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_RecuperoDiario"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a4a34409e03e70338b98",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_RecuperoAcumulado"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a6305b65101835b59953",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "MesAct_TicketPago"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "multiRowCard",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "344d17d7f67f1fc6ed4d": {
+            "singleVisual": {
+              "visualType": "bookmarkNavigator",
+              "objects": {}
+            }
+          },
+          "2b4391416e29114efa8c": {
+            "singleVisual": {
+              "visualType": "bookmarkNavigator",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

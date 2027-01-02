@@ -1,0 +1,90 @@
+table Pagos_Cab
+	lineageTag: ebb96385-5116-40d8-929c-e794f396363a
+
+	column cCAMPAIGN_ID
+		dataType: string
+		lineageTag: 8f00aa30-33b9-4e29-8be2-07823337bfe2
+		summarizeBy: none
+		sourceColumn: cCAMPAIGN_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUENTA
+		dataType: int64
+		formatString: 0
+		lineageTag: f1267fd4-862b-4649-8de0-0f836230d611
+		summarizeBy: sum
+		sourceColumn: CUENTA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: b6d729f3-424c-40bd-a714-0a83de59469f
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 83f027be-b946-47fe-9b9d-1dc9cf80ed7c
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		variation Variación
+			isDefault
+			relationship: 2922b2bb-4442-41e9-8673-c55bd873fc39
+			defaultHierarchy: LocalDateTable_e69001ab-2a7b-44f0-9cbc-920cd0527f37.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column RECUPERO
+		dataType: double
+		lineageTag: f67c911b-ab70-43c1-835d-8d784e928a5d
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANTIDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: 9847774c-dedc-4bdf-8127-6a0dfa423ac3
+		summarizeBy: sum
+		sourceColumn: CANTIDAD
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pagos_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cCAMPAIGN_ID]#(lf)      ,[CUENTA]#(lf)      ,[cPERIODO]#(lf)      ,[dFECHA_PAGO]#(lf)      ,[RECUPERO]#(lf)      ,[CANTIDAD]#(lf)  FROM [dbo].[DA_V_PBI_PAGOS_CABECERA_CNC_TRAMOS]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"dFECHA_PAGO", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

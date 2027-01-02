@@ -1,0 +1,176 @@
+table Asignacion_Det
+	lineageTag: 68e73931-7578-4ca7-834a-628da6dae546
+
+	column CLIENTE
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e8966e6-85f1-4609-80db-d45e24f53f93
+		summarizeBy: sum
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column capital
+		dataType: double
+		lineageTag: 2d231b5d-34b4-4b07-b399-1eac50da60a7
+		summarizeBy: sum
+		sourceColumn: capital
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column campaign_id
+		dataType: string
+		lineageTag: 4b1bc7b7-3e4e-4b42-b32a-f4383c10fc65
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 5d5654d9-fa22-4e02-9bd2-c62760761e8a
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: eb45c0b3-be02-4615-b0d6-6cb075d4f7bc
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: 26fa0f1b-021b-4972-ac64-fc849d27a095
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: be608b1f-1f9f-452f-af7c-cbae81dcd13d
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RG_CAP
+		dataType: string
+		lineageTag: f791e6ed-136c-4aaa-ae56-2cecaaf70b97
+		summarizeBy: none
+		sourceColumn: RG_CAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_asig_cabdet = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cTRAMO]&"-"&Asignacion_Det[cTIP_PRODUCTO]&"-"&Asignacion_Det[RG_CAP]&"-"&Asignacion_Det[cTIP_RIESGO]&"-"&Asignacion_Det[SITUACION_LABORAL]&"-"&Asignacion_Det[VENCIMIENTO]&"-"&Asignacion_Det[TIPO_PRODUCTO]&"-"&Asignacion_Det[cDEPARTAMENTO_CLIENTE]&"-"&Asignacion_Det[cTIP_GESTOR]&"-"&Asignacion_Det[cEST_CIVIL]&"-"&Asignacion_Det[campaign_id]
+		lineageTag: b005a328-1431-4c48-9650-ae6d6a2aafc9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_asig_fotogest = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_DOCUMENTO]&"-"&Asignacion_Det[campaign_id]
+		lineageTag: f0eef634-21fa-48b2-a2fd-df1c4da8a413
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_RIESGO
+		dataType: string
+		lineageTag: 80941133-d104-42e1-82f9-2a3febb5863c
+		summarizeBy: none
+		sourceColumn: cTIP_RIESGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACION_LABORAL
+		dataType: string
+		lineageTag: 88def4f0-8bde-4b0f-b590-8d713086884f
+		summarizeBy: none
+		sourceColumn: SITUACION_LABORAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENCIMIENTO
+		dataType: string
+		lineageTag: 536423d5-59c9-4bc3-afc8-6c3071e78af5
+		summarizeBy: none
+		sourceColumn: VENCIMIENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_PRODUCTO
+		dataType: string
+		lineageTag: 3c625dc9-d038-43bb-b8b3-ec8313ccd7e8
+		summarizeBy: none
+		sourceColumn: TIPO_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cDEPARTAMENTO_CLIENTE
+		dataType: string
+		lineageTag: 18829d39-e193-4696-a9dc-e3f05b90046b
+		summarizeBy: none
+		sourceColumn: cDEPARTAMENTO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_GESTOR
+		dataType: string
+		lineageTag: 0b5a6f88-b60f-4076-bfde-798109b2b668
+		summarizeBy: none
+		sourceColumn: cTIP_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column cEST_CIVIL
+		dataType: string
+		lineageTag: 7474fdc3-91c4-419c-9ac7-0b295b513246
+		summarizeBy: none
+		sourceColumn: cEST_CIVIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a421d2b-102a-40c6-b967-2c36f2de3163
+		summarizeBy: sum
+		sourceColumn: M_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECUPERO
+		dataType: double
+		lineageTag: 1ea67c99-0078-4ae3-8352-562645990ccf
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marca_CDP = IF(AND(Asignacion_Det[RECUPERO]>0,Asignacion_Det[M_PDP]>0),1,0)
+		formatString: 0
+		lineageTag: 3dfd2375-4420-4f51-abea-81be10437962
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Det-854f275c-82b9-4745-ad15-418bff81e11d = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [CLIENTE]#(lf)      ,[capital]#(lf)      ,[campaign_id]#(lf)      ,[cPERIODO]#(lf)      ,[cTRAMO]#(lf)      ,[cTIP_PRODUCTO]#(lf)      ,[cNUM_DOCUMENTO]#(lf)      ,[RG_CAP]#(lf)      ,[cTIP_RIESGO]#(lf)      ,[SITUACION_LABORAL]#(lf)      ,[VENCIMIENTO]#(lf)      ,[TIPO_PRODUCTO]#(lf)      ,[cDEPARTAMENTO_CLIENTE]#(lf)      ,[cTIP_GESTOR]#(lf)      ,[cEST_CIVIL]#(lf)      ,[M_PDP]#(lf)      ,[RECUPERO]#(lf)  FROM [dbo].[DA_V_PBI_SEG_ASIG_DETALLE_BFBTOTAL_V1]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

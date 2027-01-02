@@ -1,0 +1,3510 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "COMPARATIVO",
+  "name": "eed95e3182b409b99a8b",
+  "options": {
+    "targetVisualNames": [
+      "54a5e5c1263db97d9c88"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ef176b801638b2845989",
+    "sections": {
+      "ef176b801638b2845989": {
+        "visualContainers": {
+          "543169264690036bd9b8": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "5d3ad806587c596d2c8b": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "b565e22f1107003d01d6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b545d348064eeb89b472",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fecha_Ultimo_Gestion"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "0a3e1ac66b9287778da9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "10753ff9eab0c508ddd5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "a",
+                                "Entity": "Asignacion_Cab",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "a"
+                                            }
+                                          },
+                                          "Property": "cTIP_PRODUCTO"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'SAT'"
+                                          }
+                                        }
+                                      ],
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'REF'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6fd4aa41033e738b57b8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "c70859f925dda68d7e44",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RG_CAP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RG_CAP"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "34107bb352b020ddd03d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filter4bc23882baca58634a8d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d10d4d2ecb8483154007",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%_Cob_Timing"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7037ae269c417335728b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2c3cd4b10817ee45461d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "da7a493169d745455eb8",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "12bc4b903003c9c0a01d",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "T_Int_Timing"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6dfe856a6e81910bd508",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "48e1c1090b49db47596a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0ba6ded78288d6a34923",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e78a868a9821bda908e8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%_Cob_Hum_Timing"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c60bdf22e87900cb6767",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "38ec77711464ce8c0119": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b428cd5be9d2d3b95d3b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b16190d5ea99d05376b6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "H_Int_Timing"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2a4007abbd1604db9208",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "53ad92c73202b15c0346": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b198db7700c46088b28e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1dffe87ac2339ec94882",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%CD_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "76c5cb806e826309ca17",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5528da5f287c080d0e74": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "95e58f39a435d185804b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6c30b67f98ea09442092",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%PDP_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1e36edaf5b8beccc3dce",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9fbc617323ccbcbd43e3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "fed6545230896607a6d5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "64357ef6120d06407017",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7d5b656ad0a10b0607d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%CTC_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9cc21e8e3eae03a330b9": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1f24735077e7a9a5212e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "bec07740871c9430817e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%TASA_C"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d4cb01f294d63a21e17c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4f31bcb61e86bc4674a6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7bc0d64e51880068575e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a38f1410b0cdbe40c98e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "70bba3a8d694061bd892",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9beb6070608c0ace41da": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f36a68325715c83e6836": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "8c5babb2040dd406c6e3": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2645eaa534bb89368959": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "11aaaf2a5731ca4e2e26": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "53d03e30d66338b733a0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4d3b7ef9d73ddb5a34d1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "TIPO_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "TIPO_PRODUCTO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "200ef983ddb0c10d10ec": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f77d0fb583aa702089ad",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "SITUACION_LABORAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "SITUACION_LABORAL"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "77021b0facb97c26a6a8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "08cf1b0e70538aad8c15",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "VENCIMIENTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "VENCIMIENTO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "dacf7cc5ab88876b5688": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "4860c0827e6b42134003",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_RIESGO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_RIESGO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "519ac0e9c167703cc911": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "efc2aa70ed78531830c2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_GESTOR"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c6264f4280629a0665c5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "162526f9982a36704e3c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cDEPARTAMENTO_CLIENTE"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cDEPARTAMENTO_CLIENTE"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2768a73cd7360c4a0848": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "6e660ca99ebca0d0e768",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cEST_CIVIL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cEST_CIVIL"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "adfdda070b0a653ac28e": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "20d18d8a6159300b1ea1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7c021d89070452b38877",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "70744675c029602833c7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0943ca4a2420ea680be1",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%CTC_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1cbc4b81aa6d1c375156": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2182af3bdb3a700a424c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c0f6f3e3e05d79ead937",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f8dcca9774a57e106b0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Int_CTC"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fotogestion_Cab"
+                        }
+                      },
+                      "Property": "RowNum"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4c1c101725195e1d05b1": {
+            "filters": {
+              "byName": {
+                "Filter370af7bcfc896158b09c": {
+                  "name": "Filter370af7bcfc896158b09c",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "a",
+                        "Entity": "Asignacion_Cab",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "cTRAMO"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "'TRAMO 3'"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "a",
+                                "Entity": "Asignacion_Cab",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "a"
+                                            }
+                                          },
+                                          "Property": "cTRAMO"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'TRAMO 0'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "8f4908c0103acaa41a56": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f8822fb0dd8e7499c4c8",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Efectividad_Detalle"
+                            }
+                          },
+                          "Property": "MONTO PDP"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "dbcf410449e65dca8cd0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c04843b82c0bb24c006e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Efectividad_Detalle"
+                            }
+                          },
+                          "Property": "MONTO PDP"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6241f61ccd0c8388810a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "64e2cbb20cb00b6d7177",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "25a15950be0093e6acb0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "PDP_CAP_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8a95dee7a5b404475696",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "PDP_CAP_ACUM"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "fbf7139d14e00ed06bea": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7a264431d5e5c3705ea9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%EFEC_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "52e07903b46084c032a3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3d58e0d006e97be11b8c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%EFEC_PDP"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "39d89b38241d907ac45e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "87cb11fdb8096267688b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "502150e0162526eb434b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "PDP_CAP_CONT_ACUM"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0b078f4bd35e1602687e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "PDP_CAP_CONT_ACUM"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "DIA_TRABAJO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "29c6a82905cbd30c09b5": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "78ff28aa092702e225b0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "TRAMOS"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "e",
+                                "Entity": "Efectividad_Detalle",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "e"
+                                            }
+                                          },
+                                          "Property": "TRAMOS"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'TRAMO 1'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "TRAMOS"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6bbd3fe98d703a858deb": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9be36c8180157613e4b0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "CEDENTE"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "CEDENTE"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f9950fc5eadd08389308": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ba941e699c2a48388dba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Efectividad_Detalle"
+                        }
+                      },
+                      "Property": "Periodo_AnoActual"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a869269cae0097c86bd2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1769c7c8db5571092622",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "UPPER_NOM_ASESOR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "6661d93d642c30ded093",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FG_Seg_Ranking"
+                            }
+                          },
+                          "Property": "CD"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "366021b013a0a422361a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_%CD"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "484dbea70cdad113946b",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_TC"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "aadec38b09aeec886b1a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FG_Seg_Ranking"
+                            }
+                          },
+                          "Property": "MONTO_PDP_N"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "816f2c579eda6a500a85",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_TICKET_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cf483442a998c89d50d0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_CONTENCION"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1f1695ad5d481315062e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_CANT_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2c8700e1363640850b09",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_ContarGestionesHumanas"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d245acca4578d0d91b4a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_%EFEC_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "63f599092059450a3bd0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "FG_Seg_Ranking"
+                            }
+                          },
+                          "Property": "IF_PDP_PAGADA"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "488e15f1c08e808220e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_ContarGestionesHumanas"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "UPPER_NOM_ASESOR"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "FG_Seg_Ranking.COD_GESTOR"
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "FG_Seg_Ranking.UPPER_NOM_ASESOR"
+                      ],
+                      "isCollapsed": true,
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": null
+                  }
+                }
+              ],
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1f29a39006a0382292b1": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b42552e22709c5ed7db7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4ad2088a08943a56207b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "abb41856723d49779d08",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "54a5e5c1263db97d9c88": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "5f2de9d9d73702b101eb",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "general": [
+                    {
+                      "properties": {
+                        "filter": {
+                          "filter": {
+                            "Version": 2,
+                            "From": [
+                              {
+                                "Name": "f",
+                                "Entity": "FG_Seg_Ranking",
+                                "Type": 0
+                              }
+                            ],
+                            "Where": [
+                              {
+                                "Condition": {
+                                  "In": {
+                                    "Expressions": [
+                                      {
+                                        "Column": {
+                                          "Expression": {
+                                            "SourceRef": {
+                                              "Source": "f"
+                                            }
+                                          },
+                                          "Property": "cTRAMO"
+                                        }
+                                      }
+                                    ],
+                                    "Values": [
+                                      [
+                                        {
+                                          "Literal": {
+                                            "Value": "'TRAMO 2'"
+                                          }
+                                        }
+                                      ]
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Basic'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ],
+                  "selection": [
+                    {
+                      "properties": {
+                        "strictSingleSelect": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "c31452e11458c710c000": {
+            "singleVisual": {
+              "visualType": "bookmarkNavigator",
+              "objects": {}
+            }
+          },
+          "15182923892806e04ad3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "740988af956288e9ecb2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Before'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "DIA_TEXT"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "6e900904aa7290048550": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "Filtereaa04a66aed73e19d287",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "f",
+                        "Entity": "FG_Seg_Ranking",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "f"
+                                        }
+                                      },
+                                      "Property": "UPPER_NOM_ASESOR"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "UPPER_NOM_ASESOR"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        },
+                        "isInvertedSelectionMode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "true"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "UPPER_NOM_ASESOR"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "db8be077e83ed5941b1d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7c777b7f41d35bb206ca",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cEST_CIVIL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "cEST_CIVIL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "acd2c5e234acd7b4b78e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "d34596d9496e035014c4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "baa5bc91000bd84eb296": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "9fcc7e632e0c3be16816",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "3c0625aebd503b0250d6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "580fef8501d52d038c2c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_%EFEC_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "84fa454a85000b3ae091": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "59bcdc31091da027b280",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ac169fb7b85b50caa7c5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "9f094ab6000e69082de7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_CONTENCION"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "1e78454790a0a43cd910": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {},
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4a445f1e99e1107740b0": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "a74cd80a5b372c9c4e45": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "80803a30aa6720750324",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "b0579d3536a447d5e8d6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a901282a199309c50dd3",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_%EFEC_PDP"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "99fcedfc602a935402b8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e03c2b2558962c6890c2",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a0d33e026e6237971e0e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "PERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "92557ed1cc3444d248eb",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas_Rank"
+                        }
+                      },
+                      "Property": "RANK_CONTENCION"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "clusteredColumnChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FG_Seg_Ranking"
+                        }
+                      },
+                      "Property": "COD_GESTOR"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "58fd9df16634760a40ba": {
+            "singleVisual": {
+              "visualType": "pageNavigator",
+              "objects": {}
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,67 @@
+table METAS_ACTIVAS
+	lineageTag: ba4709fa-6e2c-479d-bf70-3271a5fe98c9
+
+	column PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 046373a3-e9a0-4f75-9b8a-db642a18ad9d
+		summarizeBy: sum
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_ID
+		dataType: string
+		lineageTag: 997cf1f1-a495-4cc6-b9ac-0b80a9ad3667
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO
+		dataType: string
+		lineageTag: c9dc4a1d-c1a5-4a98-9b5f-1df1a80e5dbb
+		summarizeBy: none
+		sourceColumn: TRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_META
+		dataType: double
+		lineageTag: 52e12bc1-f9e8-45c6-b72e-4c7987f0ec96
+		summarizeBy: sum
+		sourceColumn: MONTO_META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PORCENTAJE
+		dataType: double
+		lineageTag: 76cc31f3-1e7b-40a6-9574-22f992a75335
+		summarizeBy: sum
+		sourceColumn: PORCENTAJE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGMETAS = METAS_ACTIVAS[PERIODO]&"-"&METAS_ACTIVAS[TRAMO]
+		lineageTag: d4c1f644-c38a-4322-9350-f7545ab9a434
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition METAS_ACTIVAS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\CNC-BLOQUEO\METAS_ACTIVAS_CNCBLOQ.xlsx"), null, true),
+				    METAS_ACTIVAS_Sheet = Origen{[Item="METAS_ACTIVAS",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(METAS_ACTIVAS_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAIGN_ID", type text}, {"TRAMO", type text}, {"MONTO_META", type number}, {"PORCENTAJE", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+

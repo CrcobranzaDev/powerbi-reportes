@@ -1,0 +1,74 @@
+table Fotogestion_Cab
+	lineageTag: 14016449-cb2b-4bc2-b2fa-fea6477b26bc
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: e641910b-4655-4272-bdfd-66dfd7209f88
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column conteo
+		dataType: int64
+		formatString: 0
+		lineageTag: 76e6ae37-268b-4c36-9928-55ffde339014
+		summarizeBy: sum
+		sourceColumn: conteo
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 2f9dec26-7830-4033-97c5-717105c053de
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: af7a865c-3ff7-4bac-8976-5b8aeb2419cf
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: d923937d-b0b1-4088-ac5d-ce9319090e81
+			defaultHierarchy: LocalDateTable_b52eb08f-3aa2-4980-90ba-fe316f9a5077.'Jerarquía de fechas'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DIA_TXT_TRABAJADO = FORMAT(Fotogestion_Cab[RowNum],"00")
+		lineageTag: 4ad564f2-1082-4164-bf13-3dbb9ffe9a67
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [RowNum]#(lf)      ,[conteo]#(lf)      ,[PERIODO]#(lf)      ,[FEC_GESTION]#(lf)  FROM [dbo].[DA_V_PBI_FOTOGESTION_CAB_CNC_TRAMOS]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

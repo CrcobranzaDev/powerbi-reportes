@@ -1,0 +1,200 @@
+table Medidas
+	lineageTag: aca0193e-144c-430f-b0aa-8db6a959a07c
+
+	measure Fecha_Ultimo_Gestion = "Gestiones hasta: "&MAX(Fotogestion_Det[call_date])
+		lineageTag: 69de8c17-35bb-45c0-803a-bce6e4c32118
+
+	measure T_Cltes_Cober = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 3ce28066-8fb4-48e6-a4c5-2232d2aa1c50
+
+	measure T_Gest_T = CALCULATE(sum(Fotogestion_Det[TGESTION]), FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 2690408b-80da-4cd6-b357-2025b81d0f2d
+
+	measure T_Clt_unicos = CALCULATE(sum(Asignacion_Cab[CLT]),Asignacion_Cab[n_periodo])
+		formatString: 0
+		lineageTag: e852a5d5-f8ec-4713-a267-dae1a3d6595e
+
+	measure %_Cob_Timing = DIVIDE([T_Cltes_Cober],[Clientes_Unicos_2],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7246c62d-f2aa-4908-a360-f486b2e7deb6
+
+	measure T_Int_Timing = DIVIDE([T_Gest_T],[Clientes_Unicos_2],0)
+		formatString: #,0.0
+		lineageTag: 49bfaf2e-0574-481e-964d-25f29d9ee698
+
+	measure H_Cltes_Cober = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[TGESTHUMAN]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: c7cb4b26-2663-4c14-9bc2-7a60819fa402
+
+	measure H_Gest_T = CALCULATE(sum(Fotogestion_Det[TGESTHUMAN]), FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: db641751-560f-4c63-87ef-3b3a1d8063a7
+
+	measure %_Cob_Hum_Timing = DIVIDE([H_Cltes_Cober],[Clientes_Unicos_2],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: de625756-4212-4eee-81b2-67ed0b85cf2c
+
+	measure H_Int_Timing = DIVIDE([H_Gest_T],[Clientes_Unicos_2],0)
+		formatString: #,0.0
+		lineageTag: d111fc6b-2edc-4412-8214-2691278c37e6
+
+	measure CD_ACUM = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[CD]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 77896e5d-2926-47a3-bc91-f2256c2b057b
+
+	measure %CD_ACUM = DIVIDE([CD_ACUM],[Clientes_Unicos_2],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 680106cf-5719-4c57-9cbb-abaa24b5b924
+
+	measure PDP_ACUM = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[PDP]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: 0
+		lineageTag: 145def59-ba5d-4ec9-890f-1e332794986f
+
+	measure %PDP_ACUM = DIVIDE([PDP_ACUM],[Clientes_Unicos_2],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 3b419930-8ad9-495e-9552-92a1beb54227
+
+	measure CTC_ACUM = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[CTC]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 602be365-dfc5-42de-822c-936375e7afbd
+
+	measure %CTC_ACUM = DIVIDE([CTC_ACUM],[Clientes_Unicos_2],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 36fe1e4a-e2fb-434c-a1a9-f18b8c9f38b5
+
+	measure %TASA_C = DIVIDE([PDP_ACUM],[CD_ACUM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 0f5bc3ca-e70e-477b-9250-14c939fada3b
+
+	measure CD_Gest_T = CALCULATE(sum(Fotogestion_Det[TGESTION]),Fotogestion_Det[CD]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: a9a4220f-3541-4907-84f6-8d3d5c52c44b
+
+	measure Int_CD = DIVIDE([CD_Gest_T],[CD_ACUM],0)
+		formatString: #,0.0
+		lineageTag: 3ebda089-69b5-473a-8981-d9730c1df52f
+
+	measure T_CD_CLT_UNICOS = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[CD]=1)
+		formatString: 0
+		lineageTag: c1ac3532-9144-49d0-ba7c-f1b25b809606
+
+	measure MPDP_ACUM = CALCULATE(SUM(Efectividad[MONTO CAPITAL]), FILTER(ALL(Efectividad),Efectividad[FECHA  PDP]<=MAX(Efectividad[FECHA  PDP]) && MONTH(Efectividad[FECHA  PDP])=MONTH(MAX(Efectividad[FECHA  PDP]))))
+		formatString: #,0.00
+		lineageTag: a54a8245-1871-4851-86ae-3760a383dde5
+
+	measure MCAP_CONT_ACUM = CALCULATE(SUM(Efectividad_Detalle[CAPITAL_CONTENIDO]), FILTER(ALL(Efectividad_Detalle),Efectividad_Detalle[FECHA_PDP]<=MAX(Efectividad_Detalle[FECHA_PDP]) && MONTH(Efectividad_Detalle[FECHA_PDP])=MONTH(MAX(Efectividad_Detalle[FECHA_PDP]))))
+		formatString: #,0.00
+		lineageTag: 2a1528d1-1a83-4544-b91d-5bfc0d37b0d5
+
+	measure %EFEC_PDP = DIVIDE([PDP_CAP_CONT_ACUM],[PDP_CAP_ACUM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 6d2b8a63-3ca8-4e44-bf68-6636cb94d8db
+
+	measure PDP_CAP_ACUM = CALCULATE(SUM(Efectividad_Detalle[CAPITAL]),FILTER(ALLSELECTED(Efectividad_Detalle),Efectividad_Detalle[FECHA_PDP]<=MAX(Efectividad_Detalle[FECHA_PDP]) &&MONTH(Efectividad_Detalle[FECHA_PDP])=MONTH(MAX(Efectividad_Detalle[FECHA_PDP]))))
+		formatString: #,0
+		lineageTag: 066abda2-145c-4a65-9396-45f0df52885e
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure PDP_CAP_CONT_ACUM = CALCULATE(SUM(Efectividad_Detalle[CAPITAL_CONTENIDO]),FILTER(ALLSELECTED(Efectividad_Detalle),Efectividad_Detalle[FECHA_PDP]<=MAX(Efectividad_Detalle[FECHA_PDP]) &&MONTH(Efectividad_Detalle[FECHA_PDP])=MONTH(MAX(Efectividad_Detalle[FECHA_PDP]))))
+		formatString: #,0
+		lineageTag: d2cb501a-0b4c-44f4-9a2e-7c0fc637f764
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure T_CDP = CALCULATE(DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO]), Asignacion_Det[cPERIODO],Asignacion_Det[Marca_CDP]=1)
+		formatString: 0
+		lineageTag: c44803e0-ffa0-4b49-8428-f3f9d021e5e1
+
+	measure KPI_CTC = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[CTC]=1)
+		formatString: #,0
+		lineageTag: d90f4eb6-fc35-4255-ae75-e27db92fd83a
+
+	measure CI_ACUM = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]), Fotogestion_Det[CI]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: 0
+		lineageTag: f0eee388-74bb-426e-98ad-96363167b7cc
+
+	measure CTC_Gest_T = CALCULATE(SUM(Fotogestion_Det[TGESTION]),Fotogestion_Det[CTC]=1, FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION]) && MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 065cdce7-d60f-4cb4-8122-851e49ee6ddf
+
+	measure Int_CTC = DIVIDE([CTC_Gest_T],[CTC_ACUM],0)
+		formatString: #,0.0
+		lineageTag: 05cf7f33-e828-491c-9135-69a44fe1c50f
+
+	measure Importe_Capital_CD = ```
+			
+			VAR ClientesCD = 
+			    CALCULATETABLE(
+			        VALUES(Fotogestion_Det[DNI]),
+			        Fotogestion_Det[CD] = 1,
+			        FILTER(ALL(Fotogestion_Det), 
+			            Fotogestion_Det[FEC_GESTION] <= MAX(Fotogestion_Det[FEC_GESTION]) &&
+			            MONTH(Fotogestion_Det[FEC_GESTION]) = MONTH(MAX(Fotogestion_Det[FEC_GESTION]))
+			        )
+			    )
+			RETURN
+			    CALCULATE(
+			        SUM(Asignacion_Det[Capital]),
+			        Asignacion_Det[cNUM_DOCUMENTO] IN ClientesCD
+			    )
+			```
+		formatString: #,0
+		lineageTag: 1041e400-a710-4d89-9b73-ea786fd1b932
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Clientes_Unicos_2 = DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO])
+		formatString: 0
+		lineageTag: 1accff23-c3ec-4dcb-b6d2-04939c8604e5
+
+	measure PDP_MONTO_DIA =
+			
+			SUMX(
+			    FILTER(Fotogestion_Det, Fotogestion_Det[status] = "CEPP"),
+			    VAR Texto = SUBSTITUTE(TRIM(Fotogestion_Det[MONTO_PDP]), ",", "")
+			    VAR PosPunto = SEARCH(".", Texto, 1, 0)
+			    VAR Entero = IF(PosPunto = 0, Texto, LEFT(Texto, PosPunto - 1))
+			    VAR Decimales = IF(PosPunto = 0, "", MID(Texto, PosPunto + 1, 10))
+			    RETURN
+			        IFERROR(VALUE(Entero), BLANK())
+			            + IF(
+			                Decimales = "",
+			                BLANK(),
+			                IFERROR(DIVIDE(VALUE(Decimales), POWER(10, LEN(Decimales))), BLANK())
+			            )
+			)
+		lineageTag: 866f317c-b46c-4865-8d46-027d888a4c51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure PDP_CANT_DIA =
+			
+			CALCULATE(
+			    COUNTROWS(Fotogestion_Det),
+			    KEEPFILTERS(Fotogestion_Det[status] = "CEPP")
+			)
+		formatString: 0
+		lineageTag: d3a551dd-1e7f-4c47-9ae7-79dc3cc62155
+
+	measure TICKET_PROM_PDP =
+			
+			DIVIDE([PDP_MONTO_DIA], [PDP_CANT_DIA])
+		lineageTag: bb3acd6d-90ee-437b-99a5-c5f7f53f9e2d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas-7465b8b5-86d5-4b42-a555-c8fc75a17cc4 = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

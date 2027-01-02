@@ -1,0 +1,902 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "NOMBRE Y TIPO DE PRODUCTOS",
+  "name": "Bookmark1b7f6a405e43636bf4d6",
+  "options": {
+    "targetVisualNames": [
+      "32cdec98736942472bb2",
+      "1da0fde919d2b4043473",
+      "5fef245240c2b9943807",
+      "52381518bd90c5171807",
+      "2e5e13aa0c6204897a69",
+      "1f2686b06c64a9b8bea5",
+      "598284345d70d1202389",
+      "dc1000fb3ec9ecad2b59",
+      "8abbbcfb5b8840878762",
+      "e8b547e98290365a9367",
+      "f2fe75ae2aa51dda4834",
+      "161b7d390b53632d809e",
+      "4bab0e1017b8b9292073",
+      "7f2acca0803000cdb61b",
+      "468ce715c7b9e908bced",
+      "6548b27659683d47331a",
+      "8d51a8bfcad4a916012e",
+      "91baef3066a09e03c178"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "ReportSectiona27ea9cf93c5bb27602c",
+    "sections": {
+      "ReportSectiona27ea9cf93c5bb27602c": {
+        "visualContainers": {
+          "32cdec98736942472bb2": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "1da0fde919d2b4043473": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "5fef245240c2b9943807": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "772be7d0c0020a419cbd",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medida_Pagos_KPI"
+                        }
+                      },
+                      "Property": "Fecha_Gest_Contencion_Corte"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "52381518bd90c5171807": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "161b7d390b53632d809e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "15e2915e5c6c960c78d1",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fdaba3e6075430828b94",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0ff998697a61b7413215",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2c0def92d9e30ad497e3",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTRAMO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4bab0e1017b8b9292073": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "dae5dafc4b07b0e162ad",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a7105120418568b02a4c",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a9c5f754601160950307",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "09ed3ae1e816c290a7c0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cTIP_PRODUCTO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "7f2acca0803000cdb61b": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3ee708814d0303900838",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_CODIGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1c5cda831825a84a1d8e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4f7035f850828e140503",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "143cbafd872971429910",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_CODIGO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_CODIGO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "468ce715c7b9e908bced": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "53e6e527015c627ecc0d",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "ffc589bda9801276b1ba",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "daae9e1f0cb304013417",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4262517ede2a423116be",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6548b27659683d47331a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "eb5da3ce94c60b2a84b0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "7c02a1f5ac3910a5c4c0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "feee9990245eb548b4e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "27c69ea8e4107c40383e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cNOM_PRODUCTO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8d51a8bfcad4a916012e": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "2a7deac8436531406067",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_NUEVO"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "cab3996f8e7aedb30353",
+                  "type": "Advanced",
+                  "expression": {
+                    "Aggregation": {
+                      "Expression": {
+                        "Column": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Asignacion_Det"
+                            }
+                          },
+                          "Property": "CLT_REASIG"
+                        }
+                      },
+                      "Function": 0
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "2d323d5593c17561d5ec",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MORA"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c11c55672622eac90100",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                },
+                {
+                  "Direction": 1,
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MORA"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MORA"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {
+      "merge": {
+        "outspacePane": [
+          {
+            "properties": {
+              "expanded": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

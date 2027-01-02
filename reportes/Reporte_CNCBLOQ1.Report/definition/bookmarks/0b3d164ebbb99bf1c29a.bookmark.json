@@ -1,0 +1,1478 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "AVANCE",
+  "name": "0b3d164ebbb99bf1c29a",
+  "options": {
+    "targetVisualNames": [
+      "fb45ad6dc64d46be5dbf",
+      "e8fae0bea701a091c50d",
+      "ff322024d08dc5cece91",
+      "e12383738afc1bc07ec6",
+      "5fc1582d24e6a38a46ef",
+      "fcb4483128f847ca1a4d",
+      "9b077c09bb7916043dd0",
+      "5b91de60343d3255a5d4",
+      "4f1efcf4af6d40965658",
+      "bc170efda6dea3095550",
+      "efafe570396a5e0a776d",
+      "2734152336512e384cc7",
+      "85962aaf2e8a5421f3e3",
+      "8e33880f34d09d94d014",
+      "2499d072fd6f39e44211",
+      "0ad5df6007edd9903ad2",
+      "0ae03e6b573e77848eda",
+      "19b38afa1e8274f34775",
+      "36ad156517b06bfc9561",
+      "e4eeded519f956343974",
+      "57d6de36697e6bc1c606",
+      "47ef0a83534cc2961aa8",
+      "87f30b2feda8fc6e071a",
+      "a4da5e04d840a3c80d1a"
+    ]
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "e9b580e18d423290ac1a",
+    "sections": {
+      "e9b580e18d423290ac1a": {
+        "visualContainers": {
+          "fb45ad6dc64d46be5dbf": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "e8fae0bea701a091c50d": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "ff322024d08dc5cece91": {
+            "singleVisual": {
+              "visualType": "image",
+              "objects": {}
+            }
+          },
+          "e12383738afc1bc07ec6": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "a9ff366a0800c60d6eb6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Fecha_Gest_Pago_Corte"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "card",
+              "objects": {}
+            }
+          },
+          "5fc1582d24e6a38a46ef": {
+            "filters": {
+              "byName": {
+                "Filteree6cff7e6e86e6c35ac3": {
+                  "name": "Filteree6cff7e6e86e6c35ac3",
+                  "type": "Categorical",
+                  "filter": {
+                    "Version": 2,
+                    "From": [
+                      {
+                        "Name": "a",
+                        "Entity": "Asignacion_Cab",
+                        "Type": 0
+                      }
+                    ],
+                    "Where": [
+                      {
+                        "Condition": {
+                          "Not": {
+                            "Expression": {
+                              "In": {
+                                "Expressions": [
+                                  {
+                                    "Column": {
+                                      "Expression": {
+                                        "SourceRef": {
+                                          "Source": "a"
+                                        }
+                                      },
+                                      "Property": "cPERIODO"
+                                    }
+                                  }
+                                ],
+                                "Values": [
+                                  [
+                                    {
+                                      "Literal": {
+                                        "Value": "null"
+                                      }
+                                    }
+                                  ]
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              }
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "fcb4483128f847ca1a4d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "27973b439ba307ec69a0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tramo_Mora"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tramo_Mora"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9b077c09bb7916043dd0": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "02ee04986965e7e05349",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Fec_Facturacion"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Fec_Facturacion"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "5b91de60343d3255a5d4": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "87835e2fbb470bdacebc",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Cartera"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Cartera"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "4f1efcf4af6d40965658": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1d1bfa38a62683276705",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Zona"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Zona"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "bc170efda6dea3095550": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "12f1080eb7b328239632",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "CLASF_RCC"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "CLASF_RCC"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "efafe570396a5e0a776d": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "0c29dc50007a39c92bad",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Estado_Civil"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Estado_Civil"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2734152336512e384cc7": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "578580400038ca121d00",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_CAPITAL"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "85962aaf2e8a5421f3e3": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "de603bc97aa944b5d1a4",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MIN_FACTURADO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "RANGO_MIN_FACTURADO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "8e33880f34d09d94d014": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "24c370e9411dea361b3c",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sit_Laboral"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sit_Laboral"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "2499d072fd6f39e44211": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "ecad6e7a82cc2a919776",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tipo_Tarjeta"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Tipo_Tarjeta"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0ad5df6007edd9903ad2": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "bd114c8f78142c0b0200",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sexo"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "Sexo"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "0ae03e6b573e77848eda": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "21c7a418bd640405ec58",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "COD_ACCION"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "activeProjections": {
+                "Values": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "COD_ACCION"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "19b38afa1e8274f34775": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "e9420f28de7453b39948",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a8906da0428a8dc02b22",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "e0855c67da7c77703572",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "SOLES_Recupero_Diario"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "SOLES_Recupero_Diario"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "36ad156517b06bfc9561": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "77ef48b57bdaa44b3950",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a1595768d8374207951e",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "abb00e83937079cd62c4",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "SOLES_Recupero_Diario"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e4eeded519f956343974": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "75731330940d6b01b746",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Cant_Pagos"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4256dd459d7dd5bd5003",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Diario"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "0b5b73c0b9488b709093",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1d3557498e3731aca008",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d1dd3266e04a8ce784c2",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "a7d01c59274837ed9c7e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Tic_Pagos"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  }
+                ],
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "57d6de36697e6bc1c606": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f36af60aa5ae88650b41",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4cd2d0a92988455787e0",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "8b90c9de650dd99e645a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "SOLES_Recupero_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "SOLES_Recupero_Acumulado"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "47ef0a83534cc2961aa8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "3311edb08e2c7de90812",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "5409dbd105b8902410e6",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fbaf0c985524ca18c089",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "Recupero_Acumulado"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "87f30b2feda8fc6e071a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "b75345ab1b1b49cbd91e",
+                  "type": "Advanced",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "30df61500548273e23d9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Efic_Recupero_Capital"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "980fd8ed8daa15718e04",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineChart",
+              "objects": {},
+              "orderBy": [
+                {
+                  "Direction": 2,
+                  "Expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Efic_Recupero_Capital"
+                    }
+                  }
+                }
+              ],
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_N"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "a4da5e04d840a3c80d1a": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "13ec7f8f3d6108cda593",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "abc167f454b006c5c0d5",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Medidas"
+                        }
+                      },
+                      "Property": "%Efic_Recupero_Capital"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4cb2a177b594c7ee9e2a",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Columns": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Pagos_Det"
+                        }
+                      },
+                      "Property": "DIA_TXT_PAGO"
+                    }
+                  }
+                ],
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Asignacion_Cab"
+                        }
+                      },
+                      "Property": "cPERIODO"
+                    }
+                  }
+                ]
+              },
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    },
+    "objects": {}
+  }
+}

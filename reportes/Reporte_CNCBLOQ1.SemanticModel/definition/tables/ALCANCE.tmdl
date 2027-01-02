@@ -1,0 +1,237 @@
+table ALCANCE
+	lineageTag: 49329335-9ca1-4ec5-aa0b-b4a129d3c38b
+
+	column SUPERVISOR
+		dataType: string
+		lineageTag: 59cc3b16-ce49-406f-b825-fcd4905229c4
+		summarizeBy: none
+		sourceColumn: SUPERVISOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: b764a8da-1907-44ca-97ce-71a48aa0a7e0
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASIG_EMP_COB
+		dataType: string
+		lineageTag: 937fbd56-fb14-48e3-8630-ca8862927309
+		summarizeBy: none
+		sourceColumn: ASIG_EMP_COB
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO_ASIGNADO
+		dataType: string
+		lineageTag: 8d8ef8d5-5709-4e49-a564-26d9cfd98e35
+		summarizeBy: none
+		sourceColumn: TRAMO_ASIGNADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_REPROG_MOROSOS
+		dataType: int64
+		formatString: 0
+		lineageTag: 543daa1b-ba32-4eae-a014-bbac4604120d
+		summarizeBy: sum
+		sourceColumn: FLG_REPROG_MOROSOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_REPROG_ESTE_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 42b74492-f415-4b08-a823-032a966bf913
+		summarizeBy: sum
+		sourceColumn: FLG_REPROG_ESTE_MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO_LMT
+		dataType: string
+		lineageTag: dcb84884-28ce-41f1-bcbd-5c7f950c5731
+		summarizeBy: none
+		sourceColumn: SEGMENTO_LMT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_SOLICITA_REF
+		dataType: int64
+		formatString: 0
+		lineageTag: a5168f32-e5cf-4fef-bb87-b036d2a6b3ed
+		summarizeBy: sum
+		sourceColumn: FLG_SOLICITA_REF
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALDO_TOTAL
+		dataType: double
+		lineageTag: 3b6a36a6-b665-47e0-8beb-972cbba24637
+		summarizeBy: sum
+		sourceColumn: SALDO_TOTAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALDO_CAPITAL
+		dataType: double
+		lineageTag: 75012501-9b01-4821-91b0-dd24207b7650
+		summarizeBy: sum
+		sourceColumn: SALDO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALDO_FACTURADO_ANT
+		dataType: double
+		lineageTag: a27f303e-eac4-4b3a-8118-6749794b5934
+		summarizeBy: sum
+		sourceColumn: SALDO_FACTURADO_ANT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEUDA_CAMPAÑA
+		dataType: string
+		lineageTag: 1bb18b92-325c-4877-88e2-859bce2524c5
+		summarizeBy: none
+		sourceColumn: DEUDA_CAMPAÑA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAG_MIN_FACTURADO
+		dataType: double
+		lineageTag: 1762c8d2-eba2-437e-b140-44334af0e0be
+		summarizeBy: sum
+		sourceColumn: PAG_MIN_FACTURADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_MTO_REC
+		dataType: double
+		lineageTag: 24036de2-d93e-4e98-9b26-ee2702dad2ad
+		summarizeBy: sum
+		sourceColumn: META_MTO_REC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BONO_POR_REPROG
+		dataType: int64
+		formatString: 0
+		lineageTag: 980a366b-a690-4013-9a1a-76330d26f06e
+		summarizeBy: sum
+		sourceColumn: BONO_POR_REPROG
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_ACOTADO_A_PAGO_MIN
+		dataType: int64
+		formatString: 0
+		lineageTag: b58cc32d-bd7a-4746-85d4-1918d662823f
+		summarizeBy: sum
+		sourceColumn: REC_ACOTADO_A_PAGO_MIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAGOS
+		dataType: double
+		lineageTag: 4fbc9c8a-ddc7-4b3c-be6c-61dab2f2399b
+		summarizeBy: sum
+		sourceColumn: PAGOS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ALCANCE
+		dataType: double
+		lineageTag: d14d5d51-6221-4b00-9397-88f6c26cd741
+		summarizeBy: sum
+		sourceColumn: ALCANCE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FORMULA
+		dataType: string
+		lineageTag: b6ca5a4f-3b3d-40ad-8967-b04dfe98f20a
+		summarizeBy: none
+		sourceColumn: FORMULA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_ORIG
+		dataType: int64
+		formatString: 0
+		lineageTag: 56e95f69-33f6-433c-9a52-45f96fcfcd2e
+		summarizeBy: sum
+		sourceColumn: FEC_ORIG
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA PAGO'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6ce513a4-a54f-4168-b9fe-31f989dc4aa0
+		summarizeBy: none
+		sourceColumn: FECHA PAGO
+
+		variation Variación
+			isDefault
+			relationship: f40cd735-6b9a-41c3-9585-9802559d1e00
+			defaultHierarchy: LocalDateTable_f7c363d8-a7dd-4ba4-bb5c-6839a02892b1.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PERIODO
+		dataType: string
+		lineageTag: 0852fd45-c3ef-4af0-8601-dd1d6595100e
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGALCANCE = ALCANCE[PERIODO]&"-"&ALCANCE[NUM_CTA]
+		lineageTag: 5e3774a1-9245-4320-aaf3-51237f3e94f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avance_Recupero = ALCANCE[ALCANCE]
+		formatString: #,0
+		lineageTag: 53235f24-ea75-4255-8b14-607ef4b20f9e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition ALCANCE = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\CNC-BLOQUEO\AVANCE ANDRES.xlsx"), null, true),
+				    ALCANCE_Sheet = Origen{[Item="ALCANCE",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(ALCANCE_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"SUPERVISOR", type text}, {"NUM_CTA", type text}, {"ASIG_EMP_COB", type text}, {"TRAMO_ASIGNADO", type text}, {"FLG_REPROG_MOROSOS", Int64.Type}, {"FLG_REPROG_ESTE_MES", Int64.Type}, {"SEGMENTO_LMT", type text}, {"FLG_SOLICITA_REF", Int64.Type}, {"SALDO_TOTAL", type number}, {"SALDO_CAPITAL", type number}, {"SALDO_FACTURADO_ANT", type number}, {"DEUDA_CAMPAÑA", type any}, {"PAG_MIN_FACTURADO", type number}, {"META_MTO_REC", type number}, {"BONO_POR_REPROG", Int64.Type}, {"REC_ACOTADO_A_PAGO_MIN", Int64.Type}, {"PAGOS", type number}, {"ALCANCE", type number}, {"FORMULA", type any}, {"FEC_ORIG", Int64.Type}, {"FECHA PAGO", type date}, {"PERIODO", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

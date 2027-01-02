@@ -1,0 +1,74 @@
+table Fotogestion_Cab
+	lineageTag: f35c3d45-9a29-4233-b532-8e5444f3919d
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: ca3303a7-0516-4167-bcf8-545b3bc7e468
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 598ba849-7852-4012-9fa9-93f463e06801
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: 9e144adc-2b22-4480-af72-60df2c2445ad
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 39cbc5cf-fb39-4a11-beb8-c91a67842e81
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: b5479d26-48e8-46a3-8e38-41d4cd78200a
+			defaultHierarchy: LocalDateTable_6963cf8f-7f93-42a2-8319-42ebb6a4ad81.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column conteo
+		dataType: int64
+		formatString: 0
+		lineageTag: 2edc10e9-acdf-43ff-9c30-e64794956c43
+		summarizeBy: sum
+		sourceColumn: conteo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT_TRABAJADO = FORMAT(Fotogestion_Cab[RowNum],"00")
+		lineageTag: 6257e4a2-0e99-4081-a6ec-2387baf96a7d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [RowNum]#(lf)      ,[PERIODO]#(lf)      ,[CAMPANIA]#(lf)      ,[FEC_GESTION]#(lf)      ,[conteo]#(lf)  FROM [dbo].[DA_V_ACT_PBI_FOTOGESTION_CAB_CNCT0]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

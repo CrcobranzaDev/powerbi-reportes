@@ -1,0 +1,131 @@
+table Calendario
+	lineageTag: a8e0d96f-7894-4c28-aac6-52bd8ae23258
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 7df06d3c-f740-4793-adfb-0141d25a9002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variación
+			isDefault
+			relationship: e706e259-666f-4154-9da1-c3a46caddd2c
+			defaultHierarchy: LocalDateTable_be7e56b6-0c7c-4b48-9253-a6f19f9cd614.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Año
+		formatString: 0
+		lineageTag: 52d80d44-f72f-45fa-92f9-de7889858f2c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Mes Nr'
+		lineageTag: 9f12ac8c-e701-4f2b-96d0-b06dc60d2029
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Mes Nr]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Mes
+		lineageTag: 89b7e4aa-ebc1-468d-a58b-4b8267320689
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Semana Nr'
+		formatString: 0
+		lineageTag: fc682de0-2ac1-4146-b53d-3074669556fe
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia Semana Nr]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia semana'
+		lineageTag: d337c6fc-d90d-4cb1-b462-3ea43fa8d50e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 1b62899a-3bfc-417a-b8db-c6b30e29c5fb
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		lineageTag: a98cae8d-13f4-42a0-9a72-5f34e76feccf
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia]
+		sortByColumn: Dia_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_n
+		lineageTag: 4e4d3756-3158-4be3-8438-0e1cf1d4b75a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia_n]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Periodo
+		lineageTag: 34476f57-eaa8-48f8-88f2-fe82d2a1e58e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Periodo]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Per_n
+		lineageTag: 80b1f1aa-7927-4122-8aa3-f3459e4c6ca7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Per_n]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Per_T
+		lineageTag: 571ed309-7061-47de-9e41-42a58c695445
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Per_T]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Dia Trabajo Nr'
+		formatString: 0
+		lineageTag: b41c8bcc-aa2c-4fd5-ac6b-c81debd4ef3c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Dia Trabajo Nr]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario-d706b71e-d4da-4527-bbab-23167474b230 = calculated
+		mode: import
+		source = ADDCOLUMNS (CALENDAR(DATE(2023,08,01),DATE(2025,12,31)), "Año", YEAR ( [Date] ), "Mes Nr", FORMAT ( [Date], "M" )*1, "Mes", FORMAT ( [Date], "mmmm" ), "Dia Semana Nr", WEEKDAY ( [Date] ), "Dia semana", FORMAT ( [Date], "dddd" ), "Trimestre", "T" & FORMAT ( [Date], "Q" ),"Dia", FORMAT ( [Date], "dd" ),"Dia_n",FORMAT([Date],"dd")*1,"Periodo",FORMAT([Date],"mmm-yy"),"Per_n",FORMAT([Date],"yyyymm")*1,"Per_T",FORMAT([Date],"yyyymm"), "Dia Trabajo Nr", IF(WEEKDAY ( [Date] )<>1,1,0)  )
+
+	annotation PBI_Id = 9cfed283a8fb4c45977761d744db3783
+

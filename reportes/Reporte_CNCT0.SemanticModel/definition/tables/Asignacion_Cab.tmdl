@@ -1,0 +1,165 @@
+table Asignacion_Cab
+	lineageTag: 266275f5-8bf4-42b3-9f80-b05ddc7d6277
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 88f14958-5802-4f59-a033-7039a4172289
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASF_RCC
+		dataType: string
+		lineageTag: 6897472a-3e44-4616-b68c-775f2f251b06
+		summarizeBy: none
+		sourceColumn: CLASF_RCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sit_Laboral
+		dataType: string
+		lineageTag: 8dbcd2b9-9d17-4971-a907-fd410d0c624d
+		summarizeBy: none
+		sourceColumn: Sit_Laboral
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 4e896db5-d694-4640-9013-c11b3cd14946
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Civil
+		dataType: string
+		lineageTag: 2a06bac7-7d46-49f9-a1bc-71a22303289f
+		summarizeBy: none
+		sourceColumn: Estado_Civil
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ACCION
+		dataType: string
+		lineageTag: 1a1acdfa-9d27-4cdd-a529-0d9de4b3afe9
+		summarizeBy: none
+		sourceColumn: COD_ACCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Tarjeta
+		dataType: string
+		lineageTag: 03c89898-f6c4-4c77-a2a4-c4d7e107348e
+		summarizeBy: none
+		sourceColumn: Tipo_Tarjeta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reclamo
+		dataType: string
+		lineageTag: 765dc49d-8a18-4bd2-b5f2-532a307670c8
+		summarizeBy: none
+		sourceColumn: Reclamo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: 5e3ca5ed-d5fa-4e87-afb5-2d8da1f443c5
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cartera
+		dataType: string
+		lineageTag: b3e93f2e-ee6b-4302-932f-86ac3ff7daa2
+		summarizeBy: none
+		sourceColumn: Cartera
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tramo_Mora
+		dataType: string
+		lineageTag: 740cc5b4-1003-4434-9a56-7eb9f3e16461
+		summarizeBy: none
+		sourceColumn: Tramo_Mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fec_Facturacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e1e610e-462c-48fb-a551-09e8f36b7fb2
+		summarizeBy: none
+		sourceColumn: Fec_Facturacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_CAPITAL
+		dataType: string
+		lineageTag: 29cc70f0-3c17-4706-90ff-60533e10227d
+		summarizeBy: none
+		sourceColumn: RANGO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_MIN_FACTURADO
+		dataType: string
+		lineageTag: 7074cffd-91b2-48a8-acb6-faa218f727f9
+		summarizeBy: none
+		sourceColumn: RANGO_MIN_FACTURADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: int64
+		formatString: 0
+		lineageTag: cce37935-cff8-47e5-89e5-adb8ba4ab5c4
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGRESUMEN = Asignacion_Cab[cPERIODO]&"-"&Asignacion_Cab[Puntuacion]&"-"&Asignacion_Cab[Tramo_Mora]&"-"&Asignacion_Cab[Cartera]&"-"&Asignacion_Cab[CLASF_RCC]&"-"&Asignacion_Cab[COD_ACCION]&"-"&Asignacion_Cab[Estado_Civil]&"-"&Asignacion_Cab[Rango_Edad]&"-"&Asignacion_Cab[Fec_Facturacion]&"-"&Asignacion_Cab[RANGO_CAPITAL]&"-"&Asignacion_Cab[RANGO_MIN_FACTURADO]&"-"&Asignacion_Cab[Reclamo]&"-"&Asignacion_Cab[Sexo]&"-"&Asignacion_Cab[Sit_Laboral]&"-"&Asignacion_Cab[Tipo_Tarjeta]&"-"&Asignacion_Cab[Zona]&"-"&Asignacion_Cab[Estado]
+		lineageTag: 7d1454b0-149b-4b57-86c6-6de809703626
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SG_Sexo = IF(Asignacion_Cab[Sexo]="F","1. Femenino","2. Masculino")
+		lineageTag: ad623602-ec58-44fa-b6c8-ff3f72eac336
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Puntuacion
+		dataType: string
+		lineageTag: 66e0c327-3d25-42b6-8ec7-66c468672c26
+		summarizeBy: none
+		sourceColumn: Puntuacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rango_Edad
+		dataType: string
+		lineageTag: 997053de-7bad-463c-81d3-152ad9f1b4c3
+		summarizeBy: none
+		sourceColumn: Rango_Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cPERIODO]#(lf)      ,[CLASF_RCC]#(lf)      ,[Sit_Laboral]#(lf)      ,[Puntuacion]#(lf)      ,[Zona]#(lf)      ,[Estado_Civil]#(lf)      ,[COD_ACCION]#(lf)      ,[Tipo_Tarjeta]#(lf)      ,[Reclamo]#(lf)      ,[Sexo]#(lf)      ,[Rango_Edad]#(lf)      ,[Cartera]#(lf)      ,[Tramo_Mora]#(lf)      ,[Fec_Facturacion]#(lf)      ,[RANGO_CAPITAL]#(lf)      ,[RANGO_MIN_FACTURADO]#(lf)      ,[Estado]#(lf)  FROM [dbo].[DA_V_ACT_PBI_ASIGNACION_CAB_CNCT0]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

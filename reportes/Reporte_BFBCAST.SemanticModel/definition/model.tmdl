@@ -1,0 +1,43 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Asignacion_Det","Asignacion_Cab","Fotogestion_Det","Fotogestion_Cab","Pagos_Det","Pagos_Cab","Medida_Timing","Medida_Asignacion","Medida_Pagos_KPI","Medida_Contencion","Medidas_KPIs","METAS_ACTIVAS","Fotogestion_PDP"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table Asignacion_Det
+ref table DateTableTemplate_957808e2-25ba-46e3-93d4-b2fb8736ba66
+ref table LocalDateTable_df054322-dfc3-40f5-a634-ff7fb6954078
+ref table LocalDateTable_893d41f9-58b8-4611-a187-cc33f4c35339
+ref table LocalDateTable_a806825b-abcc-4206-b3db-3f5d7e4f6813
+ref table Asignacion_Cab
+ref table Fotogestion_Det
+ref table LocalDateTable_912cca11-f38e-41c6-a4d9-e03f3698a43e
+ref table Fotogestion_Cab
+ref table Pagos_Det
+ref table Pagos_Cab
+ref table LocalDateTable_b452fdc6-44fe-4214-a287-11698190b677
+ref table Calendario
+ref table LocalDateTable_6a5280cf-082f-4032-a116-c09ffc1652ed
+ref table Medida_Timing
+ref table Medida_Asignacion
+ref table Medida_Pagos_KPI
+ref table Medida_Contencion
+ref table Calendario_Contenido
+ref table LocalDateTable_e6e40bf9-8a10-4877-b9aa-72e3336bc5cf
+ref table Medidas_KPIs
+ref table METAS_ACTIVAS
+ref table Calendario_Fotogestion
+ref table LocalDateTable_fa521aa0-3ee6-4a00-92bb-068d0786b5cd
+ref table Fotogestion_PDP
+ref table LocalDateTable_e17a2215-8aa2-4e79-8041-91ff2914678d
+
+ref cultureInfo es-ES
+

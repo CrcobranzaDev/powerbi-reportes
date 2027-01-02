@@ -1,0 +1,91 @@
+relationship ca6f1dbe-c72a-4e9e-8c92-6fb292575ebd
+	fromColumn: Asignacion_Det.ID_ASIGRESUMEN
+	toColumn: Asignacion_Cab.ID_ASIGRESUMEN
+
+relationship 7817b8c4-8afe-42cc-a4d8-09e40ca52d2b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario_Fotogestion.Date
+	toColumn: LocalDateTable_b438de1c-3501-4521-a975-8621d1b66c54.Date
+
+relationship e5247fb2-3839-47b9-86b4-bfabb044b37e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Det.call_date
+	toColumn: LocalDateTable_e222b3fa-7c02-4bb4-bdeb-c3df660d656a.Date
+
+relationship 5573bebd-592f-4ad0-bd55-26a0aea0265c
+	fromColumn: Fotogestion_Det.FEC_GESTION
+	toColumn: Calendario_Fotogestion.Date
+
+relationship 1800cd5e-af75-494e-a82a-4e3bd1dccec6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario_Pagos.Date
+	toColumn: LocalDateTable_3d79c3a7-7563-4f5b-b416-f489cb83458c.Date
+
+relationship 0d99ee22-1fef-43f3-a2ff-c4b936cb3c01
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Calendario_Avance.Date
+	toColumn: LocalDateTable_1b6353b8-29e4-4c27-976f-60096a35a354.Date
+
+relationship 085bbbd5-96d6-43e6-b9e4-6afd39f57acc
+	fromColumn: ALCANCE.'FECHA PAGO'
+	toColumn: Calendario_Avance.Date
+
+relationship d923937d-b0b1-4088-ac5d-ce9319090e81
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Cab.FEC_GESTION
+	toColumn: LocalDateTable_b52eb08f-3aa2-4980-90ba-fe316f9a5077.Date
+
+relationship a2f10259-6013-41bf-9210-3fb80955c573
+	fromColumn: Fotogestion_Det.FEC_GESTION
+	toColumn: Fotogestion_Cab.FEC_GESTION
+
+relationship 63538d31-9a20-48bd-96b6-1888c05efa5e
+	fromColumn: ALCANCE.ID_ASIGALCANCE
+	toColumn: Asignacion_Det.ID_ASIGALCANCE
+
+relationship 2922b2bb-4442-41e9-8673-c55bd873fc39
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pagos_Cab.dFECHA_PAGO
+	toColumn: LocalDateTable_e69001ab-2a7b-44f0-9cbc-920cd0527f37.Date
+
+relationship 85325dae-fa8f-458d-aff8-a57d6473cd7e
+	fromColumn: Pagos_Det.dFECHA_PAGO
+	toColumn: Pagos_Cab.dFECHA_PAGO
+
+relationship 2eec19aa-b8ae-48f2-95fe-ec6225b09ffb
+	fromColumn: Pagos_Det.dFECHA_PAGO
+	toColumn: Calendario_Pagos.Date
+
+relationship 715705d6-3cbe-436a-987b-d752dace4933
+	toCardinality: many
+	fromColumn: Fotogestion_Det.ID_ASIGESTION
+	toColumn: Asignacion_Det.ID_ASIGESTION
+
+relationship d4c5ecee-0704-4d64-80c1-fbe6c48ecee0
+	fromColumn: Pagos_Det.ID_ASIGPAGO
+	toColumn: Asignacion_Det.ID_ASIGPAGO
+
+relationship 9df7d378-8faf-4e4f-84b1-b9e48a6a3fd6
+	fromColumn: Asignacion_Det.ID_ASIGMETAS
+	toColumn: METAS_ACTIVAS.ID_ASIGMETAS
+
+relationship 2ccf9203-ea79-4f2c-8b57-5ffdf74caf0c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Det.FEC_FACT
+	toColumn: LocalDateTable_ba2b5b9e-9683-413c-b4fb-8a5dc43394ee.Date
+
+relationship 8b782685-73c0-47fb-ab07-a6dd2313e13f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Asignacion_Cab.FEC_FACT
+	toColumn: LocalDateTable_da6704ea-4e56-4a36-a579-a2f28a211f77.Date
+
+relationship 3b56b90e-3e41-427e-8b56-734f1d8939b1
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.event_time
+	toColumn: LocalDateTable_d1f9c073-2f35-418f-8769-9c4be47e8a57.Date
+
+relationship 5eebefa6-264c-4638-a3a3-797061af06ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.FECHA
+	toColumn: LocalDateTable_becc118b-24e8-4ff3-83a2-7b15e0789608.Date
+

@@ -1,0 +1,45 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Medidas_KPI","Asignacion_Det","Asignacion_Cab","Fotogestion_Det","Pagos_Det","ALCANCE","Medidas_Miscelaneo","Fotogestion_Cab","Medidas_Asignacion","Pagos_Cab","METAS_ACTIVAS","Tiempos_Det","Medidas_Tiempos","Medidas_Tiempos_Pct"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Medidas_KPI
+ref table DateTableTemplate_d779026f-5739-4ca1-94a9-f7d2ba542065
+ref table Asignacion_Det
+ref table Asignacion_Cab
+ref table Fotogestion_Det
+ref table Calendario_Fotogestion
+ref table LocalDateTable_b438de1c-3501-4521-a975-8621d1b66c54
+ref table LocalDateTable_e222b3fa-7c02-4bb4-bdeb-c3df660d656a
+ref table Pagos_Det
+ref table Calendario_Pagos
+ref table LocalDateTable_3d79c3a7-7563-4f5b-b416-f489cb83458c
+ref table ALCANCE
+ref table Calendario_Avance
+ref table LocalDateTable_1b6353b8-29e4-4c27-976f-60096a35a354
+ref table Medidas_Miscelaneo
+ref table Fotogestion_Cab
+ref table LocalDateTable_b52eb08f-3aa2-4980-90ba-fe316f9a5077
+ref table Medidas_Asignacion
+ref table Pagos_Cab
+ref table LocalDateTable_e69001ab-2a7b-44f0-9cbc-920cd0527f37
+ref table METAS_ACTIVAS
+ref table LocalDateTable_ba2b5b9e-9683-413c-b4fb-8a5dc43394ee
+ref table LocalDateTable_da6704ea-4e56-4a36-a579-a2f28a211f77
+ref table Tiempos_Det
+ref table LocalDateTable_d1f9c073-2f35-418f-8769-9c4be47e8a57
+ref table LocalDateTable_becc118b-24e8-4ff3-83a2-7b15e0789608
+ref table Medidas_Tiempos
+ref table Medidas_Tiempos_Pct
+
+ref cultureInfo es-ES
+

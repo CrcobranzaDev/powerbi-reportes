@@ -1,0 +1,155 @@
+table Medidas_Miscelaneo
+	lineageTag: 30f4e1eb-4dc2-42b7-9193-100a39291af4
+
+	measure Fecha_Ultimo_Pago = "Pagos hasta: "&MAX(Pagos_Det[dFECHA_PAGO])
+		lineageTag: 8363e4de-c8ac-4204-8955-5f093490e7b5
+
+		changedProperty = IsHidden
+
+	measure Fecha_Ultimo_Gestion = "Gestiones hasta: "&MAX(Fotogestion_Det[call_date])
+		lineageTag: 25404a9f-96d7-48a3-a9d4-3c82876d5dd3
+
+		changedProperty = IsHidden
+
+	measure Fecha_Ultimo_Avance = "Avance hasta: "&MAX(ALCANCE[FECHA PAGO])
+		lineageTag: cc2d728c-924c-48b3-8896-ac52158f54e7
+
+		changedProperty = IsHidden
+
+	measure Fecha_Gest_Pago_Corte = [Fecha_Ultimo_Gestion]&" - "&[Fecha_Ultimo_Pago]&" - "&[Fecha_Ultimo_Avance]
+		lineageTag: 0678230e-eb0d-489f-93e6-9cfc65d0b382
+
+		changedProperty = IsHidden
+
+	measure Color_Clts =
+			
+			VAR Valor = [Pct_Clientes_unicos]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: a53aaa01-395e-406c-8f59-395c539f1eeb
+
+	measure Color_Ctas =
+			
+			VAR Valor = [Pct_Cuentas_unicas]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: 2f03f0ed-5d62-4cc5-b989-39cb20bcd2ea
+
+	measure Color_Cobertura =
+			
+			VAR Valor = [%Cob_Timing]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: 98d02112-cc5e-42ad-80d9-250b9d8f07a4
+
+	measure Color_Cob_Hum =
+			
+			VAR Valor = [%Cob_Hum_Timing]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: ff97fb10-5ada-4b24-bb79-904154d912c1
+
+	measure Color_Imp_Capital =
+			
+			VAR Valor = [Pct_Imp_Capital]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: 611856ee-a076-4a34-9d06-4cd99c46c68f
+
+	measure Color_CD =
+			
+			VAR Valor = [%CD_Timing]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: 5e7d8f91-bbcb-4e99-91ab-876f3bea714b
+
+	measure Color_Pdp =
+			
+			VAR Valor = [%PDP_Timing]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: dcd86257-495b-4042-961a-017fc89fde09
+
+	measure Color_Imp_Principal =
+			
+			VAR Valor = [Pct_Imp_Principal]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: a249792e-0cec-41ac-bf7c-29864d16f4ab
+
+	measure Color_Avance =
+			
+			VAR Valor = [Pct_Avance]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: 81be8701-e6d1-4225-8332-07d1625ec2ba
+
+	measure Color_Recupero =
+			
+			VAR Valor = [Pct_Recupero]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: d17b9c27-c24e-4735-b7bb-04ad52f810e7
+
+	measure Color_Ctc =
+			
+			VAR Valor = [%CTC_Timing]
+			RETURN
+			IF(Valor <=0.25,"#F8696B"
+			    ,IF(Valor > 0.25 && Valor <= 0.75,"#FFEB84"
+			        ,"#63BE7B")
+			)
+		lineageTag: c38b6818-3a65-44e7-b0cc-e6d6a7d3c7f0
+
+	measure ACT_CobT_Medidor = CALCULATE(DIVIDE([T_Cob_Total],[Clientes_Unicos],0),Asignacion_Cab[cPERIODO]=FORMAT(NOW(),"yyyymm"))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 37fbf6f3-ef8e-4168-86aa-36525ebc1f97
+
+	measure ACT_EfecPDP_Medidor = CALCULATE(DIVIDE([T_CDP],[T_PDP],0),Asignacion_Cab[cPERIODO]=FORMAT(NOW(),"yyyymm"))
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 9fde583a-c657-45e7-8be9-27893d55f5cb
+
+	partition Medidas_Miscelaneo = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

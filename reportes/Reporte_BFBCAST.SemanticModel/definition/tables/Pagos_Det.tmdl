@@ -1,0 +1,141 @@
+table Pagos_Det
+	lineageTag: 3d534018-5e5f-4f65-8a28-3fd602ca23c0
+
+	column cCAMPAIGN_ID
+		dataType: string
+		lineageTag: 218d3858-dcf3-4a7a-b14e-2c7d74b914c5
+		summarizeBy: none
+		sourceColumn: cCAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_CUENTA
+		dataType: string
+		lineageTag: f1ce97b2-f644-4cc6-b43b-00b8f8fbee39
+		summarizeBy: none
+		sourceColumn: cNUM_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: bc72f176-8e8c-455b-98bb-57152ba4267a
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 080d931e-7dc3-4580-9526-67d5e62f4ac3
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 06fd2e6b-f54f-42f0-b4c4-b2adde8e658d
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column nMONEDA
+		dataType: int64
+		formatString: 0
+		lineageTag: eb48bf2b-4f89-48d4-9b16-9f47871fb745
+		summarizeBy: sum
+		sourceColumn: nMONEDA
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMONTO
+		dataType: double
+		lineageTag: 3a95bd8d-56f1-44ee-817a-b8793e6e58a4
+		summarizeBy: sum
+		sourceColumn: nMONTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nMONTO_CONSIDERADO
+		dataType: double
+		formatString: #,0
+		lineageTag: 6fc7f109-a7b8-4d01-bb35-940d6e868678
+		summarizeBy: sum
+		sourceColumn: nMONTO_CONSIDERADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column nSTATUS
+		dataType: int64
+		formatString: 0
+		lineageTag: 70bfe7b0-4a91-47e5-a661-967cf5ca7f29
+		summarizeBy: sum
+		sourceColumn: nSTATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA
+		dataType: int64
+		formatString: 0
+		lineageTag: e2c1f487-34d8-4ed9-bc82-6989f0071783
+		summarizeBy: sum
+		sourceColumn: DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGPAGO = Pagos_Det[cPERIODO]&"-"&Pagos_Det[cNUM_CUENTA]
+		lineageTag: 2eecfb5e-5f15-48f5-9aba-2a96ba580656
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RG_PAGO = IF(Pagos_Det[nMONTO_CONSIDERADO]<500,"6.[0-500]",IF(Pagos_Det[nMONTO_CONSIDERADO]<1000,"5.[500-1000]",IF(Pagos_Det[nMONTO_CONSIDERADO]<2000,"4.[1000-2000]",IF(Pagos_Det[nMONTO_CONSIDERADO]<3000,"3.[2000-3000]",IF(Pagos_Det[nMONTO_CONSIDERADO]<5000,"2.[3000-5000]","1.[5000 a Más]")))))
+		lineageTag: b3654006-d01c-4eaa-a43a-fb8aba2b0a1d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana = FORMAT(Pagos_Det[dFECHA_PAGO],"dddd")
+		lineageTag: f5db9803-2c0b-4f37-8c8b-2a71ea9a2fb1
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_N = DAY(Pagos_Det[dFECHA_PAGO])
+		formatString: 0
+		lineageTag: 051617d8-c408-4f4a-aca0-324003ead350
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT_PAGO = FORMAT(Pagos_Det[dFECHA_PAGO],"DD")
+		lineageTag: 66094e5c-8cdb-437b-ad4d-198b6a316c5c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pagos_Det = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cCAMPAIGN_ID]#(lf)      ,[cNUM_CUENTA]#(lf)      ,[cNUM_DOCUMENTO]#(lf)      ,[cPERIODO]#(lf)      ,[dFECHA_PAGO]#(lf)      ,[nMONEDA]#(lf)      ,[nMONTO]#(lf)      ,[nMONTO_CONSIDERADO]#(lf)      ,[nSTATUS]#(lf)      ,[DIA]#(lf)  FROM [dbo].[JV_V_PBI_PAGOS_DETALLE_BFBCAST1]#(lf)  "])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

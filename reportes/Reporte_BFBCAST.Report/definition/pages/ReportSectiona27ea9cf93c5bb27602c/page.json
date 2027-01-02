@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSectiona27ea9cf93c5bb27602c",
+  "displayName": "Composicion de Clientes",
+  "displayOption": "FitToPage",
+  "height": 1045,
+  "width": 2440,
+  "pageBinding": {
+    "name": "Pod1",
+    "type": "Default",
+    "parameters": []
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fondo-cr-new.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fondo-cr-new8067683893917117.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "468ce715c7b9e908bced",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    },
+    {
+      "source": "8d51a8bfcad4a916012e",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    },
+    {
+      "source": "161b7d390b53632d809e",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    },
+    {
+      "source": "7f2acca0803000cdb61b",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6548b27659683d47331a",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    },
+    {
+      "source": "4bab0e1017b8b9292073",
+      "target": "5fef245240c2b9943807",
+      "type": "NoFilter"
+    }
+  ]
+}

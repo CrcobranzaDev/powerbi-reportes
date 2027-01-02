@@ -1,0 +1,68 @@
+table METAS_ACTIVAS
+	lineageTag: 3ccb22bb-da3e-4676-b8a7-9fb36613f1a9
+
+	column PERIODO
+		dataType: string
+		lineageTag: 61b05d56-7d9b-49aa-b71e-1b4535f076c2
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_ID
+		dataType: string
+		lineageTag: f51d6a61-4ac7-4627-8e16-318e38ab7aa7
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO
+		dataType: string
+		lineageTag: 4a9b6969-f6da-483c-8a55-f7b6d9769869
+		summarizeBy: none
+		sourceColumn: TRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIP_PRODUCTO
+		dataType: string
+		lineageTag: b03b90dd-3bd6-4841-9b7d-c855edca7c4e
+		summarizeBy: none
+		sourceColumn: TIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column %MONTO_META
+		dataType: double
+		lineageTag: ba749437-79a9-4f5b-92fe-ae48fd20146b
+		summarizeBy: sum
+		sourceColumn: %MONTO_META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGMETAS = METAS_ACTIVAS[PERIODO]&"-"&METAS_ACTIVAS[TRAMO]&"-"&METAS_ACTIVAS[TIP_PRODUCTO]
+		lineageTag: 7c0a9bae-dbdc-407c-bddb-61278f7a831f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition METAS_ACTIVAS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\BFB-DELTA\METAS_ACTIVAS_DELTA.xlsx"), null, true),
+				    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAIGN_ID", type text}, {"TRAMO", type text}, {"TIP_PRODUCTO", type text}, {"%MONTO_META", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

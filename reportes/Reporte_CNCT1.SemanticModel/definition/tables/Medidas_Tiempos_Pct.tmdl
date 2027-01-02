@@ -1,0 +1,97 @@
+table Medidas_Tiempos_Pct
+	lineageTag: 05a2ffe9-fb77-449d-bead-dd02e76ad1bb
+
+	measure FlgsPorPeriodo_Acw = ```
+			
+			VAR PeriodoActual = MAX(Tiempos_Det[PERIODO])
+			VAR ValorActual = SUM(Tiempos_Det[TIPIFICANDO])
+			VAR MaxPeriodo = 
+			    CALCULATE(
+			        MAXX(
+			            VALUES(Tiempos_Det[NOM_GESTOR]),
+			            CALCULATE(SUM(Tiempos_Det[TIPIFICANDO]))
+			        ),
+			        REMOVEFILTERS(Tiempos_Det[NOM_GESTOR]),
+			        Tiempos_Det[PERIODO] = PeriodoActual
+			    )
+			RETURN
+			    DIVIDE(ValorActual, MaxPeriodo, 0) * 100
+			```
+		lineageTag: 75071c21-e343-4407-8319-77d83dd421f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FlgsPorPeriodo_Incall = ```
+			
+			VAR ValorActual = SUM(Tiempos_Det[INCALL])
+			VAR MaxPeriodo = 
+			    CALCULATE(
+			        MAXX(
+			            VALUES(Tiempos_Det[user]),
+			            CALCULATE(SUM(Tiempos_Det[INCALL]))
+			        ),
+			        ALL(Tiempos_Det[user]),         -- ← Ignora filtro de usuario
+			        ALLEXCEPT(Tiempos_Det, Tiempos_Det[PERIODO])  -- ← Respeta SOLO el periodo
+			    )
+			RETURN
+			    DIVIDE(ValorActual, MaxPeriodo, 0) * 100
+			```
+		lineageTag: ff851d2e-76e7-414b-9e9e-3826153e20ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure FlgsPorPeriodo_Sshh = ```
+			
+			VAR ValorActual = SUM(Tiempos_Det[SSHH])
+			VAR MaxPeriodo = 
+			    CALCULATE(
+			        MAXX(
+			            VALUES(Tiempos_Det[user]),
+			            CALCULATE(SUM(Tiempos_Det[SSHH]))
+			        ),
+			        ALL(Tiempos_Det[user]),         -- ← Ignora filtro de usuario
+			        ALLEXCEPT(Tiempos_Det, Tiempos_Det[PERIODO])  -- ← Respeta SOLO el periodo
+			    )
+			RETURN
+			    DIVIDE(ValorActual, MaxPeriodo, 0) * 100
+			```
+		lineageTag: 4eaae457-d549-40b1-a036-76bcba9a22a9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Pct_Capa_%% = DIVIDE([PAUSA_CAPA_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b20d5321-e9ec-4fd6-bccc-f53c6ac7963c
+
+	measure Pct_Espera_%% = DIVIDE([TP_ESPERA_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: df249d31-fcaa-487d-a13b-1be6d280313a
+
+	measure Pct_incall_%% = DIVIDE([TP_INCALL_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: a50ad7a3-163a-4977-81f8-bdcbcf50eead
+
+	measure Pct_Ocupacion_%% = DIVIDE([TP_Ocupacion_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 49f8354c-c9e8-427d-83e2-2188a5cb9ffc
+
+	measure Pct_Sshh_%% = DIVIDE([PAUSA_SSHH_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f8d9213d-c8d5-4fcf-a738-cb6b7ab98926
+
+	measure Pct_Tipificacion_%% = DIVIDE([TP_TIPIFICANDO_Seg],[T_Conexion_Periodos_Segundos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 151a9a5b-2aad-4e1a-90c8-566c1fad4d76
+
+	partition Medidas_Tiempos_Pct = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Columna1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Columna1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

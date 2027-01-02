@@ -1,0 +1,68 @@
+table METAS_ACTIVAS
+	lineageTag: a2cb1261-4a14-427c-92cf-6cbf6d7a56c9
+
+	column PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: fa17c8d7-0cb1-4c9f-9602-7abd66c3a029
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_ID
+		dataType: string
+		lineageTag: 5334f308-274d-4518-96a5-7c8b822ad0dd
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO
+		dataType: string
+		lineageTag: a299d6bd-dcdc-4b75-a5c7-930f29956f94
+		summarizeBy: none
+		sourceColumn: TRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_META
+		dataType: int64
+		formatString: 0
+		lineageTag: e460c902-a84a-45a0-b2ae-665cb4be9494
+		summarizeBy: none
+		sourceColumn: MONTO_META
+
+		annotation SummarizationSetBy = Automatic
+
+	column PORCENTAJE
+		dataType: double
+		lineageTag: 3419af69-9585-4dab-b6ed-faa3e45aa299
+		summarizeBy: none
+		sourceColumn: PORCENTAJE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGMETAS = METAS_ACTIVAS[PERIODO]&"-"&METAS_ACTIVAS[TRAMO]
+		lineageTag: 020ee07c-fa47-44c8-9900-9f233b512ae7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition METAS_ACTIVAS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\CNC-TRAMOS\METAS_ACTIVAS_CNCTRAMOS.xlsx"), null, true),
+				    METAS_ACTIVAS_Sheet = Origen{[Item="METAS_ACTIVAS",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(METAS_ACTIVAS_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAIGN_ID", type text}, {"TRAMO", type text}, {"MONTO_META", Int64.Type}, {"PORCENTAJE", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

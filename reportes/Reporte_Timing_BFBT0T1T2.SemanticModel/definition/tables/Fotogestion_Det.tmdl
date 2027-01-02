@@ -1,0 +1,209 @@
+table Fotogestion_Det
+	lineageTag: c7bf04f5-7df2-46e0-b4a2-324adcf23723
+
+	column DNI
+		dataType: string
+		lineageTag: 225ea11d-f97b-498c-8c0c-743936cb89a4
+		summarizeBy: none
+		sourceColumn: DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: 7d947462-7e1a-4ad3-8529-cc961e7e5c5b
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: bbbdf706-c5a9-44f3-af91-96a7b9b61bff
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_GESTOR
+		dataType: string
+		lineageTag: 81f9d216-27b9-4d93-8e26-a50cf7f002e3
+		summarizeBy: none
+		sourceColumn: COD_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: f714505b-467a-41bb-ac46-7e4b6abc8ff0
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column HOR_GESTION
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 9cf9d47c-75ad-4c5b-97ab-f4c25567124a
+		summarizeBy: none
+		sourceColumn: HOR_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column call_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 374e5e76-6a4f-4eb3-b5b3-e7b7c6c0ca92
+		summarizeBy: none
+		sourceColumn: call_date
+
+		variation Variación
+			isDefault
+			relationship: 73b679e4-758a-44da-8ef6-2de026816b4e
+			defaultHierarchy: LocalDateTable_15f0dcfe-94f3-4c3e-a193-2919b008f63e.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column CD
+		dataType: int64
+		formatString: 0
+		lineageTag: 76c825c5-f526-4855-8530-06987a517a77
+		summarizeBy: sum
+		sourceColumn: CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: 916bee92-a388-42fe-ae26-4a319ea432f8
+		summarizeBy: sum
+		sourceColumn: PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CI
+		dataType: int64
+		formatString: 0
+		lineageTag: 2895ee9e-c869-4d53-a665-c95971ba2d92
+		summarizeBy: sum
+		sourceColumn: CI
+
+		annotation SummarizationSetBy = Automatic
+
+	column TGESTHUMAN
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ad4040c-275c-4023-a32d-c06c3844a465
+		summarizeBy: sum
+		sourceColumn: TGESTHUMAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TGESTION
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f4dc9fd-ff8a-4a01-8de2-bcb4b921462f
+		summarizeBy: sum
+		sourceColumn: TGESTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: c157d052-4de7-42a4-9c02-2a9b6e20b31a
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_asig_fotogest = Fotogestion_Det[PERIODO]&"-"&Fotogestion_Det[DNI]&"-"&Fotogestion_Det[CAMPANIA]
+		lineageTag: b6f7792f-83cf-42df-86e1-b911f5add5d6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column conteo_innerjoin = LOOKUPVALUE(Fotogestion_Cab[RowNum],Fotogestion_Cab[FEC_GESTION],Fotogestion_Det[FEC_GESTION])
+		formatString: 0
+		lineageTag: f0b24a71-bc02-42f1-8b64-22c4ce18404c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CTC = Fotogestion_Det[CD]+Fotogestion_Det[CI]
+		formatString: 0
+		lineageTag: 6daeb6fb-22c4-411f-a1d8-ddeeef6523ee
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_N = DAY(Fotogestion_Det[FEC_GESTION])
+		formatString: 0
+		lineageTag: 949506a7-67f7-4cf6-8dfe-082d2b54b6b9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gest_RANK_innerjoin = LOOKUPVALUE(Fotogestion_Det[TGESTHUMAN],Fotogestion_Seg_Rank_Det[ID_ASIGFGRANK],Fotogestion_Det[ID_ASIGFGRANK])
+		formatString: 0
+		lineageTag: 6ca7b851-c075-409f-80d3-3a4a53232815
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Validador_gestiones = IF(ISBLANK(Fotogestion_Det[Gest_RANK_innerjoin]),0,1)
+		formatString: 0
+		lineageTag: 3290fe64-54b6-43e2-aa06-08a4f15c4373
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGSEGRANKING = Fotogestion_Det[PERIODO]&"-"&Fotogestion_Det[COD_GESTOR]&"-"&Fotogestion_Det[NUM_CTA]&"-"&Fotogestion_Det[FEC_GESTION]
+		lineageTag: 9241a2c1-f72f-4d39-ba67-c14081ee78fd
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TEXT = FORMAT(Fotogestion_Det[FEC_GESTION],"DD")
+		lineageTag: 0f5af531-6e9c-4655-977d-24c6b1fc8638
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 8584cba7-91af-40d8-9f65-f7c3e3c39bac
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_PDP
+		dataType: string
+		lineageTag: 39039d83-fc7d-428f-8ee0-b5ed3d35200c
+		summarizeBy: none
+		sourceColumn: MONTO_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Det-c6f8d9d9-613c-4dd3-87eb-7b273ef17d41 = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [DNI]#(lf)      ,[CAMPANIA]#(lf)      ,[NUM_CTA]#(lf)      ,[COD_GESTOR]#(lf)      ,[FEC_GESTION]#(lf)      ,[HOR_GESTION]#(lf)      ,[call_date]#(lf)      ,[CD]#(lf)      ,[PDP]#(lf)      ,[CI]#(lf)      ,[TGESTHUMAN]#(lf)      ,[TGESTION]#(lf)      ,[PERIODO]#(lf)      ,[status]#(lf)      ,[MONTO_PDP]#(lf)  FROM [dbo].[DA_V_ACT_PBI_TIMING_FGD_BFB_T0T2]"]),
+				    #"Filas filtradas" = Table.SelectRows(Origen, each true),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Filas filtradas",{{"FEC_GESTION", type date}, {"HOR_GESTION", type time}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

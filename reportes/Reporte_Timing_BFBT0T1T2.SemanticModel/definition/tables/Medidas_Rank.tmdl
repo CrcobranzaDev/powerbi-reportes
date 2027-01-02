@@ -1,0 +1,67 @@
+table Medidas_Rank
+	lineageTag: 44989921-c5c0-46e8-a68f-fb5b7a316576
+
+	measure RANK_CD_ACUM = CALCULATE(SUM(FG_Seg_Ranking[TGESTHUMAN]),FG_Seg_Ranking[CD]=1)
+		formatString: #,0
+		lineageTag: 6a62cd67-2477-4e4e-983c-461d115f3a9d
+
+	measure RANK_ContarGestionesHumanas = COUNT(FG_Seg_Ranking[TGESTHUMAN])
+		formatString: #,0
+		lineageTag: ecf25879-90e2-4c3c-88ab-83d183f71e6d
+
+	measure RANK_%CD = DIVIDE([RANK_CD_ACUM],[RANK_ContarGestionesHumanas],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 410f3a85-0ff8-4fc4-b945-55c2c45c8052
+
+	measure RANK_TC = DIVIDE([RANK_CANT_PDP],[RANK_CD_ACUM],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ff039afa-6cd8-42e4-865a-30c64d4287b2
+
+	measure RANK_CANT_CONTENCION = COUNT(FG_Seg_Ranking[nMONTO_CONSIDERADO])
+		lineageTag: c6ca327c-dd55-4d0e-ac31-ae92cace77ab
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure RANK_CONTENCION = SUM(FG_Seg_Ranking[nMONTO_CONSIDERADO])
+		formatString: #,0
+		lineageTag: 33e9832b-2b11-4331-afa6-52c2e9a40dcd
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure RANK_TICKET_PDP = DIVIDE([RANK_MONTO_PDP],[RANK_CANT_PDP],0)
+		formatString: #,0
+		lineageTag: 1f35edf8-dbc0-4412-ba88-6ede821db433
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure RANK_MONTO_PDP = SUM(FG_Seg_Ranking[MONTO_PDP_N])
+		formatString: #,0
+		lineageTag: 46e4fe98-17ab-42dc-bc51-452991db5678
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure RANK_CANT_PDP = SUM(FG_Seg_Ranking[PDP_IF])
+		formatString: 0
+		lineageTag: b1057ab3-40f1-4589-a8bb-43889a0dd064
+
+	measure RANK_%EFEC_PDP = DIVIDE(SUM(FG_Seg_Ranking[IF_PDP_PAGADA]),SUM(FG_Seg_Ranking[PDP_IF]),0)
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: f2f0e372-ce79-4205-b723-3b0e0377dd47
+
+	measure Fecha_Ultimo_Gestion_Ranking = "Gestiones hasta: "&MAX(FG_Seg_Ranking[FEC_GESTION])&" - Pagos hasta: "&MAX(FG_Seg_Ranking[dFECHA_PAGO])
+		lineageTag: 181381bb-dd23-4f10-8af9-0533b0a96f1a
+
+	partition Medidas_Rank = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

@@ -1,0 +1,1163 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "1ba8ae5955920e4a264c",
+  "position": {
+    "x": 305.60316413974942,
+    "y": 618,
+    "z": 42003,
+    "height": 350.63941990771258,
+    "width": 2134.3968358602506,
+    "tabOrder": 44001
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asignacion_Cab"
+                    }
+                  },
+                  "Property": "cPERIODO"
+                }
+              },
+              "queryRef": "Asignacion_Cab.cPERIODO",
+              "nativeQueryRef": "Periodos",
+              "active": true,
+              "displayName": "Periodos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Asignacion_Cab"
+                    }
+                  },
+                  "Property": "Rango_Edad"
+                }
+              },
+              "queryRef": "Asignacion_Cab.Rango_Edad",
+              "nativeQueryRef": "Rango_Edad",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Pct_Clientes_Unicos"
+                }
+              },
+              "queryRef": "Medidas.Pct_Clientes_Unicos",
+              "nativeQueryRef": "(%) Clts.",
+              "displayName": "(%) Clts."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Clientes_unicos"
+                }
+              },
+              "queryRef": "Medidas.Clientes_unicos",
+              "nativeQueryRef": "Clientes1",
+              "displayName": "Clientes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Cob_T"
+                }
+              },
+              "queryRef": "Medidas.%Cob_T",
+              "nativeQueryRef": "(%) Cobertura1",
+              "displayName": "(%) Cobertura"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cob_T"
+                }
+              },
+              "queryRef": "Medidas.Cob_T",
+              "nativeQueryRef": "Cobertura1",
+              "displayName": "Cobertura"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Cob_H"
+                }
+              },
+              "queryRef": "Medidas.%Cob_H",
+              "nativeQueryRef": "(%) Cob. Asesor1",
+              "displayName": "(%) Cob. Asesor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cob_H"
+                }
+              },
+              "queryRef": "Medidas.Cob_H",
+              "nativeQueryRef": "Cob. Asesor1",
+              "displayName": "Cob. Asesor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Cob_CD"
+                }
+              },
+              "queryRef": "Medidas.%Cob_CD",
+              "nativeQueryRef": "(%) CD1",
+              "displayName": "(%) CD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cob_CD"
+                }
+              },
+              "queryRef": "Medidas.Cob_CD",
+              "nativeQueryRef": "C. Directo1",
+              "displayName": "C. Directo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Cob_PDP"
+                }
+              },
+              "queryRef": "Medidas.%Cob_PDP",
+              "nativeQueryRef": "(%) PDP1",
+              "displayName": "(%) PDP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Cob_PDP"
+                }
+              },
+              "queryRef": "Medidas.Cob_PDP",
+              "nativeQueryRef": "Promesas1",
+              "displayName": "Promesas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%TC"
+                }
+              },
+              "queryRef": "Medidas.%TC",
+              "nativeQueryRef": "(%) Tasa Cierre1",
+              "displayName": "(%) Tasa Cierre"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gest_T"
+                }
+              },
+              "queryRef": "Medidas.Gest_T",
+              "nativeQueryRef": "Gest. Total1",
+              "displayName": "Gest. Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Int_T"
+                }
+              },
+              "queryRef": "Medidas.Int_T",
+              "nativeQueryRef": "Inten. Total1",
+              "displayName": "Inten. Total"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gest_H"
+                }
+              },
+              "queryRef": "Medidas.Gest_H",
+              "nativeQueryRef": "Gest. Asesor1",
+              "displayName": "Gest. Asesor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Int_H"
+                }
+              },
+              "queryRef": "Medidas.Int_H",
+              "nativeQueryRef": "Inten. Asesor1",
+              "displayName": "Inten. Asesor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gest_CD"
+                }
+              },
+              "queryRef": "Medidas.Gest_CD",
+              "nativeQueryRef": "Gest. CD1",
+              "displayName": "Gest. CD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Int_CD"
+                }
+              },
+              "queryRef": "Medidas.Int_CD",
+              "nativeQueryRef": "Inten. CD1",
+              "displayName": "Inten. CD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "TT_Acumulado"
+                }
+              },
+              "queryRef": "Medidas.TT_Acumulado",
+              "nativeQueryRef": "Transferido",
+              "displayName": "Transferido"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%TT_Acumulado"
+                }
+              },
+              "queryRef": "Medidas.%TT_Acumulado",
+              "nativeQueryRef": "(%) Transf.",
+              "displayName": "(%) Transf."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Gest_DROP_Acumulado"
+                }
+              },
+              "queryRef": "Medidas.Gest_DROP_Acumulado",
+              "nativeQueryRef": "DROP",
+              "displayName": "DROP"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%TA_Acumulado"
+                }
+              },
+              "queryRef": "Medidas.%TA_Acumulado_Timing",
+              "nativeQueryRef": "(%) Aband.",
+              "displayName": "(%) Aband."
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "%Efec_PDP_Acumulado"
+                }
+              },
+              "queryRef": "Medidas.%Efec_PDP_Acumulado",
+              "nativeQueryRef": "(%) Efec. PDP",
+              "displayName": "(%) Efec. PDP"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Compact'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "perRowLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Column"
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7E97FC'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "Row"
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#12239E'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#7E97FC'"
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Center'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "FillRule": {
+                      "Input": {
+                        "Measure": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "Medidas"
+                            }
+                          },
+                          "Property": "Pct_Clientes_Unicos"
+                        }
+                      },
+                      "FillRule": {
+                        "linearGradient3": {
+                          "min": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#F8696B'"
+                              }
+                            }
+                          },
+                          "mid": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#FFEB84'"
+                              }
+                            }
+                          },
+                          "max": {
+                            "color": {
+                              "Literal": {
+                                "Value": "'#63BE7B'"
+                              }
+                            }
+                          },
+                          "nullColoringStrategy": {
+                            "strategy": {
+                              "Literal": {
+                                "Value": "'asZero'"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Medidas.Pct_Clientes_Unicos"
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87.14928278143988D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.%Efic_Recupero_Capital"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Medidas.%TT_Acumulado"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "metadata": "Medidas.%TA_Acumulado_Timing"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SEGMENTO POR TIPO RANGO EDAD - INDICADORES'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 4,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "15D"
+                }
+              }
+            },
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Arial Black'''"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8845d64b55738d33ab1c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Asignacion_Cab"
+              }
+            },
+            "Property": "cPERIODO"
+          }
+        },
+        "type": "Categorical",
+        "objects": {
+          "general": [
+            {
+              "properties": {}
+            }
+          ]
+        }
+      },
+      {
+        "name": "40925540f0c6d8e03b1e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Pct_Clientes_Unicos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9c27745989d45caa03d4",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Clientes_unicos"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b8275df316d80a5898a1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%Cob_T"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2d51a5a779b31f1bad8c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Cob_T"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "50ee251c2419584b6b12",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%Cob_H"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cc0e392ce5c8c9348f5d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Cob_H"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ebcd52ff0d33830cea6e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%Cob_CD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "77b1f22b0ac653ef8d00",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Cob_CD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "122ebfdaf50cc49f90c2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%Cob_PDP"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a06e94c25db424a1659f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Cob_PDP"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "ffd974b791cee54e82b9",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%TC"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f65af052fcc81978e5e1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Gest_T"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "cff346753dd4a263e1c6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Int_T"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b89b3735ce452a6c8929",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Gest_H"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "19b9e02a2e621d65f97a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Int_H"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "859aff2929dd6095dcb7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Gest_CD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "135e71ec39f7026ce2ef",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Int_CD"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "039cfdc98958fb36cbd0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "TT_Acumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "0cf95dbb867889ac3e12",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%TT_Acumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2f8698c7910a25488ec6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Gest_DROP_Acumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "be0c3c87d9b3d7c54e29",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%TA_Acumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9ecf06cb46b932ea82be",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "%Efec_PDP_Acumulado"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "f3cfe761680f3ec6bab3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Asignacion_Cab"
+              }
+            },
+            "Property": "Rango_Edad"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  },
+  "isHidden": true
+}

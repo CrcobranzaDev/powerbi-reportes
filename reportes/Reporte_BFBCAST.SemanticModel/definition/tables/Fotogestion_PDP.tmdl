@@ -1,0 +1,73 @@
+table Fotogestion_PDP
+	lineageTag: 07692735-789e-404f-9b69-e86a968962ab
+
+	column CONTEO
+		dataType: int64
+		formatString: 0
+		lineageTag: 05b34680-e9d1-43ea-b393-a6f0f38f2594
+		summarizeBy: sum
+		sourceColumn: CONTEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: bd8c4b31-b5aa-45d7-97d7-41578e2ef757
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: 85e8fc6c-6f0c-4a80-ab79-891940628579
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: string
+		lineageTag: 3cab7686-8c82-487b-a326-fed366ab4906
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: fddef02c-62f5-4ba1-be16-7b6ad4b30f58
+		summarizeBy: sum
+		sourceColumn: PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: de8546cd-ce9b-481d-88ab-2028cc095650
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGFGESPDP = Fotogestion_PDP[PERIODO]&"-"&Fotogestion_PDP[NUM_CTA]
+		lineageTag: ea9e4e0c-1b4e-4d5e-b2d9-94f49b729c59
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_PDP = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [CONTEO]#(lf)      ,[CAMPANIA]#(lf)      ,[NUM_CTA]#(lf)      ,[FEC_GESTION]#(lf)      ,[PDP]#(lf)      ,[PERIODO]#(lf)  FROM [dbo].[DA_V_ACT_PBI_FOTOGESTION_PDP_BFBDELT]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

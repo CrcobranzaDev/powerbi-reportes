@@ -1,0 +1,251 @@
+table FG_Seg_Ranking
+	lineageTag: 24da0a9f-eb86-4256-a2b3-c04d051db4f8
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: 25069998-8880-4c16-bfdc-19d19a38c5a1
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_GESTOR
+		dataType: string
+		lineageTag: 6a6bd973-e72d-4e8a-84d6-30b5b98ea78a
+		summarizeBy: none
+		sourceColumn: COD_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_GESTOR
+		dataType: string
+		lineageTag: e2e4028c-2eea-40b5-b9ab-a7615412b9fe
+		summarizeBy: none
+		sourceColumn: NOM_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: d6aacfb3-a5ec-4929-a503-5744fea9cbaf
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: 66fe4055-7aa1-4ff7-b50a-04aa4cbf7faf
+			defaultHierarchy: LocalDateTable_beb601c1-88f7-48f3-a77b-0219a31f321d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column HOR_GESTION
+		dataType: dateTime
+		formatString: hh:nn:ss
+		lineageTag: c059a205-8809-4ec0-8b77-56a750a72eca
+		summarizeBy: none
+		sourceColumn: HOR_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column FECHA_PDP
+		dataType: string
+		lineageTag: 5afb3a67-6f15-4a5c-a50f-3463c5295d9e
+		summarizeBy: none
+		sourceColumn: FECHA_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: b785fa84-9949-4a5a-8b6f-501a72e77186
+		summarizeBy: sum
+		sourceColumn: MONTO_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMONTO_CONSIDERADO
+		dataType: double
+		lineageTag: 683ebebc-702c-4b41-bc1d-29ae386517d8
+		summarizeBy: sum
+		sourceColumn: nMONTO_CONSIDERADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CD
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ed79dd5-d2e6-458a-8331-8bf28b32658e
+		summarizeBy: sum
+		sourceColumn: CD
+
+		annotation SummarizationSetBy = Automatic
+
+	column PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: 500f5c5d-c1b9-4058-8e69-2b5b41353a4e
+		summarizeBy: sum
+		sourceColumn: PDP
+
+		annotation SummarizationSetBy = User
+
+	column TGESTHUMAN
+		dataType: int64
+		formatString: 0
+		lineageTag: 56d9d50e-740e-4694-9bb8-f51ad8b3dc6c
+		summarizeBy: sum
+		sourceColumn: TGESTHUMAN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TGESTION
+		dataType: int64
+		formatString: 0
+		lineageTag: 0cf55f61-91c8-4571-a54a-de7d3c7dfa2f
+		summarizeBy: sum
+		sourceColumn: TGESTION
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: c8a65fdc-216c-4ccc-b405-c0edd2d64a1b
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column UPPER_NOM_ASESOR = UPPER(FG_Seg_Ranking[NOM_GESTOR])
+		lineageTag: 0c67bcfc-0418-4d34-aa97-95f3b6932378
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_PDP_N = FG_Seg_Ranking[MONTO_PDP]*1
+		formatString: #,0
+		lineageTag: 451d0860-1833-47bd-9647-2088e6cc96a1
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column PDP_IF = IF(FG_Seg_Ranking[PDP]=1,1,0)
+		formatString: #,0
+		lineageTag: dcff9981-9aa9-41a4-9c2b-9ed6e131650c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = User
+
+	column DIA_TEXT = DAY(FG_Seg_Ranking[FEC_GESTION])
+		formatString: 0
+		lineageTag: 19f1d4f6-0672-439a-aca8-d74a3a8fdd8a
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: 36be09ec-40f6-4df2-a352-62cd66b7ef1d
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: 5030ff77-aa1d-496a-a905-4347664033de
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column DNI
+		dataType: string
+		lineageTag: 708904fe-3d4b-4629-929e-7b62a634cb76
+		summarizeBy: none
+		sourceColumn: DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: 055626cf-c4b6-4087-85a6-a8404d9f2a93
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 6d4653ad-03ac-4669-8345-1793d90014bb
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9b16bd5e-f7e8-4b58-a832-d7d68e3ede03
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		variation Variación
+			isDefault
+			relationship: dcf39251-311d-4a2f-9b9e-4ac56b6382c3
+			defaultHierarchy: LocalDateTable_f17df7c2-4013-42b9-9e16-3cc516d7f259.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column IF_PDP_PAGADA = IF(FG_Seg_Ranking[nMONTO_CONSIDERADO]>0,1,0)
+		formatString: 0
+		lineageTag: 1463e624-5abf-4afb-bcab-e953b6bae37c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Columna = DAY(FG_Seg_Ranking[FECHA_PDP])
+		formatString: 0
+		lineageTag: 05bdacf1-2430-4001-a81a-72cf39bb26e4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column cEST_CIVIL
+		dataType: string
+		lineageTag: db0e29f7-04de-4c68-9c5b-78ddbf54adf0
+		summarizeBy: none
+		sourceColumn: cEST_CIVIL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FG_Seg_Ranking = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [PERIODO]#(lf)      ,[CAMPANIA]#(lf)      ,[DNI]#(lf)      ,[NUM_CTA]#(lf)      ,[COD_GESTOR]#(lf)      ,[NOM_GESTOR]#(lf)      ,[FEC_GESTION]#(lf)      ,[HOR_GESTION]#(lf)      ,[CD]#(lf)      ,[TGESTHUMAN]#(lf)      ,[TGESTION]#(lf)      ,[status]#(lf)      ,[FECHA_PDP]#(lf)      ,[MONTO_PDP]#(lf)      ,[PDP]#(lf)      ,[cTIP_PRODUCTO]#(lf)      ,[cTRAMO]#(lf)      ,[cEST_CIVIL]#(lf)      ,[dFECHA_PAGO]#(lf)      ,[nMONTO_CONSIDERADO]#(lf)  FROM [dbo].[DA_V_ACT_PBI_RANKING_DET_BFB_T0T2]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}, {"HOR_GESTION", type time}, {"MONTO_PDP", Int64.Type}, {"dFECHA_PAGO", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

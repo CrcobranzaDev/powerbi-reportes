@@ -1,0 +1,304 @@
+table Tiempos_Det
+	lineageTag: f86ecb2d-0cf0-4a8c-820c-ad4b629bf453
+
+	column event_time
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 58205f11-49bd-496d-a8ba-e70e5460571e
+		summarizeBy: none
+		sourceColumn: event_time
+
+		variation Variación
+			isDefault
+			relationship: afe51a8b-d3bb-47df-83aa-fbee17446ff9
+			defaultHierarchy: LocalDateTable_927d358b-13bc-4417-8e17-ba446528863d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: ab4d350d-dcce-4787-8cef-04b7cf331fad
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: 9b99c294-0e3c-4f26-93e1-0877d548067f
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column NOM_GESTOR
+		dataType: string
+		lineageTag: b147cab2-92c3-4e8d-9644-bd47a2f49af8
+		summarizeBy: none
+		sourceColumn: NOM_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: e7802d1f-4f61-4a1e-b636-4c3e7fcae943
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		variation Variación
+			isDefault
+			relationship: b7e996f2-6823-4cb5-9a02-8ae0340928ed
+			defaultHierarchy: LocalDateTable_b7874392-f757-4889-a44a-a116591bed4f.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column HORA
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7c78d86e-07bf-4cf7-9c86-914aa0070b91
+		summarizeBy: none
+		sourceColumn: HORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column RANGO_HORA
+		dataType: string
+		lineageTag: f995c76b-90e8-46ea-b019-52b327b855bb
+		summarizeBy: none
+		sourceColumn: RANGO_HORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAUSA
+		dataType: int64
+		formatString: 0
+		lineageTag: 15e580ff-ebb0-458b-8792-c209e4e625e5
+		summarizeBy: sum
+		sourceColumn: PAUSA
+
+		annotation SummarizationSetBy = Automatic
+
+	column INCALL
+		dataType: int64
+		formatString: 0
+		lineageTag: 1035ff87-278c-409e-8b62-790bf8f5b906
+		summarizeBy: sum
+		sourceColumn: INCALL
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPIFICANDO
+		dataType: int64
+		formatString: 0
+		lineageTag: fbab18e6-f723-49c9-8378-f9c1b376bbff
+		summarizeBy: sum
+		sourceColumn: TIPIFICANDO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MUERTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 9a359222-61b1-40e9-8585-cb4d57f52220
+		summarizeBy: sum
+		sourceColumn: MUERTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESPERA
+		dataType: int64
+		formatString: 0
+		lineageTag: 096dcbb3-f2b6-41c3-b605-4b8e3614e3ae
+		summarizeBy: sum
+		sourceColumn: ESPERA
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_status
+		dataType: string
+		lineageTag: b76b1748-37ed-4e98-a50f-81408f3fc30e
+		summarizeBy: none
+		sourceColumn: sub_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column comments
+		dataType: string
+		lineageTag: 7bb9cf4e-9939-44bf-9b25-11157df1413f
+		summarizeBy: none
+		sourceColumn: comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: 46a14ecc-2237-4f66-ab27-78975938704c
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column OMNI
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e076331-f0b2-49c5-9467-0f83b63b8a59
+		summarizeBy: sum
+		sourceColumn: OMNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column GES
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e78bd6c-ad33-447b-b9c9-422e9c1ef2ac
+		summarizeBy: sum
+		sourceColumn: GES
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAPA
+		dataType: int64
+		formatString: 0
+		lineageTag: 71233a62-bc77-473a-ad74-85d2af206dd8
+		summarizeBy: sum
+		sourceColumn: CAPA
+
+		annotation SummarizationSetBy = Automatic
+
+	column BREAK
+		dataType: int64
+		formatString: 0
+		lineageTag: 5068c3b6-ba86-438d-b6b7-e329b26c9845
+		summarizeBy: sum
+		sourceColumn: BREAK
+
+		annotation SummarizationSetBy = Automatic
+
+	column SOPO
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ba63abd-43a8-471a-b240-a0ea0a035d66
+		summarizeBy: sum
+		sourceColumn: SOPO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RRHH
+		dataType: int64
+		formatString: 0
+		lineageTag: 8effac55-d4b9-44a5-854f-746a0c1fe7a2
+		summarizeBy: sum
+		sourceColumn: RRHH
+
+		annotation SummarizationSetBy = Automatic
+
+	column SSHH
+		dataType: int64
+		formatString: 0
+		lineageTag: 73041af9-861d-440e-afd5-bc31f8381c93
+		summarizeBy: sum
+		sourceColumn: SSHH
+
+		annotation SummarizationSetBy = Automatic
+
+	column LOGIN
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d97fb22-65af-4305-8cf1-9ab9afd27392
+		summarizeBy: sum
+		sourceColumn: LOGIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column LAGGED
+		dataType: int64
+		formatString: 0
+		lineageTag: 778d7f76-8771-43d7-a012-f931489055e2
+		summarizeBy: sum
+		sourceColumn: LAGGED
+
+		annotation SummarizationSetBy = Automatic
+
+	column ANDIAL
+		dataType: int64
+		formatString: 0
+		lineageTag: a420303e-bd53-4b44-a521-8d1d4c3740a7
+		summarizeBy: sum
+		sourceColumn: ANDIAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_lead_code
+		dataType: string
+		lineageTag: 937f38de-8bcb-482c-a2be-7b8d2d95a227
+		summarizeBy: none
+		sourceColumn: vendor_lead_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column user
+		dataType: string
+		lineageTag: 9d158df6-fea6-4a53-9acf-ed42ea02e2d8
+		summarizeBy: none
+		sourceColumn: user
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 432b7afd-6adb-49e4-814c-0b82c188f983
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column INGRESO
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 7bf1e153-e940-4b7c-8680-8d5584b8a87a
+		summarizeBy: none
+		sourceColumn: INGRESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column SALIDA
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 5d693ccc-eb61-4d48-bedd-e72b6f25f548
+		summarizeBy: none
+		sourceColumn: SALIDA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column CANT_LLAMADAS = 1
+		formatString: 0
+		lineageTag: 7a94ed66-9d8e-4213-b882-038c4cc27019
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA = DAY(Tiempos_Det[FECHA])
+		lineageTag: 05678474-320d-465b-9e70-8f1c5e96176f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tiempos_Det = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [event_time]#(lf)      ,[PERIODO]#(lf)      ,[CAMPANIA]#(lf)      ,[NOM_GESTOR]#(lf)      ,[FECHA]#(lf)      ,[HORA]#(lf)      ,[RANGO_HORA]#(lf)      ,[PAUSA]#(lf)      ,[INCALL]#(lf)      ,[TIPIFICANDO]#(lf)      ,[MUERTO]#(lf)      ,[ESPERA]#(lf)      ,[sub_status]#(lf)      ,[comments]#(lf)      ,[category]#(lf)      ,[OMNI]#(lf)      ,[GES]#(lf)      ,[CAPA]#(lf)      ,[BREAK]#(lf)      ,[SOPO]#(lf)      ,[RRHH]#(lf)      ,[SSHH]#(lf)      ,[LOGIN]#(lf)      ,[LAGGED]#(lf)      ,[ANDIAL]#(lf)      ,[vendor_lead_code]#(lf)      ,[user]#(lf)      ,[status]#(lf)      ,[INGRESO]#(lf)      ,[SALIDA]#(lf)  FROM [dbo].[SC_V_PBI_TIEMPOS_DET_CNCT0]"])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

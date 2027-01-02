@@ -1,0 +1,36 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Asignacion_Det","Asignacion_Cab","Pagos_Det","Fotogestion_Det","Fotogestion_Cab","Medidas","ALCANCE","METAS_ACTIVAS","Tiempos_Det","Medidas_Tiempos","Medidas_Tiempos_Pct"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Asignacion_Det
+ref table DateTableTemplate_fb745b3d-ab6c-4574-9d84-f22dfd620925
+ref table Asignacion_Cab
+ref table Pagos_Det
+ref table LocalDateTable_c1c3795f-c5b9-4a3f-b396-e8bf94e03885
+ref table Fotogestion_Det
+ref table LocalDateTable_eae4d927-4dfe-4e44-9818-290445f3559e
+ref table Fotogestion_Cab
+ref table LocalDateTable_cb82de25-bd58-40f3-9326-a601df53dbd5
+ref table Medidas
+ref table ALCANCE
+ref table LocalDateTable_f7c363d8-a7dd-4ba4-bb5c-6839a02892b1
+ref table METAS_ACTIVAS
+ref table LocalDateTable_613144a0-c643-4999-a95d-59d529e55f09
+ref table Tiempos_Det
+ref table LocalDateTable_93461c43-2c11-44ce-8495-cd42eb7a483a
+ref table LocalDateTable_f819047f-0309-4f3e-b583-bc4f4ddfbc3a
+ref table Medidas_Tiempos
+ref table Medidas_Tiempos_Pct
+
+ref cultureInfo es-ES
+

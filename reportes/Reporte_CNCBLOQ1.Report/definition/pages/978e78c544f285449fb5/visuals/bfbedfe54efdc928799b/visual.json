@@ -1,0 +1,299 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "bfbedfe54efdc928799b",
+  "position": {
+    "x": 295.85831062670303,
+    "y": 935.77656675749324,
+    "z": 22000,
+    "height": 69.809264305177123,
+    "width": 2134.1689373297004,
+    "tabOrder": 22000
+  },
+  "visual": {
+    "visualType": "multiRowCard",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Cuentas_unicos"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Cuentas_unicos",
+              "nativeQueryRef": "Cuentas del Mes",
+              "displayName": "Cuentas del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Clientes_unicos"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Clientes_unicos",
+              "nativeQueryRef": "Clientes del Mes",
+              "displayName": "Clientes del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Imp_Capital"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Imp_Capital",
+              "nativeQueryRef": "Capital del Mes",
+              "displayName": "Capital del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_RecuperoAcumulado"
+                }
+              },
+              "queryRef": "Medidas.MesAct_RecuperoAcumulado",
+              "nativeQueryRef": "Pagos del Mes",
+              "displayName": "Pagos del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Cant_Pagos"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Cant_Pagos1",
+              "nativeQueryRef": "Cant. Pagos del Mes",
+              "displayName": "Cant. Pagos del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Cob_T"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Cob_T",
+              "nativeQueryRef": "Cobertura del Mes",
+              "displayName": "Cobertura del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Int_T"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Int_T",
+              "nativeQueryRef": "Intensidad del Mes",
+              "displayName": "Intensidad del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_Cob_CD"
+                }
+              },
+              "queryRef": "Medidas.MesAct_Cob_CD",
+              "nativeQueryRef": "Cobertura CD del Mes",
+              "displayName": "Cobertura CD del Mes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "MesAct_TasaCierre"
+                }
+              },
+              "queryRef": "Medidas.MesAct_TasaCierre",
+              "nativeQueryRef": "Tasa de Cierre del Mes",
+              "displayName": "Tasa de Cierre del Mes"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Medidas"
+                  }
+                },
+                "Property": "MesAct_Cuentas_unicos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'''Segoe UI Bold'', wf_segoe-ui_bold, helvetica, arial, sans-serif'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "card": [
+        {
+          "properties": {
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "barShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "cardPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 1,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataLabels": [
+        {
+          "properties": {
+            "italic": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "13D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

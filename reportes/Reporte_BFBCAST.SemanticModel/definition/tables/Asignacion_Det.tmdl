@@ -1,0 +1,505 @@
+table Asignacion_Det
+	lineageTag: e749c2c6-2639-4bdf-b29f-6eecad241759
+
+	column cNUM_CUENTA
+		dataType: string
+		lineageTag: 49d8edd3-670d-4bfd-9810-3fb60d0afc2a
+		summarizeBy: none
+		sourceColumn: cNUM_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: 235ece4c-a652-42c4-91d0-e5519362be92
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_CLIENTE
+		dataType: string
+		lineageTag: 6f9feb57-c5e5-4eba-a042-bcf7c960378b
+		summarizeBy: none
+		sourceColumn: cNOM_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cDIR_CLIENTE
+		dataType: string
+		lineageTag: 3440d2fe-07fe-485a-8211-c420498d1e1d
+		summarizeBy: none
+		sourceColumn: cDIR_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cDISTRITO_CLIENTE
+		dataType: string
+		lineageTag: 4a1dcc48-61e7-49f7-adf6-cb614bd23c18
+		summarizeBy: none
+		sourceColumn: cDISTRITO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_DOCUMENTO
+		dataType: string
+		lineageTag: 68d2957a-9308-4c91-abd8-785b78e6f39f
+		summarizeBy: none
+		sourceColumn: cTIP_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cCOR_CLIENTE
+		dataType: string
+		lineageTag: 686bb4c7-9823-4f1f-bbdb-1f5444eee3b9
+		summarizeBy: none
+		sourceColumn: cCOR_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cUBIGEO
+		dataType: string
+		lineageTag: 5697632b-1d2c-4ef3-97b8-e1473de34764
+		summarizeBy: none
+		sourceColumn: cUBIGEO
+
+		annotation SummarizationSetBy = Automatic
+
+	column nNUM_CUOTAS_VENCIDAS
+		dataType: double
+		lineageTag: a12a270c-f873-491e-86ca-dc3e5f20cb11
+		summarizeBy: sum
+		sourceColumn: nNUM_CUOTAS_VENCIDAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nMON_MORA
+		dataType: double
+		lineageTag: a0425ef4-cf8f-402b-a640-d79e84732c3e
+		summarizeBy: sum
+		sourceColumn: nMON_MORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RANGO_MORA
+		dataType: string
+		lineageTag: 81edb7ce-deec-4b5d-bb1c-4f8b67f92ff1
+		summarizeBy: none
+		sourceColumn: RANGO_MORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMON_CAPITAL
+		dataType: double
+		formatString: #,0
+		lineageTag: d3fc8bf8-233c-4832-9dcf-05367aa30b1d
+		summarizeBy: sum
+		sourceColumn: nMON_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column RANGO_CAPITAL
+		dataType: string
+		lineageTag: e92a8a46-6809-4cdd-a82e-912880e7614d
+		summarizeBy: none
+		sourceColumn: RANGO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column nDIAS
+		dataType: int64
+		formatString: 0
+		lineageTag: da67ca09-4d7c-48be-bfb7-a3f3bd20c656
+		summarizeBy: sum
+		sourceColumn: nDIAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMON_DEUDA_PEN
+		dataType: double
+		lineageTag: da0c5769-53d5-4425-805f-1bdf7fb303ac
+		summarizeBy: sum
+		sourceColumn: nMON_DEUDA_PEN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dFEC_VENCIMIENTO
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b1c71a6e-cd02-48a7-a742-011ccd7dfdb1
+		summarizeBy: none
+		sourceColumn: dFEC_VENCIMIENTO
+
+		variation Variación
+			isDefault
+			relationship: a0a67adb-4d02-4f44-ba0c-af2625186e55
+			defaultHierarchy: LocalDateTable_df054322-dfc3-40f5-a634-ff7fb6954078.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFEC_VENCIMIENTO02
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 29cbed89-9676-4dea-872c-b3c8a986f306
+		summarizeBy: none
+		sourceColumn: dFEC_VENCIMIENTO02
+
+		variation Variación
+			isDefault
+			relationship: 2bb52586-2415-4401-b133-f92f1dff1e5e
+			defaultHierarchy: LocalDateTable_893d41f9-58b8-4611-a187-cc33f4c35339.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFEC_VENCIMIENTO03
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8a5067db-8c6e-4287-9b07-281cfd15c27d
+		summarizeBy: none
+		sourceColumn: dFEC_VENCIMIENTO03
+
+		variation Variación
+			isDefault
+			relationship: 7f6ff9dc-898e-48f8-ba05-8ed810beebf6
+			defaultHierarchy: LocalDateTable_a806825b-abcc-4206-b3db-3f5d7e4f6813.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMON_VENCIDO_PEN
+		dataType: double
+		lineageTag: e2823fac-62f7-4f5b-b47d-5b4eafcd8656
+		summarizeBy: sum
+		sourceColumn: nMON_VENCIDO_PEN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nMON_VENCIDO_PEN02
+		dataType: double
+		lineageTag: 0df3e4d4-b764-41d1-ab93-cd6f286f919c
+		summarizeBy: sum
+		sourceColumn: nMON_VENCIDO_PEN02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nMON_VENCIDO_PEN03
+		dataType: double
+		lineageTag: 7c6fcc49-54e4-4bcd-b4fb-c793fa6d6172
+		summarizeBy: sum
+		sourceColumn: nMON_VENCIDO_PEN03
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: 1f34d807-31c1-4a72-b091-b9b160044c24
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_CODIGO
+		dataType: string
+		lineageTag: 5d434b5f-6a4e-44a2-be7e-af2bf3038954
+		summarizeBy: none
+		sourceColumn: cNOM_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_PRODUCTO
+		dataType: string
+		lineageTag: 7f10c6cb-7899-420e-a7be-a8dea83d472a
+		summarizeBy: none
+		sourceColumn: cNOM_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PERSONA
+		dataType: string
+		lineageTag: 0410db1d-498d-470d-afc0-7c06f51d1078
+		summarizeBy: none
+		sourceColumn: cTIP_PERSONA
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMON_REFI
+		dataType: double
+		lineageTag: d7fd5bde-0bbd-4f78-a590-c57f3a4c68d7
+		summarizeBy: sum
+		sourceColumn: nMON_REFI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cTIP_DESCUENTO
+		dataType: string
+		lineageTag: 7aff9e2a-c16f-4ccd-a404-7cccf085de82
+		summarizeBy: none
+		sourceColumn: cTIP_DESCUENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column nMON_PAGO_02
+		dataType: double
+		lineageTag: ec8f6463-28d7-48ca-8b06-7a9f71316bdc
+		summarizeBy: sum
+		sourceColumn: nMON_PAGO_02
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cTRAMO
+		dataType: string
+		lineageTag: 8ae9d2de-0883-472a-9b97-4e06af40ddb7
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 5807e131-c4e1-419e-b3ed-0967ccfd7531
+		summarizeBy: none
+		sourceColumn: cPERIODO
+		sortByColumn: peri_n
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column peri_n
+		dataType: int64
+		formatString: 0
+		lineageTag: b4affe04-d9e9-4f7d-9220-410894c9d061
+		summarizeBy: sum
+		sourceColumn: peri_n
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: bc8770c1-1626-4280-b051-8427d7fca6b0
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAVENC
+		dataType: int64
+		formatString: 0
+		lineageTag: a7d4429d-da18-4b58-8f88-789b1921f7ef
+		summarizeBy: sum
+		sourceColumn: DIAVENC
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: f54ee366-9f50-49e9-9156-922cd7f4b8e8
+		summarizeBy: sum
+		sourceColumn: M_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECUPERO
+		dataType: double
+		lineageTag: 35ea8cc7-d02e-4b0c-b785-03456159204d
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Estado
+		dataType: int64
+		formatString: 0
+		lineageTag: 527a9ae1-21e7-47f1-a493-487041f415b8
+		summarizeBy: sum
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGESTION = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_DOCUMENTO]
+		lineageTag: 4df56a47-caca-4f2c-a0c7-fba7b95fb39c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGPAGO = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_CUENTA]
+		lineageTag: 955e286a-dd75-4e0d-8bb0-5621da4a7afc
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGRESUMEN = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[RANGO_CAPITAL]&"-"&Asignacion_Det[RANGO_MORA]&"-"&Asignacion_Det[cTIP_PRODUCTO]&"-"&Asignacion_Det[cNOM_CODIGO]&"-"&Asignacion_Det[cNOM_PRODUCTO]&"-"&Asignacion_Det[cTIP_PERSONA]&"-"&Asignacion_Det[DIAVENC]&"-"&Asignacion_Det[cTRAMO]&"-"&Asignacion_Det[ASIGNADO]&"-"&Asignacion_Det[cCOR_CLIENTE]
+		lineageTag: b60e160c-45bd-4472-93c7-3d7c60e6ba1f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_DIAVENC = IF(Asignacion_Det[DIAVENC]<6,"Días-05",IF(Asignacion_Det[DIAVENC]<11,"Días-10",IF(Asignacion_Det[DIAVENC]<16,"Días-15",IF(Asignacion_Det[DIAVENC]<21,"Días-20",IF(Asignacion_Det[DIAVENC]<26,"Días-25",IF(Asignacion_Det[DIAVENC]<=31,"Días-30","-"))))))
+		lineageTag: 1022c0a0-df34-4963-86a7-97de04b13646
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGCONTENIDO = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_CUENTA]
+		lineageTag: 987795d5-e526-46b8-bdf5-3b15e834beec
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEG_RG_CAPITAL = IF(Asignacion_Det[nMON_CAPITAL]<500,"9.[0-500]",IF(Asignacion_Det[nMON_CAPITAL]<1000,"8.[500-1000]",IF(Asignacion_Det[nMON_CAPITAL]<2000,"7.[1000-2000]",IF(Asignacion_Det[nMON_CAPITAL]<4000,"6.[2000-4000]",IF(Asignacion_Det[nMON_CAPITAL]<8000,"5.[4000-8000]",IF(Asignacion_Det[nMON_CAPITAL]<8000,"4.[8000 A MAS]",IF(Asignacion_Det[nMON_CAPITAL]<8000,"3.[8000 A MAS]",IF(Asignacion_Det[nMON_CAPITAL]<8000,"2.[8000 A MAS]","1.[8000 A MAS]"))))))))
+		lineageTag: 8816d731-4aa6-4e3f-8a76-4aa16f806129
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEG_RG_CUOTA = IF(Asignacion_Det[nMON_VENCIDO_PEN]<101,"0.[0-100]",IF(Asignacion_Det[nMON_VENCIDO_PEN]<301,"1.[101-300]",IF(Asignacion_Det[nMON_VENCIDO_PEN]<501,"2.[301-500]",IF(Asignacion_Det[nMON_VENCIDO_PEN]<1001,"3.[501-1000]",IF(Asignacion_Det[nMON_VENCIDO_PEN]<1501,"4.[1001-1500]","5.[1501 A MAS]")))))
+		lineageTag: 92f5c1d5-e0eb-473a-866d-9751fcc86389
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column META_INNERJOIN = LOOKUPVALUE(Asignacion_Cab[METAS],Asignacion_Cab[ID_ASIGRESUMEN],Asignacion_Det[ID_ASIGRESUMEN])
+		lineageTag: 6d35d60c-6c1c-4a72-8da2-c7b94c2b8d7d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_INDIVIDUAL = Asignacion_Det[nMON_CAPITAL]*Asignacion_Det[METAS_INNERJOIN_2]
+		lineageTag: d656a2e1-0ccf-4c2f-8340-d54d21893c2d
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Xls_Conte_INNERJOIN = LOOKUPVALUE(Contenido[Contencion],Contenido[ID_ASIGCONTENIDO],Asignacion_Det[ID_ASIGCONTENIDO])
+		lineageTag: 103eb67f-1a17-43bd-984a-c14301dda7df
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Marca_CDP = IF(AND(Asignacion_Det[RECUPERO]>0,Asignacion_Det[PDP_INNERJOIN]>0),1,0)
+		formatString: 0
+		lineageTag: 53ac5e18-59e1-4621-8234-e9e7654c94c5
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEG_CAMPAÑA = SWITCH(Asignacion_Det[cTIP_DESCUENTO],"80%CAPITAL","1.Dscto 20% Cap","100%CAPITAL","2.Dscto Int.","3.Total Deuda")
+		lineageTag: 6c946705-8bee-4f77-ab48-4f098c652776
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Asignacion = IF(ISBLANK(Asignacion_Det[Estado]),"NUEVO","Asig-"&Asignacion_Det[Estado])
+		lineageTag: 045f1787-0fb1-4a93-a54c-42b782c26706
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASIGNADO
+		dataType: string
+		lineageTag: 78649e83-8a26-4bbb-8888-db219e7b0d16
+		summarizeBy: none
+		sourceColumn: ASIGNADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLT_NUEVO = IF(Asignacion_Det[ASIGNADO]="NUEVO",1,0)
+		formatString: #,0
+		lineageTag: 47a08a98-f206-4ff1-954c-5cf924528f8f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLT_REASIG = IF(Asignacion_Det[ASIGNADO]="NUEVO",0,1)
+		formatString: #,0
+		lineageTag: 4e9ba70a-4809-4f69-a94a-d851de1029f4
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGMETAS = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cTRAMO]&"-"&Asignacion_Det[cTIP_PRODUCTO]
+		lineageTag: 4218af26-5a01-404d-adc5-2e0d351400e0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column METAS_INNERJOIN_2 = LOOKUPVALUE(METAS_ACTIVAS[%MONTO_META],METAS_ACTIVAS[ID_ASIGMETAS],Asignacion_Det[ID_ASIGMETAS])
+		lineageTag: 980cd422-b7e0-4597-8583-5e63c182fc12
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column METAS_INDIVIDUAL_2 = Asignacion_Det[nMON_CAPITAL]*Asignacion_Det[METAS_INNERJOIN_2]
+		formatString: #,0
+		lineageTag: 1398c17e-e747-4fbb-b9e2-a54c14eca3cb
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column ID_ASIGFGESPDP = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_CUENTA]
+		lineageTag: 6f26bab6-06b7-410d-8c3d-bdddc9435dd4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column nPESO
+		dataType: double
+		lineageTag: 10864d22-8218-447f-9d76-016218f4bbdd
+		summarizeBy: sum
+		sourceColumn: nPESO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PDP_INNERJOIN = LOOKUPVALUE(Fotogestion_PDP[PDP],Fotogestion_PDP[ID_ASIGFGESPDP],Asignacion_Det[ID_ASIGFGESPDP])
+		formatString: 0
+		lineageTag: bd150079-2aee-4a4e-89f2-bc066eab4058
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Det = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cNUM_CUENTA]#(lf)      ,[cNUM_DOCUMENTO]#(lf)      ,[cNOM_CLIENTE]#(lf)      ,[cDIR_CLIENTE]#(lf)      ,[cDISTRITO_CLIENTE]#(lf)      ,[cTIP_DOCUMENTO]#(lf)      ,[cCOR_CLIENTE]#(lf)      ,[cUBIGEO]#(lf)      ,[nNUM_CUOTAS_VENCIDAS]#(lf)      ,[nMON_MORA]#(lf)      ,[RANGO_MORA]#(lf)      ,[nMON_CAPITAL]#(lf)      ,[RANGO_CAPITAL]#(lf)      ,[nDIAS]#(lf)      ,[nMON_DEUDA_PEN]#(lf)      ,[dFEC_VENCIMIENTO]#(lf)      ,[dFEC_VENCIMIENTO02]#(lf)      ,[dFEC_VENCIMIENTO03]#(lf)      ,[nMON_VENCIDO_PEN]#(lf)      ,[nMON_VENCIDO_PEN02]#(lf)      ,[nMON_VENCIDO_PEN03]#(lf)      ,[cTIP_PRODUCTO]#(lf)      ,[cNOM_CODIGO]#(lf)      ,[cNOM_PRODUCTO]#(lf)      ,[cTIP_PERSONA]#(lf)      ,[nMON_REFI]#(lf)      ,[cTIP_DESCUENTO]#(lf)      ,[nMON_PAGO_02]#(lf)      ,[nPESO]#(lf)      ,[cTRAMO]#(lf)      ,[cPERIODO]#(lf)      ,[peri_n]#(lf)      ,[campaign_id]#(lf)      ,[DIAVENC]#(lf)      ,[M_PDP]#(lf)      ,[RECUPERO]#(lf)      ,[Estado]#(lf)      ,[ASIGNADO]#(lf)  FROM [dbo].[JV_V_PBI_ASIGNACION_DETALLE_BFBCAST1]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

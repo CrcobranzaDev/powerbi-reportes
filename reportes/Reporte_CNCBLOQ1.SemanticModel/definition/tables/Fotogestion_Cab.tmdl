@@ -1,0 +1,80 @@
+table Fotogestion_Cab
+	lineageTag: d12a05c0-839d-4071-9300-8c816f7e5d41
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ec96a98-f92d-474e-b50c-68449d94cdfe
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 7237c36c-64b6-4a28-8d7c-8f7fd8c9757b
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: 558496fe-891c-44b9-9287-aa5eaa1f9743
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 52526501-d8a0-4bec-a9c0-7c62557772e9
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: 47f9aa23-dad8-48ad-b871-dda6a744e3f8
+			defaultHierarchy: LocalDateTable_cb82de25-bd58-40f3-9326-a601df53dbd5.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column conteo
+		dataType: int64
+		formatString: 0
+		lineageTag: 6a1eca61-bcff-48f3-aee3-85aba018ade3
+		summarizeBy: sum
+		sourceColumn: conteo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT_TRABAJADO = FORMAT(Fotogestion_Cab[RowNum],"00")
+		lineageTag: c4847dfa-c66a-412f-95a9-6712bebfee3e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_FOTOGES = Fotogestion_Cab[PERIODO]&"-"&Fotogestion_Cab[FEC_GESTION]&"-"&Fotogestion_Cab[CAMPANIA]
+		lineageTag: 987ea32b-2c9d-4afb-9e9e-0115865b544f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [RowNum]#(lf)      ,[PERIODO]#(lf)      ,[CAMPANIA]#(lf)      ,[FEC_GESTION]#(lf)      ,[conteo]#(lf)  FROM [dbo].[DA_V_ACT_PBI_FOTOGESTION_CAB_CNCBLOQ1]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

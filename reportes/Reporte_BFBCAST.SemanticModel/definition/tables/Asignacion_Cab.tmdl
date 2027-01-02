@@ -1,0 +1,174 @@
+table Asignacion_Cab
+	lineageTag: 3f748c9e-a0cd-4501-9c45-c3520a7f6a9d
+
+	column CAPITAL
+		dataType: double
+		lineageTag: b0037b43-3c37-4fce-8530-c3c386423806
+		summarizeBy: none
+		sourceColumn: CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RECUPERO
+		dataType: double
+		lineageTag: 68977e39-475c-402f-866c-ff8ab66c3dac
+		summarizeBy: none
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANT_DNI
+		dataType: int64
+		formatString: 0
+		lineageTag: 162e629c-38ad-45b6-8e02-93b8aaab527e
+		summarizeBy: none
+		sourceColumn: CANT_DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column MON_MORA
+		dataType: double
+		lineageTag: 15432821-d83b-4011-a87d-9740bedcc0e7
+		summarizeBy: none
+		sourceColumn: MON_MORA
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cCOR_CLIENTE
+		dataType: string
+		lineageTag: f9e38887-b780-4bec-ab3e-69ae68bb0b56
+		summarizeBy: none
+		sourceColumn: cCOR_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_CAPITAL
+		dataType: string
+		lineageTag: 09eea8ab-76f7-4406-8a43-54f491beafb6
+		summarizeBy: none
+		sourceColumn: RANGO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column RANGO_MORA
+		dataType: string
+		lineageTag: f97e59c4-7113-43eb-b263-f8d75f339154
+		summarizeBy: none
+		sourceColumn: RANGO_MORA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: c0b7b69a-009b-4ed9-8f98-98749df262b4
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_CODIGO
+		dataType: string
+		lineageTag: 0a919600-dbe0-4d10-8997-032e7c7d47af
+		summarizeBy: none
+		sourceColumn: cNOM_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_PRODUCTO
+		dataType: string
+		lineageTag: 7f3767bc-11e8-4dec-a9aa-424de8b9dc15
+		summarizeBy: none
+		sourceColumn: cNOM_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PERSONA
+		dataType: string
+		lineageTag: 59ca2631-a585-408d-b168-a8297a291157
+		summarizeBy: none
+		sourceColumn: cTIP_PERSONA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 3627f3fb-19b9-4cce-a7fa-8d8e172d6723
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: 38d2eb4d-ab57-4336-bb29-c22d572dd8a2
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAVENC
+		dataType: string
+		lineageTag: 3b36a559-d1e0-4906-a2b3-c04f4b404819
+		summarizeBy: none
+		sourceColumn: DIAVENC
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: 6cb69406-bb80-408a-b9e0-017b3282f320
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGRESUMEN = Asignacion_Cab[cPERIODO]&"-"&Asignacion_Cab[RANGO_CAPITAL]&"-"&Asignacion_Cab[RANGO_MORA]&"-"&Asignacion_Cab[cTIP_PRODUCTO]&"-"&Asignacion_Cab[cNOM_CODIGO]&"-"&Asignacion_Cab[cNOM_PRODUCTO]&"-"&Asignacion_Cab[cTIP_PERSONA]&"-"&Asignacion_Cab[DIAVENC]&"-"&Asignacion_Cab[cTRAMO]&"-"&Asignacion_Cab[ASIGNADO]&"-"&Asignacion_Cab[cCOR_CLIENTE]
+		lineageTag: 133482bc-5095-450f-82ff-d980132ab0c6
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column METAS
+		dataType: double
+		lineageTag: 899ca5c7-32c6-40df-b326-a3c5a80084e9
+		summarizeBy: none
+		sourceColumn: METAS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column METAS_GNRAL = Asignacion_Cab[CAPITAL]*Asignacion_Cab[METAS]
+		lineageTag: 4788ab97-aa31-4f9f-9bad-3b8c139cd8d2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ASIGNADO
+		dataType: string
+		lineageTag: 73c19d25-f932-4cdd-9dbb-e2588439de91
+		summarizeBy: none
+		sourceColumn: ASIGNADO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [CAPITAL]#(lf)      ,[RECUPERO]#(lf)      ,[CANT_DNI]#(lf)      ,[MON_MORA]#(lf)      ,[cCOR_CLIENTE]#(lf)      ,[RANGO_CAPITAL]#(lf)      ,[RANGO_MORA]#(lf)      ,[cTIP_PRODUCTO]#(lf)      ,[cNOM_CODIGO]#(lf)      ,[cNOM_PRODUCTO]#(lf)      ,[cTIP_PERSONA]#(lf)      ,[cPERIODO]#(lf)      ,[ASIGNADO]#(lf)      ,[campaign_id]#(lf)      ,[DIAVENC]#(lf)      ,[cTRAMO]#(lf)      ,[METAS]#(lf)  FROM [dbo].[JV_V_PBI_ASIGNACION_CABECERA_BFBCAST1]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

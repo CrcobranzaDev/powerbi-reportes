@@ -1,0 +1,371 @@
+table Medidas_Tiempos
+	lineageTag: 15036a5c-6f59-46c4-8441-385ff8fe8cd4
+
+	measure HHMMSS_Conexion_Dias =
+			
+			VAR Ingreso = MIN(Tiempos_Det[INGRESO])
+			VAR Salida = MAX(Tiempos_Det[SALIDA])
+			VAR DuracionSegundos = DATEDIFF(Ingreso, Salida, SECOND)
+			VAR Horas = INT(DuracionSegundos / 3600)
+			VAR Minutos = INT(MOD(DuracionSegundos, 3600) / 60)
+			VAR Segundos = MOD(DuracionSegundos, 60)
+			RETURN
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+		lineageTag: 10f4df89-bbbd-4c75-a955-2610ce255f3a
+
+	measure HHMMSS_Conexion_Periodos = ```
+			
+			VAR Segundos = [T_Conexion_Periodos_Segundos]
+			VAR Horas = INT(Segundos / 3600)
+			VAR Minutos = INT(MOD(Segundos, 3600) / 60)
+			VAR Segs = INT(MOD(Segundos, 60))
+			RETURN 
+			    FORMAT(Horas, "00") & ":" & 
+			    FORMAT(Minutos, "00") & ":" & 
+			    FORMAT(Segs, "00")
+			```
+		lineageTag: beff6aff-aa4f-462a-a8ef-9bd8e10e7106
+
+	measure HHMMSS_ESPERA = ```
+			
+			VAR TotalSegundos = SUM(Tiempos_Det[ESPERA]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 9147d373-572d-44c2-bffa-069f4a06affb
+
+	measure HHMMSS_INCALL = ```
+			
+			VAR TotalSegundos = SUM(Tiempos_Det[INCALL]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 45476a84-dec0-4ea6-88ab-dfec9266c671
+
+	measure HHMMSS_MUERTO = ```
+			
+			VAR TotalSegundos = SUM(Tiempos_Det[MUERTO]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: e55ec123-1db4-4d02-a2a9-e29db4f3cdf9
+
+	measure HHMMSS_PAUSA = ```
+			
+			VAR TotalSegundos = SUM(Tiempos_Det[PAUSA]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: cb57746f-609a-4e79-befd-1e7b01629f9a
+
+	measure HHMMSS_PAUSA_ANDIAL = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_ANDIAL_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: d735ce67-bf95-4a51-acb9-961937dcc002
+
+	measure HHMMSS_PAUSA_BREAK = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_BREAK_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: b345cbd6-c37d-4cc8-8d46-bc98033537a1
+
+	measure HHMMSS_PAUSA_CAPA = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_CAPA_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: bea68c2f-15a7-4e01-8d02-ee0ee00ae1fc
+
+	measure HHMMSS_PAUSA_GES = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_GES_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: c624cb83-eb74-43fc-82e4-ef21db92c43f
+
+	measure HHMMSS_PAUSA_LAGGED = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_LAGGED_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 8bb6d5e6-cbf1-4d28-9e06-c5b95d8e1595
+
+	measure HHMMSS_PAUSA_LOGIN = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_LOGIN_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: aff4342b-ed45-4dc9-aef7-52818ea0146b
+
+	measure HHMMSS_PAUSA_OMNI = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_OMNI_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 94142c06-0b47-4b61-8397-52318302c38c
+
+	measure HHMMSS_PAUSA_RRHH = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_RRHH_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 3bbc726e-6af7-4181-816d-4cb1f8cbc023
+
+	measure HHMMSS_PAUSA_SOPO = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_SOPO_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 2e489ace-e324-40a0-b9da-502a4a27b86b
+
+	measure HHMMSS_PAUSA_SSHH = ```
+			
+			VAR TotalSegundos = CALCULATE([PAUSA_SSHH_Seg]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: 1e707264-d3a6-400f-af10-fe9d304d85c7
+
+	measure HHMMSS_TIPIFICANDO = ```
+			
+			VAR TotalSegundos = SUM(Tiempos_Det[TIPIFICANDO]) 
+			VAR Horas = INT(TotalSegundos / 3600) 
+			VAR Minutos = INT(MOD(TotalSegundos, 3600) / 60) 
+			VAR Segundos = MOD(TotalSegundos, 60) 
+			RETURN 
+			IF(
+			        ISBLANK(TotalSegundos),
+			        "00:00:00",
+			    FORMAT(Horas, "00") & ":" & FORMAT(Minutos, "00") & ":" & FORMAT(Segundos, "00")
+			)
+			```
+		lineageTag: bff4448d-1e47-4c9a-9ee6-069f0dc2f953
+
+	measure PAUSA_ANDIAL_Seg = SUM(Tiempos_Det[ANDIAL])
+		formatString: 0
+		lineageTag: 84123abe-fc61-4cbe-a20b-7c069a2c81b0
+
+	measure PAUSA_BREAK_Seg = SUM(Tiempos_Det[BREAK])
+		formatString: 0
+		lineageTag: 8848ce0b-94d6-4eee-9ada-b2ceefd45573
+
+	measure PAUSA_CAPA_Seg = SUM(Tiempos_Det[CAPA])
+		formatString: 0
+		lineageTag: c7e44314-7d1a-4d9b-942c-3a1458f9ebf7
+
+	measure PAUSA_GES_Seg = SUM(Tiempos_Det[GES])
+		formatString: 0
+		lineageTag: 80cdbb4e-b9b3-49fa-b252-88d96818b5bc
+
+	measure PAUSA_LAGGED_Seg = SUM(Tiempos_Det[LAGGED])
+		formatString: 0
+		lineageTag: 722e8052-9a05-466c-9ef3-1ca77d216115
+
+	measure PAUSA_LOGIN_Seg = SUM(Tiempos_Det[LOGIN])
+		formatString: 0
+		lineageTag: e85a0b8b-a23b-44cf-a486-12c4efa6d5e7
+
+	measure PAUSA_OMNI_Seg = SUM(Tiempos_Det[OMNI])
+		formatString: 0
+		lineageTag: 88ce881c-c74d-4ac3-8620-b6989922a930
+
+	measure PAUSA_RRHH_Seg = SUM(Tiempos_Det[RRHH])
+		formatString: 0
+		lineageTag: f44057a2-86b2-4f7f-a2e5-3492fd4540fe
+
+	measure PAUSA_SOPO_Seg = SUM(Tiempos_Det[SOPO])
+		formatString: 0
+		lineageTag: a53202e8-b35f-44f7-8f66-3487d5ac9e82
+
+	measure PAUSA_SSHH_Seg = SUM(Tiempos_Det[SSHH])
+		formatString: 0
+		lineageTag: 1957fd58-80c0-491c-89d0-1873236b33c8
+
+	measure PRUEBA_HHMMSS_Conexion_Periodos = ```
+			
+			VAR Segundos = [T_Conexion_Periodos_Segundos]
+			RETURN
+			    Segundos / 86400
+			
+			```
+		lineageTag: 6b5d6ae6-7e4b-45dd-be2a-e3ab63d107e9
+
+	measure T_Conexion_Dias_Seg =
+			
+			VAR Ingreso = MIN(Tiempos_Det[INGRESO])
+			VAR Salida = MAX(Tiempos_Det[SALIDA])
+			RETURN
+			    DATEDIFF(Ingreso, Salida, SECOND)
+		formatString: 0
+		lineageTag: 0cd70ef1-a803-4ff2-94d2-050ca2bb9ade
+
+	measure T_Conexion_Periodos_Segundos = ```
+			
+			SUMX(
+			    SUMMARIZE(Tiempos_Det, Tiempos_Det[Fecha], Tiempos_Det[user]),
+			    VAR FechaActual = Tiempos_Det[Fecha]
+			    VAR UserActual = Tiempos_Det[user]
+			    VAR Ingreso = 
+			        CALCULATE(
+			            MIN(Tiempos_Det[INGRESO]), 
+			            Tiempos_Det[Fecha] = FechaActual,
+			            Tiempos_Det[user] = UserActual
+			        )
+			    VAR Salida = 
+			        CALCULATE(
+			            MAX(Tiempos_Det[SALIDA]), 
+			            Tiempos_Det[Fecha] = FechaActual,
+			            Tiempos_Det[user] = UserActual
+			        )
+			    RETURN
+			        DATEDIFF(Ingreso, Salida, SECOND)
+			)
+			```
+		formatString: 0
+		lineageTag: 907dd2b7-85ca-4283-8898-c24d2cedee7b
+
+	measure TP_ESPERA_Seg = SUM(Tiempos_Det[ESPERA])
+		formatString: 0
+		lineageTag: 209563e4-76ad-425f-8b17-4f090caaef70
+
+	measure TP_INCALL_Seg = SUM(Tiempos_Det[INCALL])
+		formatString: 0
+		lineageTag: bf071728-c9e4-4382-84f9-98b7c85ffd1c
+
+	measure TP_MUERTO_Seg = SUM(Tiempos_Det[MUERTO])
+		formatString: 0
+		lineageTag: cf01efd9-43e3-4186-80b9-71569d4e352c
+
+	measure TP_Ocupacion_Seg = [TP_TIPIFICANDO_Seg] + [TP_INCALL_Seg]
+		lineageTag: 5c4fc7b8-0441-461e-9a5c-69d1e3f4a226
+
+	measure TP_PAUSA_Seg = SUM(Tiempos_Det[PAUSA])
+		formatString: 0
+		lineageTag: a97fbaf5-8f9a-493d-a79c-1a633850306d
+
+	measure TP_TIPIFICANDO_Seg = SUM(Tiempos_Det[TIPIFICANDO])
+		formatString: 0
+		lineageTag: e0a383ab-b42a-4018-bdfb-c018dfa8118f
+
+	partition Medidas_Tiempos = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Columna1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Columna1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

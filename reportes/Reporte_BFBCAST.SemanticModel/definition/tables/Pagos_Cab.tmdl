@@ -1,0 +1,86 @@
+table Pagos_Cab
+	lineageTag: 1365486a-d0ea-4f38-86dc-a29a7f3545cd
+
+	column cCAMPAIGN_ID
+		dataType: string
+		lineageTag: 24f466dc-6508-4658-9c6d-c5ea4bc22c25
+		summarizeBy: none
+		sourceColumn: cCAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUENTA
+		dataType: int64
+		formatString: 0
+		lineageTag: c2dcf86d-3145-4cfc-84de-ab8567745b9d
+		summarizeBy: sum
+		sourceColumn: CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DOCUMENTO
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cc50e0d-c127-4199-91f7-9f0dbb366307
+		summarizeBy: sum
+		sourceColumn: DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: b5c654ea-0f3c-4ae7-9633-d5cfcf2a4b89
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bb04197d-cf09-416d-b67c-34d91fb7a15f
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		variation Variación
+			isDefault
+			relationship: bce4fd2e-76ac-4df3-b254-8725e635709d
+			defaultHierarchy: LocalDateTable_b452fdc6-44fe-4214-a287-11698190b677.'Jerarquía de fechas'
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RECUPERO
+		dataType: double
+		lineageTag: d60a773e-6693-4069-9107-c9aad51f9958
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANTIDAD
+		dataType: int64
+		formatString: 0
+		lineageTag: dfb76d3b-a06f-41d1-93b1-40a1f2b048cb
+		summarizeBy: sum
+		sourceColumn: CANTIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pagos_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cCAMPAIGN_ID]#(lf)      ,[CUENTA]#(lf)      ,[DOCUMENTO]#(lf)      ,[cPERIODO]#(lf)      ,[dFECHA_PAGO]#(lf)      ,[RECUPERO]#(lf)      ,[CANTIDAD]#(lf)  FROM [dbo].[JV_V_PBI_PAGOS_CABECERA_BFBCAST1]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

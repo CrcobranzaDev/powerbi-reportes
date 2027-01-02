@@ -1,0 +1,122 @@
+table Asignacion_Cab_sin_cedente
+	lineageTag: c35c37e0-4d5c-4f9f-a774-1332134d6cf1
+
+	column CLT
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a172c16-c143-4f93-938b-434f17617484
+		summarizeBy: sum
+		sourceColumn: CLT
+
+		annotation SummarizationSetBy = Automatic
+
+	column TCAP
+		dataType: double
+		lineageTag: f433382d-05eb-403b-9b8c-10cb2aa9979a
+		summarizeBy: sum
+		sourceColumn: TCAP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column campaign_id
+		dataType: string
+		lineageTag: 60bdc01f-f641-456a-a776-2340973f254c
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: ea59715c-c8e1-435c-8fd3-2f497c4927b0
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: cb2e35cb-f701-4a2f-b723-6c0f89cd49cc
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RG_CAP
+		dataType: string
+		lineageTag: 32594618-5b19-4ed7-a77b-689ecb516eb0
+		summarizeBy: none
+		sourceColumn: RG_CAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_RIESGO
+		dataType: string
+		lineageTag: 0a6a2d96-2b13-45fd-8335-b20dd76f3144
+		summarizeBy: none
+		sourceColumn: cTIP_RIESGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column SITUACION_LABORAL
+		dataType: string
+		lineageTag: 80e47092-9864-4362-9e60-dd7d88998cc1
+		summarizeBy: none
+		sourceColumn: SITUACION_LABORAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENCIMIENTO
+		dataType: string
+		lineageTag: 7555110c-677e-4fb9-814b-d2b5b0c41cda
+		summarizeBy: none
+		sourceColumn: VENCIMIENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_PRODUCTO
+		dataType: string
+		lineageTag: fb72521b-797e-4d5b-8db9-0df6c7be2d4e
+		summarizeBy: none
+		sourceColumn: TIPO_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cDEPARTAMENTO_CLIENTE
+		dataType: string
+		lineageTag: 1b692814-d4d6-4d45-8810-89a94f7146dd
+		summarizeBy: none
+		sourceColumn: cDEPARTAMENTO_CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_GESTOR
+		dataType: string
+		lineageTag: 6a8130a9-64ac-4483-9261-02bd24e2f20a
+		summarizeBy: none
+		sourceColumn: cTIP_GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column cEST_CIVIL
+		dataType: string
+		lineageTag: 8a732050-2636-4201-8601-d0697d3a43c6
+		summarizeBy: none
+		sourceColumn: cEST_CIVIL
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab_sin_cedente = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [CLT]#(lf)      ,[TCAP]#(lf)      ,[campaign_id]#(lf)      ,[cPERIODO]#(lf)      ,[cTRAMO]#(lf)      ,[RG_CAP]#(lf)      ,[cTIP_RIESGO]#(lf)      ,[SITUACION_LABORAL]#(lf)      ,[VENCIMIENTO]#(lf)      ,[TIPO_PRODUCTO]#(lf)      ,[cDEPARTAMENTO_CLIENTE]#(lf)      ,[cTIP_GESTOR]#(lf)      ,[cEST_CIVIL]#(lf)  FROM [dbo].[DA_V_PBI_ASIGNACION_CABECERA_BFBTOTAL]"])
+				in
+				    Origen
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,102 @@
+table Pagos_Det
+	lineageTag: 6d8c59cd-6929-478a-a123-c2e176a65e1d
+
+	column cNUM_CUENTA
+		dataType: string
+		lineageTag: 8d31a65b-ba2a-4126-8d89-d14ced3bb098
+		summarizeBy: none
+		sourceColumn: cNUM_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: 70e23f6c-82c0-4594-9d3c-895f7796bd47
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: e0526fe3-30b3-4770-951f-6f6ee6c58238
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column dFECHA_PAGO
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 3cd9ff77-6d72-4a5d-93c5-25bb52147fe4
+		summarizeBy: none
+		sourceColumn: dFECHA_PAGO
+
+		variation Variación
+			isDefault
+			relationship: c8c7c692-2db1-40f3-8527-fec2cc94e6a9
+			defaultHierarchy: LocalDateTable_8ac2dcf5-9cee-41e4-81e6-bf9818d36ecd.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column nMONTO_CONSIDERADO
+		dataType: double
+		lineageTag: 9e8e7dc9-e330-4312-8bc5-d269579a7341
+		summarizeBy: sum
+		sourceColumn: nMONTO_CONSIDERADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nSTATUS
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e2d87da-aa3f-449a-bc51-f882271d1fa2
+		summarizeBy: sum
+		sourceColumn: nSTATUS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGPAGOS = Pagos_Det[cPERIODO]&"-"&Pagos_Det[cNUM_CUENTA]
+		lineageTag: 7fb54748-cecf-46bd-95ef-8cd9804293a3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_N = DAY(Pagos_Det[dFECHA_PAGO])
+		formatString: 0
+		lineageTag: 56e5fc70-78d9-4194-9c98-51c54f5ee237
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_SEMANA_PAGO = FORMAT(Pagos_Det[dFECHA_PAGO],"DDDD")
+		lineageTag: f5159e45-5a6c-401a-b7f2-859e451fe7c2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TXT_PAGO = FORMAT(Pagos_Det[dFECHA_PAGO],"DD")
+		lineageTag: 2d05b99e-60a8-4ae7-bb88-3ee967a5b80e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Pagos_Det = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cNUM_CUENTA]#(lf)      ,[cNUM_DOCUMENTO]#(lf)      ,[cPERIODO]#(lf)      ,[dFECHA_PAGO]#(lf)      ,[nMONTO_CONSIDERADO]#(lf)      ,[nSTATUS]#(lf)  FROM [dbo].[DA_V_ACT_PBI_PAGOS_DET_CNCT0]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"dFECHA_PAGO", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

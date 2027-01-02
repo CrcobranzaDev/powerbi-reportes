@@ -1,0 +1,275 @@
+table Asignacion_Cab
+	lineageTag: c3e67975-b4f8-42d3-a4cc-cca5a4c6ad7c
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 56e53cc0-84b7-41ec-9769-b1978633eb9a
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column campaign_id
+		dataType: string
+		lineageTag: de4127db-ee5a-4609-ba80-001159a5c595
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: a03d383a-4ef6-47b4-98e5-b234166a7ba4
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Capital
+		dataType: double
+		formatString: #,0
+		lineageTag: 87614901-3308-47b9-aa94-6a993dffae3e
+		summarizeBy: sum
+		sourceColumn: Total_Capital
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Total_MIN_FACTURADO
+		dataType: double
+		lineageTag: da3241ab-634a-46a2-a0bc-2dcffdd96683
+		summarizeBy: sum
+		sourceColumn: Total_MIN_FACTURADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CANT_DNI
+		dataType: int64
+		formatString: 0
+		lineageTag: 3319bd1f-94d0-4180-9198-c203a7084905
+		summarizeBy: sum
+		sourceColumn: CANT_DNI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CANT_CTA
+		dataType: int64
+		formatString: 0
+		lineageTag: d394bb3d-5d2f-49bd-89e2-72a6a451f083
+		summarizeBy: sum
+		sourceColumn: CANT_CTA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGRESUMEN = Asignacion_Cab[cPERIODO]&"-"&Asignacion_Cab[Puntuacion]&"-"&Asignacion_Cab[campaign_id]&"-"&Asignacion_Cab[cTRAMO]&"-"&Asignacion_Cab[cCALIFICACION]&"-"&Asignacion_Cab[cCAT_LABORAL]&"-"&Asignacion_Cab[cEST_CIVIL]&"-"&Asignacion_Cab[Rango_Edad]&"-"&Asignacion_Cab[cNOM_SUBPRODUCTO]&"-"&Asignacion_Cab[cPROFESION]&"-"&Asignacion_Cab[cRANGO_CAPITAL]&"-"&Asignacion_Cab[cRANGO_PRINCIPAL]&"-"&Asignacion_Cab[cSEXO]&"-"&Asignacion_Cab[cTIP_NEGOCIACION]&"-"&Asignacion_Cab[cZONA]&"-"&Asignacion_Cab[Estado]&"-"&Asignacion_Cab[PRIORIDAD]&"-"&Asignacion_Cab[FEC_FACT]
+		lineageTag: af1ae1c3-4458-4030-806b-948045cefa77
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cCALIFICACION
+		dataType: string
+		lineageTag: 48e61329-73b0-4896-a443-290ee798aea1
+		summarizeBy: none
+		sourceColumn: cCALIFICACION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cCAT_LABORAL
+		dataType: string
+		lineageTag: a90646c2-04d4-4b73-ba47-25c751211396
+		summarizeBy: none
+		sourceColumn: cCAT_LABORAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cZONA
+		dataType: string
+		lineageTag: b2b91542-b8ca-4395-83cd-e95e5e5e0ca4
+		summarizeBy: none
+		sourceColumn: cZONA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cEST_CIVIL
+		dataType: string
+		lineageTag: 27e374b4-2224-4db9-b18a-01261af4b232
+		summarizeBy: none
+		sourceColumn: cEST_CIVIL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_SUBPRODUCTO
+		dataType: string
+		lineageTag: eb134fd9-43f0-4c73-ae63-18b76263a4b0
+		summarizeBy: none
+		sourceColumn: cNOM_SUBPRODUCTO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPROFESION
+		dataType: string
+		lineageTag: 6ebda518-409f-458c-999c-1c5a01c40068
+		summarizeBy: none
+		sourceColumn: cPROFESION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cRANGO_CAPITAL
+		dataType: string
+		lineageTag: 104af3e8-543b-4a8b-8540-0f036228634d
+		summarizeBy: none
+		sourceColumn: cRANGO_CAPITAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cSEXO
+		dataType: string
+		lineageTag: 9f27bb1c-15f8-419f-9133-44368e0eeb88
+		summarizeBy: none
+		sourceColumn: cSEXO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_NEGOCIACION
+		dataType: string
+		lineageTag: 85f85074-fb8a-4f1b-b20b-c6c45d52fa65
+		summarizeBy: none
+		sourceColumn: cTIP_NEGOCIACION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cRANGO_PRINCIPAL
+		dataType: string
+		lineageTag: ff77f59b-ede3-4403-97d8-64fe101d2965
+		summarizeBy: none
+		sourceColumn: cRANGO_PRINCIPAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aab5ebf-3072-4138-bf4a-adc6eb82f619
+		summarizeBy: sum
+		sourceColumn: Estado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Asignacion = IF(ISBLANK(Asignacion_Cab[Estado]),"Nuevos","Reasignado")
+		lineageTag: 96325b7e-7ae4-4972-ba00-2180277f9036
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column PRIORIDAD
+		dataType: string
+		lineageTag: 6828edff-12f3-4a5d-b7ae-9dfdc56870e3
+		summarizeBy: none
+		sourceColumn: PRIORIDAD
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_FACT
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 6bd84e81-02f3-49c3-9f2c-3ae666524efa
+		summarizeBy: none
+		sourceColumn: FEC_FACT
+
+		variation Variación
+			isDefault
+			relationship: 8b782685-73c0-47fb-ab07-a6dd2313e13f
+			defaultHierarchy: LocalDateTable_da6704ea-4e56-4a36-a579-a2f28a211f77.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column DIA_FACT = DAY(Asignacion_Cab[FEC_FACT])
+		formatString: 0
+		lineageTag: fc3a9cca-4316-4de3-b86c-65273fa823f9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_CARTERA
+		dataType: string
+		lineageTag: ff7525bf-86ca-4741-a476-4c9b15ea6289
+		summarizeBy: none
+		sourceColumn: cTIP_CARTERA
+
+		annotation SummarizationSetBy = Automatic
+
+	column Puntuacion
+		dataType: string
+		lineageTag: b668563e-28ec-4065-8ffe-b90bd67c281d
+		summarizeBy: none
+		sourceColumn: Puntuacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rango_Edad
+		dataType: string
+		lineageTag: 5886aebf-4565-4a12-af7a-95e54daa925d
+		summarizeBy: none
+		sourceColumn: Rango_Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [CANT_DNI]#(lf)      ,[CANT_CTA]#(lf)      ,[Total_Capital]#(lf)      ,[Total_MIN_FACTURADO]#(lf)      ,[cPERIODO]#(lf)      ,[Puntuacion]#(lf)      ,[campaign_id]#(lf)      ,[cTRAMO]#(lf)      ,[cTIP_CARTERA]#(lf)      ,[cCALIFICACION]#(lf)      ,[cCAT_LABORAL]#(lf)      ,[cZONA]#(lf)      ,[cEST_CIVIL]#(lf)      ,[cNOM_SUBPRODUCTO]#(lf)      ,[cPROFESION]#(lf)      ,[cRANGO_CAPITAL]#(lf)      ,[cSEXO]#(lf)      ,[Rango_Edad]#(lf)      ,[cTIP_NEGOCIACION]#(lf)      ,[cRANGO_PRINCIPAL]#(lf)      ,[Estado]#(lf)      ,[PRIORIDAD]#(lf)      ,[FEC_FACT]#(lf)  FROM [dbo].[DA_V_PBI_ASIGNACION_CABECERA_CNC_TRAMOS]"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_FACT", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

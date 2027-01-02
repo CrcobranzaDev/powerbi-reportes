@@ -1,0 +1,61 @@
+relationship b3d57563-e7b8-9f1e-6b7b-157e2765612c
+	fromColumn: Asignacion_Det.ID_ASIGRESUMEN
+	toColumn: Asignacion_Cab.ID_ASIGRESUMEN
+
+relationship 3ccf180f-9b11-457b-87d6-712f5b03443c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pagos_Det.dFECHA_PAGO
+	toColumn: LocalDateTable_c1c3795f-c5b9-4a3f-b396-e8bf94e03885.Date
+
+relationship be48cf3b-f2f2-4e23-968d-f9489ccc915a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Det.call_date
+	toColumn: LocalDateTable_eae4d927-4dfe-4e44-9818-290445f3559e.Date
+
+relationship 47f9aa23-dad8-48ad-b871-dda6a744e3f8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Cab.FEC_GESTION
+	toColumn: LocalDateTable_cb82de25-bd58-40f3-9326-a601df53dbd5.Date
+
+relationship a476d78c-5af9-003d-73db-3029df4dc753
+	toCardinality: many
+	fromColumn: Fotogestion_Det.ID_ASIGESTION
+	toColumn: Asignacion_Det.ID_ASIGESTION
+
+relationship bb2b738c-9961-4615-bca4-0d3efd6dc1d8
+	fromColumn: Pagos_Det.ID_ASIGPAGOS
+	toColumn: Asignacion_Det.ID_ASIGPAGOS
+
+relationship f40cd735-6b9a-41c3-9585-9802559d1e00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ALCANCE.'FECHA PAGO'
+	toColumn: LocalDateTable_f7c363d8-a7dd-4ba4-bb5c-6839a02892b1.Date
+
+relationship 11e073c6-bbb0-cfc2-3b26-abb8cd72508c
+	fromColumn: ALCANCE.ID_ASIGALCANCE
+	toColumn: Asignacion_Det.ID_ASIGALCANCE
+
+relationship a5f28a9a-39d3-4a65-09e2-1de861aae590
+	toCardinality: many
+	fromColumn: Asignacion_Det.ID_ASIGMETAS
+	toColumn: METAS_ACTIVAS.ID_ASIGMETAS
+
+relationship 9cd87e04-a0bc-41f0-b153-4f3227f99ac9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Det.FEC_GESTION
+	toColumn: LocalDateTable_613144a0-c643-4999-a95d-59d529e55f09.Date
+
+relationship 292fe47a-f21d-82af-2cce-3fb840c82c7a
+	fromColumn: Fotogestion_Det.ID_FOTOGES
+	toColumn: Fotogestion_Cab.ID_FOTOGES
+
+relationship c03c6bd1-3196-4f78-9a5b-c8aa59077360
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.event_time
+	toColumn: LocalDateTable_93461c43-2c11-44ce-8495-cd42eb7a483a.Date
+
+relationship 31eae0d9-c728-4ea8-92ed-4ab2ca6463ce
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.FECHA
+	toColumn: LocalDateTable_f819047f-0309-4f3e-b583-bc4f4ddfbc3a.Date
+

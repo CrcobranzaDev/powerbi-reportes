@@ -1,0 +1,35 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Asignacion_Cab","Asignacion_Det","Fotogestion_Det","Fotogestion_Cab","Medidas","Efectividad_Detalle","FG_Seg_Ranking","Medidas_Rank","Asignacion_Cab_sin_cedente"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Asignacion_Cab
+ref table DateTableTemplate_1b3cccfa-970d-4a06-8521-c481fe85a24d
+ref table Asignacion_Det
+ref table Fotogestion_Det
+ref table LocalDateTable_15f0dcfe-94f3-4c3e-a193-2919b008f63e
+ref table Fotogestion_Cab
+ref table Medidas
+ref table LocalDateTable_106552e1-7e35-4c3b-b540-b690e4d76b0c
+ref table Calendario
+ref table Efectividad_Detalle
+ref table LocalDateTable_bb4958cc-29c6-439a-82c4-c2add73543f7
+ref table LocalDateTable_238cdb0a-7231-4515-bd5a-98c8a7b24a05
+ref table LocalDateTable_be7e56b6-0c7c-4b48-9253-a6f19f9cd614
+ref table FG_Seg_Ranking
+ref table LocalDateTable_beb601c1-88f7-48f3-a77b-0219a31f321d
+ref table Medidas_Rank
+ref table LocalDateTable_f17df7c2-4013-42b9-9e16-3cc516d7f259
+ref table Asignacion_Cab_sin_cedente
+
+ref cultureInfo es-ES
+

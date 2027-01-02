@@ -1,0 +1,101 @@
+table Medida_Asignacion
+	lineageTag: 64c5779f-a92e-4eb8-8d46-5ad9dc34d38b
+
+	measure Clientes_unicos = DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO])
+		formatString: #,0
+		lineageTag: 04681583-563b-40e5-ab9f-dc301025b8f1
+
+	measure %Part_Pagos = DIVIDE(CALCULATE(SUM(Pagos_Det[nMONTO_CONSIDERADO]),Pagos_Det[cPERIODO]),CALCULATE(AVERAGE(Pagos_Cab[RECUPERO]),Asignacion_Cab[cPERIODO]),0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d1228b78-3985-47c5-83d4-b24fea6146f1
+
+	measure Ticket_Pago_det = DIVIDE(SUM(Pagos_Det[nMONTO_CONSIDERADO]),SUM(Pagos_Det[nSTATUS]),0)
+		formatString: #,0
+		lineageTag: cda506cb-5351-49ba-a9e1-5328e76fde1c
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Cuentas_unicas = DISTINCTCOUNT(Asignacion_Det[cNUM_CUENTA])
+		formatString: #,0
+		lineageTag: 3eb8043b-922a-43d6-abbb-6e0e595cda0d
+
+	measure Importe_Capital = SUM(Asignacion_Det[nMON_CAPITAL])
+		formatString: #,0
+		lineageTag: 0d6e3fc4-5139-4d3b-9bba-3fbe563f302f
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Recupero = SUM(Pagos_Det[nMONTO_CONSIDERADO])
+		formatString: #,0
+		lineageTag: cad17e5e-2c27-4f06-9ae3-3c8ea52d8d24
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Eficiencia = DIVIDE([Recupero],Medida_Asignacion[Importe_Capital],BLANK())
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: f955f8af-3e2b-42e2-915c-835210441c8c
+
+	measure Cant_Pago = SUM(Pagos_Det[nSTATUS])
+		formatString: #,0
+		lineageTag: 896105e7-b3f0-4e04-9db5-a0ecdb80ebfa
+
+	measure Ticket_Pago = DIVIDE([Recupero],Medida_Asignacion[Cant_Pago],0)
+		formatString: #,0
+		lineageTag: 59ac14df-1714-43ae-aa8e-24fd7d1fe51d
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Ticket_Deuda_K = DIVIDE(Medida_Asignacion[Importe_Capital],[Clientes_unicos],0)
+		formatString: #,0
+		lineageTag: de24cbfb-587b-4421-ab93-fe75c2db81c1
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure %Meta = DIVIDE(SUM(Asignacion_Det[METAS_INDIVIDUAL_2]),SUM(Asignacion_Det[nMON_CAPITAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 92a59beb-f6bc-496a-a86f-749a0d7862a5
+
+	measure %Efic_Acum = DIVIDE([Pagos_Acum],SUM(Asignacion_Det[nMON_CAPITAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 7e8e9652-0c52-45ee-b4f1-64ea46b8438a
+
+	measure Act_Meta = CALCULATE(SUM(Asignacion_Det[METAS_INDIVIDUAL_2]),Asignacion_Det[cPERIODO]=FORMAT(TODAY(),"yyyymm"))
+		formatString: #,0
+		lineageTag: 34d6545a-83a9-4245-83b3-a1074d86b84b
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Medidor_Regular_Recu = [Act_Meta]*0.85
+		lineageTag: d751eb6f-cc63-43cd-b77c-1b2926ec10b4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Medidor_Malo_Recu = [Act_Meta]*0.25
+		lineageTag: fb8592b4-8970-43ee-b4d8-1cbe1f544cd2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Efectividad = DIVIDE([Recupero],SUM(Asignacion_Det[METAS_INDIVIDUAL_2]),BLANK())
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 32fb9909-fa2b-4d9b-b58f-f2ceb9c05514
+
+	measure Meta_Diario% = DIVIDE([Pagos_Diario],CALCULATE(SUM(Asignacion_Det[nMON_CAPITAL]),REMOVEFILTERS(Calendario)),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 5a9628e9-3a43-4c02-ad34-d399f6ca48d0
+
+	measure Meta_Acum% = DIVIDE([Pagos_Acum],CALCULATE(SUM(Asignacion_Det[nMON_CAPITAL]),REMOVEFILTERS(Calendario)),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 93e0462c-661e-482f-a65d-9af9786cb616
+
+	partition Medida_Asignacion = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

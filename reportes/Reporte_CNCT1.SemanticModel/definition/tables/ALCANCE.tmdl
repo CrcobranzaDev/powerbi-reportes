@@ -1,0 +1,310 @@
+table ALCANCE
+	lineageTag: 351bab1a-53ac-4d2a-9cae-3a6332374523
+
+	column SUPERVISOR
+		dataType: string
+		lineageTag: 117eaab5-5f2d-4761-a191-86e17f94293c
+		summarizeBy: none
+		sourceColumn: SUPERVISOR
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column NUM_CTA
+		dataType: string
+		lineageTag: 96a6d85a-2291-401d-9a66-2ce4bd62a9a8
+		summarizeBy: none
+		sourceColumn: NUM_CTA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ASIG_EMP_COB
+		dataType: string
+		lineageTag: 4a796220-59f3-4f3f-b170-a989a0854aa7
+		summarizeBy: none
+		sourceColumn: ASIG_EMP_COB
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO_ASIGNADO
+		dataType: string
+		lineageTag: 1bb895b7-22b2-425f-b4b2-c4d8a5501fd7
+		summarizeBy: none
+		sourceColumn: TRAMO_ASIGNADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_REPROG_MOROSOS
+		dataType: int64
+		formatString: 0
+		lineageTag: fabc3795-fc1f-4a42-947d-4db80b326dd5
+		summarizeBy: sum
+		sourceColumn: FLG_REPROG_MOROSOS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_REPROG_ESTE_MES
+		dataType: int64
+		formatString: 0
+		lineageTag: 1262649b-3ca6-408c-a297-d590b23f0591
+		summarizeBy: sum
+		sourceColumn: FLG_REPROG_ESTE_MES
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO_LMT
+		dataType: string
+		lineageTag: 2ddabc69-1c62-46e1-b5ba-581a3206b573
+		summarizeBy: none
+		sourceColumn: SEGMENTO_LMT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FLG_SOLICITA_REF
+		dataType: int64
+		formatString: 0
+		lineageTag: f0322b8e-91dd-4468-bb7f-1f3fc168b534
+		summarizeBy: sum
+		sourceColumn: FLG_SOLICITA_REF
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SALDO_TOTAL
+		dataType: double
+		lineageTag: 1a5f23f1-f689-46f9-9e9e-f23df39cadf3
+		summarizeBy: sum
+		sourceColumn: SALDO_TOTAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALDO_CAPITAL
+		dataType: double
+		lineageTag: 686654dc-050e-4121-8083-6a0171bf4dbc
+		summarizeBy: sum
+		sourceColumn: SALDO_CAPITAL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SALDO_FACTURADO_ANT
+		dataType: double
+		lineageTag: 757d3893-a640-40eb-87ac-72985a093d62
+		summarizeBy: sum
+		sourceColumn: SALDO_FACTURADO_ANT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DEUDA_CAMPAÑA
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f3f1c9a-b9a9-4fbb-a7ab-a688ca9fe51d
+		summarizeBy: sum
+		sourceColumn: DEUDA_CAMPAÑA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAG_MIN_FACTURADO
+		dataType: double
+		lineageTag: 7df4d752-04af-45c2-81c1-faf1e24fb4fc
+		summarizeBy: sum
+		sourceColumn: PAG_MIN_FACTURADO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column META_MTO_REC
+		dataType: double
+		lineageTag: ed8f3580-9670-4d11-af35-3850128388c3
+		summarizeBy: sum
+		sourceColumn: META_MTO_REC
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BONO_POR_REPROG
+		dataType: int64
+		formatString: 0
+		lineageTag: 64c92be3-8d32-44bc-91bc-4a5f3c41dca5
+		summarizeBy: sum
+		sourceColumn: BONO_POR_REPROG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column REC_ACOTADO_A_PAGO_MIN
+		dataType: double
+		lineageTag: d51904c3-518a-4061-9de6-2cc1b6f25e8c
+		summarizeBy: sum
+		sourceColumn: REC_ACOTADO_A_PAGO_MIN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PAGOS
+		dataType: double
+		lineageTag: 419b920b-bcac-4804-9cea-a655b564efec
+		summarizeBy: sum
+		sourceColumn: PAGOS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ALCANCE
+		dataType: double
+		lineageTag: 7dd4daf8-004b-4e50-90f7-2fdc54c4bbb0
+		summarizeBy: sum
+		sourceColumn: ALCANCE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FORMULA
+		dataType: string
+		lineageTag: 7e825285-add6-4987-bdab-7ce9aab95deb
+		summarizeBy: none
+		sourceColumn: FORMULA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_ORIG
+		dataType: int64
+		formatString: 0
+		lineageTag: 317f9ffd-158f-41b0-99ba-07158bb2c56c
+		summarizeBy: sum
+		sourceColumn: FEC_ORIG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA PAGO'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 2fbbfd73-561c-4b5f-a3d1-129ed3867051
+		summarizeBy: none
+		sourceColumn: FECHA PAGO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column PERIODO
+		dataType: string
+		lineageTag: 1f660251-6d59-4c7a-b924-bb769dde7f1f
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGALCANCE = ALCANCE[PERIODO]&"-"&ALCANCE[NUM_CTA]
+		lineageTag: 95825613-1da9-47ea-9823-3c15448d031a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avance_Recupero = ALCANCE[ALCANCE]
+		formatString: #,0
+		lineageTag: 77cb7f46-b507-4211-9fd4-58c5742f4bd2
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Cuenta_Innerjoin = LOOKUPVALUE(Asignacion_Det[cNUM_CUENTA],Asignacion_Det[ID_ASIGALCANCE],ALCANCE[ID_ASIGALCANCE])
+		lineageTag: a54b1f1b-e295-479a-9469-9b9fcbf65f37
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column VALIDAD_CUENTA = IF(ISBLANK(ALCANCE[Cuenta_Innerjoin]),0,1)
+		formatString: 0
+		lineageTag: f04be7ea-66b8-40b9-9528-7c0a8ffb744f
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column cantidad = 1
+		formatString: 0
+		lineageTag: 85d7a658-5bd9-4bda-b6bc-abc5a25e83bd
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ALCANCE = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\CNC-TRAMOS\AVANCE WILLY.xlsx"), null, true),
+				    ALCANCE_Sheet = Origen{[Item="ALCANCE",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(ALCANCE_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"SUPERVISOR", type text}, {"NUM_CTA", type text}, {"ASIG_EMP_COB", type text}, {"TRAMO_ASIGNADO", type text}, {"FLG_REPROG_MOROSOS", Int64.Type}, {"FLG_REPROG_ESTE_MES", Int64.Type}, {"SEGMENTO_LMT", type text}, {"FLG_SOLICITA_REF", Int64.Type}, {"SALDO_TOTAL", type number}, {"SALDO_CAPITAL", type number}, {"SALDO_FACTURADO_ANT", type number}, {"DEUDA_CAMPAÑA", Int64.Type}, {"PAG_MIN_FACTURADO", type number}, {"META_MTO_REC", type number}, {"BONO_POR_REPROG", Int64.Type}, {"REC_ACOTADO_A_PAGO_MIN", type number}, {"PAGOS", type number}, {"ALCANCE", type number}, {"FORMULA", type any}, {"FEC_ORIG", Int64.Type}, {"FECHA PAGO", type date}, {"PERIODO", type text}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

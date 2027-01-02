@@ -1,0 +1,100 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "ReportSection74335b92c90911e2c904",
+  "displayName": "Resumen",
+  "displayOption": "FitToPage",
+  "height": 1045,
+  "width": 2440,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'fondo-cr-new.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "fondo-cr-new5937854885211511.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "displayArea": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "308b2a02770207182521",
+      "target": "53df1be9de315138ceab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65b00f620cd588762220",
+      "target": "53df1be9de315138ceab",
+      "type": "NoFilter"
+    },
+    {
+      "source": "65b00f620cd588762220",
+      "target": "37ad67afe43498448b9d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "308b2a02770207182521",
+      "target": "37ad67afe43498448b9d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "82b3c54376bc6ec19403",
+      "target": "37ad67afe43498448b9d",
+      "type": "NoFilter"
+    },
+    {
+      "source": "37ad67afe43498448b9d",
+      "target": "65b00f620cd588762220",
+      "type": "DataFilter"
+    },
+    {
+      "source": "37ad67afe43498448b9d",
+      "target": "308b2a02770207182521",
+      "type": "DataFilter"
+    }
+  ]
+}

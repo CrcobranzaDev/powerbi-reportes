@@ -1,0 +1,287 @@
+table Asignacion_Det
+	lineageTag: 85fca20d-ec16-4485-910c-3d88dd2f0837
+
+	column cNUM_DOCUMENTO
+		dataType: string
+		lineageTag: 88e25e23-d1a3-4927-9144-9c5206f2268d
+		summarizeBy: none
+		sourceColumn: cNUM_DOCUMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNUM_CUENTA
+		dataType: string
+		lineageTag: 97ba264b-6c86-4b8c-8c17-68bff4cb49d7
+		summarizeBy: none
+		sourceColumn: cNUM_CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column cPERIODO
+		dataType: string
+		lineageTag: 873862e9-3498-4a4c-b05d-b94c7db1bd96
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLASF_RCC
+		dataType: string
+		lineageTag: 20e500df-e8a6-4fa7-9736-919e23c0e6ad
+		summarizeBy: none
+		sourceColumn: CLASF_RCC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sit_Laboral
+		dataType: string
+		lineageTag: eddf37a0-609d-41ad-a238-d332ab1db2d8
+		summarizeBy: none
+		sourceColumn: Sit_Laboral
+
+		annotation SummarizationSetBy = Automatic
+
+	column Zona
+		dataType: string
+		lineageTag: 3fb5d533-7c5b-487f-9cee-c583dd5aa143
+		summarizeBy: none
+		sourceColumn: Zona
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Civil
+		dataType: string
+		lineageTag: 0586645d-a44f-40b9-b59a-e9545c76eb54
+		summarizeBy: none
+		sourceColumn: Estado_Civil
+
+		annotation SummarizationSetBy = Automatic
+
+	column COD_ACCION
+		dataType: string
+		lineageTag: 78e5e87b-7fe9-4305-96d0-5fefb7cb1988
+		summarizeBy: none
+		sourceColumn: COD_ACCION
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tipo_Tarjeta
+		dataType: string
+		lineageTag: 9f5980a0-b17a-4e94-ab1b-e0b9049e7408
+		summarizeBy: none
+		sourceColumn: Tipo_Tarjeta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reclamo
+		dataType: string
+		lineageTag: aebd9930-46cb-4afe-b385-bb5225627d96
+		summarizeBy: none
+		sourceColumn: Reclamo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profesion
+		dataType: string
+		lineageTag: 45314ee0-691e-4133-8a1d-9c5fa2b72b4c
+		summarizeBy: none
+		sourceColumn: Profesion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sexo
+		dataType: string
+		lineageTag: 18361758-4421-41c6-ab5b-5e148496fe5f
+		summarizeBy: none
+		sourceColumn: Sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cartera
+		dataType: string
+		lineageTag: fe60e7b7-4752-4375-9e35-bc5a912d9d3d
+		summarizeBy: none
+		sourceColumn: Cartera
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Reclamo
+		dataType: string
+		lineageTag: b86bd78d-b403-4069-92a5-6ff5fedf6bc7
+		summarizeBy: none
+		sourceColumn: Estado_Reclamo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tramo_Mora
+		dataType: string
+		lineageTag: ee958313-bec1-4f6d-9111-163a2d9b44d2
+		summarizeBy: none
+		sourceColumn: Tramo_Mora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fec_Facturacion
+		dataType: int64
+		formatString: 0
+		lineageTag: f6afc8ab-94ba-434b-9265-82ccc7a29234
+		summarizeBy: sum
+		sourceColumn: Fec_Facturacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Saldo_Capital
+		dataType: double
+		lineageTag: dbda3fcf-3613-4827-bf8e-b5dcf9363ce7
+		summarizeBy: sum
+		sourceColumn: Saldo_Capital
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RANGO_CAPITAL
+		dataType: string
+		lineageTag: 735026b4-bff6-4cdf-ba85-2793e61d19c1
+		summarizeBy: none
+		sourceColumn: RANGO_CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+	column SAL_TOT_RCC
+		dataType: double
+		lineageTag: e8d40f48-af24-48b6-9c27-ec23fe844e36
+		summarizeBy: sum
+		sourceColumn: SAL_TOT_RCC
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PAG_MIN_FACTURADO
+		dataType: double
+		lineageTag: 0874a6fc-f958-4ac7-be14-f4c0dfdc57d6
+		summarizeBy: sum
+		sourceColumn: PAG_MIN_FACTURADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RANGO_MIN_FACTURADO
+		dataType: string
+		lineageTag: 61a898b1-e846-4aee-ae9e-768b3e6159df
+		summarizeBy: none
+		sourceColumn: RANGO_MIN_FACTURADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: int64
+		formatString: 0
+		lineageTag: cea18a71-baac-4690-b4e3-97f822ae265f
+		summarizeBy: sum
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column M_PDP
+		dataType: int64
+		formatString: 0
+		lineageTag: c516da47-e7c6-42a0-a754-e70b387aa21a
+		summarizeBy: sum
+		sourceColumn: M_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column RECUPERO
+		dataType: double
+		lineageTag: 6dcdeefe-4e85-4873-bc9e-1c4089ac4040
+		summarizeBy: sum
+		sourceColumn: RECUPERO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGRESUMEN = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[Puntuacion]&"-"&Asignacion_Det[Tramo_Mora]&"-"&Asignacion_Det[Cartera]&"-"&Asignacion_Det[CLASF_RCC]&"-"&Asignacion_Det[COD_ACCION]&"-"&Asignacion_Det[Estado_Civil]&"-"&Asignacion_Det[Rango_Edad]&"-"&Asignacion_Det[Fec_Facturacion]&"-"&Asignacion_Det[RANGO_CAPITAL]&"-"&Asignacion_Det[RANGO_MIN_FACTURADO]&"-"&Asignacion_Det[Reclamo]&"-"&Asignacion_Det[Sexo]&"-"&Asignacion_Det[Sit_Laboral]&"-"&Asignacion_Det[Tipo_Tarjeta]&"-"&Asignacion_Det[Zona]&"-"&Asignacion_Det[Estado]
+		lineageTag: dded174c-064e-4323-afe6-0af26693813e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGESTION = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_DOCUMENTO]
+		lineageTag: eed73645-8ebe-43f3-97b9-f81de258eb49
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGPAGOS = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_CUENTA]
+		lineageTag: 1f7250a5-ff3b-45be-9f08-75181bb62f6b
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado_Asignacion = IF(ISBLANK(Asignacion_Det[Estado]),"Nuevos","Reasignado")
+		lineageTag: 78033ff4-1c41-4bba-84af-ea73ecbac572
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGALCANCE = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[cNUM_CUENTA]
+		lineageTag: d38c7150-f246-4c30-9ef1-e86cbd29f6d5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_ASIGMETAS = Asignacion_Det[cPERIODO]&"-"&Asignacion_Det[Tramo_Mora]
+		lineageTag: 7e654d94-f7c3-4c09-a316-3f511e590746
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column META_INNERJOIN = LOOKUPVALUE(METAS_ACTIVAS[PORCENTAJE],METAS_ACTIVAS[ID_ASIGMETAS],Asignacion_Det[ID_ASIGMETAS])
+		lineageTag: 36a46562-062a-438f-a776-9f587866894b
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column METAS_INDIVIDUAL = Asignacion_Det[PAG_MIN_FACTURADO]*Asignacion_Det[META_INNERJOIN]
+		formatString: #,0
+		lineageTag: 6bbecbda-e3da-47ca-9fef-90597356b75f
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	column Puntuacion
+		dataType: string
+		lineageTag: dd605268-1fa4-4402-a747-7d97f8ebbed6
+		summarizeBy: none
+		sourceColumn: Puntuacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Rango_Edad
+		dataType: string
+		lineageTag: 267fa814-3e17-4c31-87f0-3d822dc4ba81
+		summarizeBy: none
+		sourceColumn: Rango_Edad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Det = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [cNUM_DOCUMENTO]#(lf)      ,[cNUM_CUENTA]#(lf)      ,[cPERIODO]#(lf)      ,[Puntuacion]#(lf)      ,[CLASF_RCC]#(lf)      ,[Sit_Laboral]#(lf)      ,[Zona]#(lf)      ,[Estado_Civil]#(lf)      ,[COD_ACCION]#(lf)      ,[Tipo_Tarjeta]#(lf)      ,[Reclamo]#(lf)      ,[Profesion]#(lf)      ,[Sexo]#(lf)      ,[Rango_Edad]#(lf)      ,[Cartera]#(lf)      ,[Estado_Reclamo]#(lf)      ,[Tramo_Mora]#(lf)      ,[Fec_Facturacion]#(lf)      ,[Saldo_Capital]#(lf)      ,[RANGO_CAPITAL]#(lf)      ,[SAL_TOT_RCC]#(lf)      ,[PAG_MIN_FACTURADO]#(lf)      ,[RANGO_MIN_FACTURADO]#(lf)      ,[Estado]#(lf)      ,[M_PDP]#(lf)      ,[RECUPERO]#(lf)  FROM [dbo].[DA_V_ACT_PBI_ASIGNACION_DET_CNCT0]"])
+				in
+				    Origen
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

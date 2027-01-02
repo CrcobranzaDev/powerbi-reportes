@@ -1,0 +1,139 @@
+table Medidas_Asignacion
+	lineageTag: a84ad67a-46cc-4a52-86da-775cc53bdcef
+
+	measure Clientes_Unicos = DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO])
+		formatString: 0
+		lineageTag: b8773305-d195-4349-8259-114bfaab395f
+
+		changedProperty = IsHidden
+
+	measure Cuentas_Unicas = SUM(Asignacion_Cab[CANT_CTA])
+		formatString: #,0
+		lineageTag: 7ad5175f-c649-4b0f-b524-5ad6d8b6bc54
+
+		changedProperty = IsHidden
+
+	measure Imp_Capital = SUM(Asignacion_Cab[Total_Capital])
+		formatString: #,0
+		lineageTag: df3cc877-8d98-43c2-8875-080bd1b20253
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Imp_Principal = SUM(Asignacion_Det[Importe_Principal])
+		formatString: #,0
+		lineageTag: 20c9ac17-d577-4276-9847-2f3c3cb87b0f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Recupero = SUM(Pagos_Det[nMONTO_CONSIDERADO])
+		formatString: #,0
+		lineageTag: 2cbeae1e-d68e-4e50-b9dc-69ada177fdc4
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Pagos_Acum = CALCULATE(SUM(Pagos_Det[nMONTO_CONSIDERADO]),FILTER(ALL(Pagos_Det),Pagos_Det[dFECHA_PAGO]<=MAX(Pagos_Det[dFECHA_PAGO]) && MONTH(Pagos_Det[dFECHA_PAGO])=MONTH(MAX(Pagos_Det[dFECHA_PAGO]))))
+		formatString: #,0
+		lineageTag: 1359ba34-35b2-4978-be3a-809fd8947114
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Avance_Pago_Acum = CALCULATE(SUM(ALCANCE[ALCANCE]),FILTER(ALL(ALCANCE),ALCANCE[FECHA PAGO]<=MAX(ALCANCE[FECHA PAGO]) && MONTH(ALCANCE[FECHA PAGO])=MONTH(MAX(ALCANCE[FECHA PAGO]))))
+		formatString: #,0.00
+		lineageTag: 0373fc45-9ca4-4f20-846b-eb3ca95be64a
+
+		changedProperty = IsHidden
+
+	measure Ticket_Deuda_K = DIVIDE([Imp_Capital],[Clientes_Unicos],0)
+		formatString: #,0
+		lineageTag: fdac4a76-3748-4471-8f86-f54caf3aea7f
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Cant_Pago = SUM(Pagos_Det[nSTATUS])
+		formatString: #,0
+		lineageTag: feeeaba6-083a-4b0a-b247-7e37c3e99a2a
+
+		changedProperty = IsHidden
+
+	measure Ticket_Pago = DIVIDE([Recupero],Medidas_Asignacion[Cant_Pago],0)
+		formatString: #,0
+		lineageTag: d51d0fe9-7735-45ee-b2ae-e7ff18e88d3d
+
+		changedProperty = IsHidden
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure Eficiencia = DIVIDE(SUM(ALCANCE[ALCANCE]),Medidas_Asignacion[Imp_Principal],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 63cc2317-b48c-4938-93db-00836986f4f3
+
+		changedProperty = IsHidden
+
+	measure Nuevos_Clientes = CALCULATE(DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO]),Asignacion_Det[cPERIODO],Asignacion_Det[Estado_Asignacion]="Nuevos")
+		formatString: #,0
+		lineageTag: f1e0fe98-b90c-4d4e-bf4f-92caf7c686fa
+
+		changedProperty = IsHidden
+
+	measure Antiguos_Clientes = CALCULATE(DISTINCTCOUNT(Asignacion_Det[cNUM_DOCUMENTO]),Asignacion_Det[cPERIODO],Asignacion_Det[Estado_Asignacion]="Reasignado")
+		formatString: #,0
+		lineageTag: a3735142-3184-4f51-b218-24ebd3927610
+
+		changedProperty = IsHidden
+
+	measure %Efec_PDP = DIVIDE([T_CPDP],[T_PDP],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 76eadb02-b21f-4f18-b13f-dff32fb4c227
+
+		changedProperty = IsHidden
+
+	measure KPI_%Part_clt_new = DIVIDE(Medidas_Asignacion[Nuevos_Clientes],Medidas_Asignacion[Clientes_unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 780b8c16-e8b3-47ef-8109-08e4cd282f9d
+
+		changedProperty = IsHidden
+
+	measure KPI_%Part_clt_old = DIVIDE(Medidas_Asignacion[Antiguos_Clientes],Medidas_Asignacion[Clientes_unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 225fcf1b-c28f-4d7a-a4cb-b531524d5025
+
+		changedProperty = IsHidden
+
+	measure Cant_Pago_Acum = CALCULATE(SUM(Pagos_Det[nSTATUS]),FILTER(ALL(Pagos_Det),Pagos_Det[dFECHA_PAGO]<=MAX(Pagos_Det[dFECHA_PAGO]) && MONTH(Pagos_Det[dFECHA_PAGO])=MONTH(MAX(Pagos_Det[dFECHA_PAGO]))))
+		formatString: #,0
+		lineageTag: 389ddd5c-d4f3-4874-9f22-95fbb6f58eaa
+
+	measure Efectividad = DIVIDE(SUM(ALCANCE[ALCANCE]),SUM(Asignacion_Det[METAS_INDIVIDUAL]),0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 82ccdbcc-225d-40a7-954b-408680c3ca40
+
+	measure Ticket_Pago_Min_Fact = DIVIDE([Imp_Principal],[Clientes_Unicos],0)
+		formatString: #,0
+		lineageTag: 3f46ddaa-1ecf-45bc-aa2c-3cb895953611
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	partition Medidas_Asignacion = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

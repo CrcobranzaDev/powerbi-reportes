@@ -1,0 +1,69 @@
+table METAS_ACTIVAS
+	lineageTag: fbcd9663-cd86-4a17-8934-3283f7a7a994
+
+	column PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e8e0563-e188-498f-adb5-33fd4e3296e5
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAIGN_ID
+		dataType: string
+		lineageTag: 6e6d0acc-2042-468e-8708-9b9f42ceff6d
+		summarizeBy: none
+		sourceColumn: CAMPAIGN_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMO
+		dataType: string
+		lineageTag: aa77c079-185d-45f2-abdc-655a0060d5f4
+		summarizeBy: none
+		sourceColumn: TRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MONTO_META
+		dataType: double
+		lineageTag: 96a7f04c-26c3-4246-a124-a981513f9297
+		summarizeBy: none
+		sourceColumn: MONTO_META
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PORCENTAJE
+		dataType: double
+		lineageTag: 001af300-154b-46bb-9cbc-9a5d215aead0
+		summarizeBy: none
+		sourceColumn: PORCENTAJE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ID_ASIGMETAS = METAS_ACTIVAS[PERIODO]&"-"&METAS_ACTIVAS[TRAMO]
+		lineageTag: ca402832-0d72-454d-8f74-5da9ec0cb826
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition METAS_ACTIVAS = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\CNC-FLUJOS\METAS_ACTIVAS_CNCFLUJOS.xlsx"), null, true),
+				    METAS_ACTIVAS_Sheet = Origen{[Item="METAS_ACTIVAS",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(METAS_ACTIVAS_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAIGN_ID", type text}, {"TRAMO", type text}, {"MONTO_META", type number}, {"PORCENTAJE", type number}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

@@ -1,0 +1,75 @@
+table Fotogestion_Cab
+	lineageTag: 070ad83a-6aa3-4c97-b910-d1ad4a45d0e0
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 94d7ca6a-ff4c-487a-9092-e0ad9bc6b2f6
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 46346cf2-3d28-449e-8cbf-f976a7856e2b
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		variation Variación
+			isDefault
+			relationship: c2088d19-bf89-4d89-a0a7-eb69a6d12ebf
+			defaultHierarchy: LocalDateTable_e17a2215-8aa2-4e79-8041-91ff2914678d.'Jerarquía de fechas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column conteo
+		dataType: int64
+		formatString: 0
+		lineageTag: 363f0106-cb2b-4407-ae0d-1c6923ca14ad
+		summarizeBy: sum
+		sourceColumn: conteo
+
+		annotation SummarizationSetBy = Automatic
+
+	column PERIODO
+		dataType: string
+		lineageTag: 8ef25e19-da95-4d09-bf21-d4d78ab1e8a3
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia = DAY(Fotogestion_Cab[FEC_GESTION])
+		formatString: 0
+		lineageTag: 3554985b-4f11-49a7-820b-7e7bca6fe601
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPANIA
+		dataType: string
+		lineageTag: c4b4cd52-fb41-48f7-8542-83af8724f42e
+		summarizeBy: none
+		sourceColumn: CAMPANIA
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="SELECT [RowNum]#(lf)      ,[FEC_GESTION]#(lf)      ,[conteo]#(lf)      ,[PERIODO]#(lf)      ,[CAMPANIA]#(lf)  FROM [dbo].[JV_V_PBI_FOTOGESTION_CAB_BFBCAST1]#(lf) "]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

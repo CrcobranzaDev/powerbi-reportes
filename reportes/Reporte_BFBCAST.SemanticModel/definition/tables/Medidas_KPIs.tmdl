@@ -1,0 +1,95 @@
+table Medidas_KPIs
+	lineageTag: 57aa103b-14ff-458b-986a-f3a197e3594d
+
+	measure Cob_TGest = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[TGESTION]=1)
+		formatString: #,0
+		lineageTag: 084f32c8-0855-4278-af58-146ba237806d
+
+	measure %Cob_T = DIVIDE([Cob_TGest],[Clientes_unicos],0)
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 90584edc-2b1f-48d7-9977-81e5f99dcfbe
+
+	measure CD = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[CD]=1)
+		formatString: #,0
+		lineageTag: a48a4a52-fbbb-4f07-8809-39e24df7070a
+
+	measure %_CD = DIVIDE([CD],[Clientes_unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: b87ef08a-e063-4b62-b276-4a1a866d7777
+
+	measure PDP = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[PDP]=1)
+		formatString: #,0
+		lineageTag: 0511cc35-16c0-49bd-9bc9-93794de13ef4
+
+	measure %_Tasa = DIVIDE([PDP],[CD],0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: d313cd39-ce65-42d6-b064-07cdaf33df86
+
+	measure CDP = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[Marca_CDP]=1,FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION])&&YEAR(Fotogestion_Det[FEC_GESTION])=YEAR(MAX(Fotogestion_Det[FEC_GESTION]))&&MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 235a0c69-1449-40aa-b39f-fef29ac76726
+
+	measure %_CDP = DIVIDE([CDP],[TPDP_Acum],0)
+		formatString: #,0.00\ %;-#,0.00\ %;#,0.00\ %
+		lineageTag: 0e6f3810-aded-4415-8aec-4b704906db3c
+
+	measure Gest_T = CALCULATE(SUM(Fotogestion_Det[TGESTION]),Asignacion_Det[cPERIODO])
+		formatString: #,0
+		lineageTag: bccfff71-4976-4a7e-92cd-5678786b5451
+
+	measure Inten_T = DIVIDE([Gest_T],[Cob_TGest],0)
+		formatString: #,0.0
+		lineageTag: a5ad9fb4-6ec2-479d-aa0d-f8efd9ddaf38
+
+	measure Cob_HGest = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[TGESTHUMAN]=1)
+		formatString: #,0
+		lineageTag: 06177499-7050-461b-a65e-99a4e46613d3
+
+	measure %Cob_H = DIVIDE([Cob_HGest],[Clientes_unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: ba55d1e9-2265-436f-81b3-c79ea83c25e0
+
+	measure CTC = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[PERIODO],Fotogestion_Det[CONTACTABILIDAD]=1)
+		formatString: #,0
+		lineageTag: b0a62fa3-5827-4f87-aeb1-914b95279ed9
+
+	measure %_CTC = DIVIDE([CTC],[Clientes_unicos],0)
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		lineageTag: 665bbb83-7534-4518-aba0-e77d0c9b906d
+
+	measure Gest_H = CALCULATE(SUM(Fotogestion_Det[TGESTHUMAN]),Asignacion_Det[cPERIODO])
+		formatString: #,0
+		lineageTag: a41125d3-e39e-4c4e-be1b-aedc929905aa
+
+	measure Inten_H = DIVIDE([Gest_H],[Cob_HGest],0)
+		formatString: #,0.0
+		lineageTag: dcb3b98d-37c6-4d36-a4e3-a2bbd437a17d
+
+	measure Gest_CD = CALCULATE(SUM(Fotogestion_Det[TGESTION]),Fotogestion_Det[PERIODO],Fotogestion_Det[CD]=1)
+		formatString: #,0
+		lineageTag: 6e786eba-5966-47df-9658-c3772280e5dd
+
+	measure Int_CD = DIVIDE([Gest_CD],[CD],0)
+		formatString: #,0.0
+		lineageTag: c5f84abb-ca4e-4d37-b1d3-3a38543078be
+
+	measure T_CDP = CALCULATE(DISTINCTCOUNT(Fotogestion_Det[DNI]),Fotogestion_Det[Marca_CDP]=1,FILTER(ALL(Fotogestion_Det),Fotogestion_Det[FEC_GESTION]<=MAX(Fotogestion_Det[FEC_GESTION])&&YEAR(Fotogestion_Det[FEC_GESTION])=YEAR(MAX(Fotogestion_Det[FEC_GESTION]))&&MONTH(Fotogestion_Det[FEC_GESTION])=MONTH(MAX(Fotogestion_Det[FEC_GESTION]))))
+		formatString: #,0
+		lineageTag: 9db908c5-5e23-4308-b0da-16aab151e86a
+
+	measure %EFEC_PDP = DIVIDE([T_CDP],[PDP],0)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		lineageTag: de8363b3-7a90-4335-861e-4f972138de43
+
+	partition Medidas_KPIs = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

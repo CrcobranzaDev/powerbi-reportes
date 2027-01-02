@@ -1,0 +1,55 @@
+relationship 90ca2f7f-fd5c-4240-9050-74f7677105d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Det.call_date
+	toColumn: LocalDateTable_bfdab2cf-e5d7-4e21-bf11-d36d6b36e25d.Date
+
+relationship b5479d26-48e8-46a3-8e38-41d4cd78200a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fotogestion_Cab.FEC_GESTION
+	toColumn: LocalDateTable_6963cf8f-7f93-42a2-8319-42ebb6a4ad81.Date
+
+relationship c8c7c692-2db1-40f3-8527-fec2cc94e6a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Pagos_Det.dFECHA_PAGO
+	toColumn: LocalDateTable_8ac2dcf5-9cee-41e4-81e6-bf9818d36ecd.Date
+
+relationship 77585da5-eb70-b366-efb8-64ba05217625
+	fromColumn: Asignacion_Det.ID_ASIGRESUMEN
+	toColumn: Asignacion_Cab.ID_ASIGRESUMEN
+
+relationship 54e8d384-c6c2-f9cf-f2e4-6309e1795823
+	toCardinality: many
+	fromColumn: Fotogestion_Det.ID_ASIGESTION
+	toColumn: Asignacion_Det.ID_ASIGESTION
+
+relationship 4dc3ec9c-c6c5-c557-0a87-1b06a6b17580
+	fromColumn: Fotogestion_Det.FEC_GESTION
+	toColumn: Fotogestion_Cab.FEC_GESTION
+
+relationship ff6f7369-6d58-c90b-69e2-f823cbcdde91
+	fromColumn: Pagos_Det.ID_ASIGPAGOS
+	toColumn: Asignacion_Det.ID_ASIGPAGOS
+
+relationship c97dfa87-5b5f-4c7a-91d3-773988c535ca
+	joinOnDateBehavior: datePartOnly
+	fromColumn: ALCANCE.'FECHA PAGO'
+	toColumn: LocalDateTable_dcd7178c-a61f-4e38-ab0e-f10265091886.Date
+
+relationship d4c1d238-360f-7120-371f-e734037bb0e5
+	fromColumn: ALCANCE.ID_ASIGALCANCE
+	toColumn: Asignacion_Det.ID_ASIGALCANCE
+
+relationship 477c9b53-9712-3a96-02ba-b60a044637ad
+	fromColumn: Asignacion_Det.ID_ASIGMETAS
+	toColumn: METAS_ACTIVAS.ID_ASIGMETAS
+
+relationship afe51a8b-d3bb-47df-83aa-fbee17446ff9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.event_time
+	toColumn: LocalDateTable_927d358b-13bc-4417-8e17-ba446528863d.Date
+
+relationship b7e996f2-6823-4cb5-9a02-8ae0340928ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Tiempos_Det.FECHA
+	toColumn: LocalDateTable_b7874392-f757-4889-a44a-a116591bed4f.Date
+

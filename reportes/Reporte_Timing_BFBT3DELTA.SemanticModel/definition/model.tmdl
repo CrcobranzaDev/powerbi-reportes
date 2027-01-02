@@ -1,0 +1,28 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+/// Errores en las consultas cargadas en 02/01/2027 09:49:06 a. m..
+queryGroup 'Errores en las consultas: 02/01/2027 09:49:06 a  m'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation PBI_QueryOrder = ["Asignacion_Cab","Asignacion_Det","Fotogestion_Det","Fotogestion_Cab","Medidas","Efectividad_Detalle","Errores en Efectividad_Detalle"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Asignacion_Cab
+ref table Asignacion_Det
+ref table Fotogestion_Det
+ref table Fotogestion_Cab
+ref table Medidas
+ref table Efectividad_Detalle
+
+ref cultureInfo es-ES
+

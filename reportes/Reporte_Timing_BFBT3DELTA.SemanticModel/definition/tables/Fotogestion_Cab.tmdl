@@ -1,0 +1,68 @@
+table Fotogestion_Cab
+	lineageTag: 36eb0098-9d01-4df6-ab93-c07cef6b20dc
+
+	column RowNum
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c60e835-f831-4864-b3a2-fc2bf686fff3
+		summarizeBy: sum
+		sourceColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column FEC_GESTION
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9f7a170e-60bf-4e9b-b1c3-08cc74c1d30b
+		summarizeBy: none
+		sourceColumn: FEC_GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column PERIODO
+		dataType: string
+		lineageTag: 0317b2c8-5fe3-4937-867f-f4019c361fd9
+		summarizeBy: none
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana = FORMAT(Fotogestion_Cab[FEC_GESTION],"dddd")
+		lineageTag: a3f99813-dac1-4086-b4ac-5c6d28aa9f1c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIA_TEXT = FORMAT(Fotogestion_Cab[RowNum],"00")
+		lineageTag: b56799db-54f1-413c-aa2f-33f77a186090
+		summarizeBy: none
+		sortByColumn: RowNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column ULT_CALL_DATE
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 21feebaf-cdf4-49aa-a7ca-2abdfde64e27
+		summarizeBy: none
+		sourceColumn: ULT_CALL_DATE
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fotogestion_Cab-72c192b5-aa86-4a05-a271-bbdfc1ec9493 = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_TIMING_FGC_BFB_T3DELTA"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"FEC_GESTION", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

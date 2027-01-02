@@ -1,0 +1,113 @@
+table Asignacion_Cab
+	lineageTag: ae5f2f34-0d1c-46e4-b9bb-4fac932eb250
+
+	column cPERIODO
+		dataType: string
+		lineageTag: c6ddd32e-9a93-4ec8-8034-866bedcecf19
+		summarizeBy: none
+		sourceColumn: cPERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO
+		dataType: string
+		lineageTag: 02cb3e58-5cca-4e08-bc38-2dee85193bb5
+		summarizeBy: none
+		sourceColumn: cTRAMO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_PRODUCTO
+		dataType: string
+		lineageTag: ef033e65-7db1-4f91-809d-83c10d99c0b1
+		summarizeBy: none
+		sourceColumn: cTIP_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column RG_CAP
+		dataType: string
+		lineageTag: ed534f4d-2e6a-4ecd-a28c-0afd7e599dec
+		summarizeBy: none
+		sourceColumn: RG_CAP
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_asig_cabdet = Asignacion_Cab[cPERIODO]&"-"&Asignacion_Cab[cTRAMO]&"-"&Asignacion_Cab[cTIP_PRODUCTO]&"-"&Asignacion_Cab[RG_CAP]&"-"&Asignacion_Cab[cNOM_CODIGO]&"-"&Asignacion_Cab[cNOM_PRODUCTO]&"-"&Asignacion_Cab[VENCIMIENTO]&"-"&Asignacion_Cab[cTIP_RIESGO]
+		lineageTag: 7f8187d0-14fe-4c50-a571-c1da35cbc097
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_PRODUCTO
+		dataType: string
+		lineageTag: 68f0d3ad-7dad-4cac-b6cf-d255d9f31bfa
+		summarizeBy: none
+		sourceColumn: cNOM_PRODUCTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column cNOM_CODIGO
+		dataType: string
+		lineageTag: 037b239b-36b7-4345-a137-282e8338bdb7
+		summarizeBy: none
+		sourceColumn: cNOM_CODIGO
+
+		annotation SummarizationSetBy = Automatic
+
+	column VENCIMIENTO
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c6dd199d-86a8-4aaf-be9c-577875afca9b
+		summarizeBy: none
+		sourceColumn: VENCIMIENTO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column VENC1 =
+			
+			VAR DIA_VENC = IF(Asignacion_Cab[VENCIMIENTO] <= DATE(1900, 1, 1), 0, DAY(Asignacion_Cab[VENCIMIENTO]))
+			RETURN
+			"VCTO-"&DIA_VENC
+		lineageTag: 8a65873b-b024-4d98-8a64-1772d22d5945
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cEST_CIVIL
+		dataType: string
+		lineageTag: 2ee370b4-2d5b-4a1c-94f1-0ebb747853c3
+		summarizeBy: none
+		sourceColumn: cEST_CIVIL
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTRAMO_MAYUS = UPPER(Asignacion_Cab[cTRAMO])
+		lineageTag: d99c9420-ad4f-4913-aa23-e1ae491a1760
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column cTIP_RIESGO
+		dataType: string
+		lineageTag: dc890721-0000-4935-97c2-5b07939efd92
+		summarizeBy: none
+		sourceColumn: cTIP_RIESGO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Asignacion_Cab-84aa43a0-4c14-450d-bc88-ca146e4df90e = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database("192.168.1.15", "BD_CR_MAESTRA", [Query="EXEC dbo.SP_PBI_ASIG_CAB_BFB_T3DELTA"]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"VENCIMIENTO", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

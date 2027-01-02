@@ -1,0 +1,13 @@
+relationship deb40b91-fd36-4b61-8fa3-829c38f8a401
+	fromColumn: Asignacion_Det.id_asig_cabdet
+	toColumn: Asignacion_Cab.id_asig_cabdet
+
+relationship 9527a9cb-4e73-4817-af7b-004edf11ba76
+	fromColumn: Fotogestion_Det.FEC_GESTION
+	toColumn: Fotogestion_Cab.FEC_GESTION
+
+relationship 51823855-df03-8dec-b828-6925b8390349
+	toCardinality: many
+	fromColumn: Fotogestion_Det.id_asig_fotogest
+	toColumn: Asignacion_Det.id_asig_fotogest
+

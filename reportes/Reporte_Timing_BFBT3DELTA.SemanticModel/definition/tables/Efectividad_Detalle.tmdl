@@ -1,0 +1,227 @@
+table Efectividad_Detalle
+	lineageTag: cb3703f5-9e8c-4b38-9d00-60e3d396b86d
+
+	column PERIODO
+		dataType: int64
+		formatString: 0
+		lineageTag: 87207439-acd9-4b7f-9672-4c26bbfdbed5
+		summarizeBy: sum
+		sourceColumn: PERIODO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAMPAÑA
+		dataType: string
+		lineageTag: cbac8e7c-f2d7-48a4-be9f-319e2451df8d
+		summarizeBy: none
+		sourceColumn: CAMPAÑA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'NUM. DE CUENTA'
+		dataType: string
+		lineageTag: 9d3c0df0-9764-41f9-a659-89105596cb2d
+		summarizeBy: none
+		sourceColumn: NUM. DE CUENTA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DNI
+		dataType: string
+		lineageTag: 00dbcab3-7dfb-4c23-b68f-ade3124c1b36
+		summarizeBy: none
+		sourceColumn: DNI
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA DE GESTION'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 4b00d9f9-7d94-434d-92e9-beebd6a24dfc
+		summarizeBy: none
+		sourceColumn: FECHA DE GESTION
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column GESTOR
+		dataType: string
+		lineageTag: b6e9027e-142d-4566-8713-bb715128c75d
+		summarizeBy: none
+		sourceColumn: GESTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column CLIENTE
+		dataType: string
+		lineageTag: ee6cf594-65ec-48aa-bb69-fd2997e8f8e7
+		summarizeBy: none
+		sourceColumn: CLIENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'MONTO PDP'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41eb2e9b-6fbd-4778-84d0-e0336ac603ea
+		summarizeBy: sum
+		sourceColumn: MONTO PDP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA_PDP
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 0cf02e91-9d0c-46b2-9de5-3ef703fb3bff
+		summarizeBy: none
+		sourceColumn: FECHA_PDP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column TELEFONO
+		dataType: string
+		lineageTag: aaa22d3c-d40f-460b-920c-bef6a5137330
+		summarizeBy: none
+		sourceColumn: TELEFONO
+
+		annotation SummarizationSetBy = Automatic
+
+	column CEDENTE
+		dataType: string
+		lineageTag: 4062dc0a-4481-47d9-8acf-b80e7f476597
+		summarizeBy: none
+		sourceColumn: CEDENTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column TRAMOS
+		dataType: string
+		lineageTag: 070ffee1-6ace-4689-bb76-5b1c65e7078f
+		summarizeBy: none
+		sourceColumn: TRAMOS
+
+		annotation SummarizationSetBy = Automatic
+
+	column CAPITAL
+		dataType: double
+		lineageTag: dd059410-9064-4951-a509-e9d93bc09c5e
+		summarizeBy: sum
+		sourceColumn: CAPITAL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIA_TRABAJO
+		dataType: int64
+		formatString: 0
+		lineageTag: b8e991b4-9b3c-4e4e-89ea-800e7c392c22
+		summarizeBy: sum
+		sourceColumn: DIA_TRABAJO
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'DIA SEMANA'
+		dataType: string
+		lineageTag: 3f52e2c2-726f-446c-8995-c6d942c8fcc8
+		summarizeBy: none
+		sourceColumn: DIA SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FECHA PAGO'
+		dataType: dateTime
+		formatString: dd/mm/yyyy
+		lineageTag: 9b172a03-c018-4727-8a78-8475165043ce
+		summarizeBy: none
+		sourceColumn: FECHA PAGO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column CAPITAL_CONTENIDO = IF(ISBLANK(Efectividad_Detalle[FECHA PAGO]),0,Efectividad_Detalle[CAPITAL])
+		lineageTag: d6d2d7ec-e1ed-477c-8eb6-91a00ab5853c
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DIA_TEXT = FORMAT(Efectividad_Detalle[FECHA_PDP],"DD")
+		lineageTag: 9a71f703-e1b0-4df7-85fd-8d123739cfb5
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Periodo_3M_Mayo = ```
+			
+			VAR PeriodoNum = VALUE(Efectividad_Detalle[PERIODO])         
+			VAR PeriodoActual =
+			    YEAR(TODAY()) * 100 + MONTH(TODAY())                      
+			VAR PeriodoMin =
+			    YEAR(EDATE(TODAY(), -2)) * 100 + MONTH(EDATE(TODAY(), -2)) 
+			RETURN
+			IF(
+			    PeriodoNum >= PeriodoMin
+			        && PeriodoNum <= PeriodoActual
+			        || PeriodoNum = 202505,
+			    Efectividad_Detalle[PERIODO],
+			    BLANK()
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 6e1bd6b5-e443-4b15-83dc-d1153aaf35fa
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column SEGMENTO
+		dataType: string
+		lineageTag: 6c9f6b85-dddc-4125-a526-59decf3ffeb2
+		summarizeBy: none
+		sourceColumn: SEGMENTO
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column18
+		dataType: string
+		lineageTag: 0e329174-e2e0-4ce9-a96d-27d16ad4d80c
+		summarizeBy: none
+		sourceColumn: Column18
+
+		annotation SummarizationSetBy = Automatic
+
+	column Column19
+		dataType: string
+		lineageTag: 2155e52b-1fdf-4008-942e-afda3021e872
+		summarizeBy: none
+		sourceColumn: Column19
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Efectividad_Detalle = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents("\\192.168.1.9\supervisores\05.REPOSITORIO PBI\BFB-DELTA\EFECTIVIDAD_FALABELLA_DELTA.xlsx"), null, true),
+				    Hoja1_Sheet = Origen{[Item="Hoja1",Kind="Sheet"]}[Data],
+				    #"Encabezados promovidos" = Table.PromoteHeaders(Hoja1_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Encabezados promovidos",{{"PERIODO", Int64.Type}, {"CAMPAÑA", type text}, {"NUM. DE CUENTA", type text}, {"DNI", type text}, {"FECHA DE GESTION", type date}, {"GESTOR", type text}, {"CLIENTE", type text}, {"MONTO PDP", Int64.Type}, {"FECHA_PDP", type date}, {"TELEFONO", type text}, {"CEDENTE", type text}, {"TRAMOS", type text}, {"CAPITAL", type number}, {"DIA_TRABAJO", Int64.Type}, {"FECHA PAGO", type date}})
+				in
+				    #"Tipo cambiado"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

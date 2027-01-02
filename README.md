@@ -1,123 +1,106 @@
-# Piloto: despliegue de Power BI desde GitHub (BFBT1)
+# Reportes Power BI: despliegue automático desde GitHub
 
-Al hacer `git push` a `main` con cambios en un reporte, una GitHub Action publica el reporte en el área de trabajo de Power BI (Premium) con un service principal, sin abrir Desktop ni publicar a mano.
+Cada `git push` a `main` valida los reportes que cambiaron y, si están bien, los publica en el área de trabajo **CR Cobranzas** de Power BI (Premium). No hace falta abrir el servicio ni publicar a mano desde Desktop.
 
 ## Qué se despliega y qué no
 
-| Elemento | Push a main | Manual (Actions → Run workflow) |
+| Elemento | En cada push | Manual (Actions → Run workflow) |
 |---|---|---|
-| Reporte (`*.Report`: páginas, visuales, marcadores) | Sí, automático | Sí |
-| Modelo (`*.SemanticModel`: tablas, medidas, M) | **No** | Solo con la opción `Report,SemanticModel` |
+| Reporte (`*.Report`: páginas, visuales, marcadores) | Sí, solo los que cambiaron | Sí, los que se indiquen o `todos` |
+| Modelo (`*.SemanticModel`: tablas, medidas, Power Query) | **No** | Solo con la opción `Report,SemanticModel` |
 
-El modelo de BFBT1 usa **actualización incremental** (RangeStart/RangeEnd en Asignacion_Cab_SP, Asignacion_Det_SP, Fotogestion_General_SP y Pagos_General_SP). Si se reemplaza el modelo, se pueden perder las particiones y habría que recargar todo el histórico. Hasta probarlo en el área de prueba, los cambios de modelo se publican como hoy, desde Desktop.
+Los modelos **no** se despliegan porque usan **actualización incremental** (RangeStart/RangeEnd): reemplazar el modelo puede borrar las particiones y obligar a recargar todo el histórico. Los cambios de modelo se siguen publicando desde Desktop. La actualización programada, el gateway y los datos del servicio no se tocan.
 
-## Estructura
+## Estructura del repositorio
 
 ```
-PILOTO_GIT_BFBT1/
-├── .github/workflows/deploy-pbi.yml   la Action
-├── deploy/cambios.py                  decide qué reportes cambiaron en el push
-├── deploy/validar.py                  revisa que los reportes no estén rotos
-├── deploy/deploy.py                   publica solo esos reportes con fabric-cicd
-├── deploy/notificar.py                envía el correo con el resultado
-├── deploy/requirements.txt
+powerbi-reportes/
+├── .github/workflows/deploy-pbi.yml   la Action (Validar → Desplegar)
+├── deploy/
+│   ├── cambios.py                     decide qué reportes cambiaron en el push
+│   ├── validar.py                     revisa que los reportes no estén rotos
+│   ├── deploy.py                      publica esos reportes con fabric-cicd
+│   └── requirements.txt
 ├── reportes/
-│   ├── Reporte_BFBT1.Report/          (lo genera Desktop al guardar como .pbip)
-│   ├── Reporte_BFBT1.SemanticModel/
-│   └── Reporte_BFBT1.pbip
+│   ├── Reporte_BFBT1.Report/          reporte (PBIR)
+│   ├── Reporte_BFBT1.SemanticModel/   modelo (TMDL)
+│   ├── Reporte_BFBT1.pbip             el archivo que se abre en Desktop
+│   └── ...                            un trío de estos por reporte
 └── .gitignore                         excluye datos (cache.abf) y .pbix
 ```
 
-## Paso 1. Administrador (una sola vez)
-
-1. **portal.azure.com → Microsoft Entra ID → Registros de aplicaciones → Nuevo registro** (ej. `github-deploy-pbi`).
-   - Anotar el **Id. de aplicación (cliente)** y el **Id. de directorio (inquilino)**.
-   - **Certificados y secretos → Nuevo secreto de cliente** → copiar el **Valor** (solo se muestra una vez).
-   - Crear un **grupo de seguridad** (ej. `SG-PowerBI-Deploy`) y agregar la aplicación como miembro.
-2. **app.powerbi.com → Configuración → Portal de administración → Configuración de inquilinos**:
-   - "Las entidades de servicio pueden usar las API de Fabric" → habilitado para el grupo `SG-PowerBI-Deploy`.
-3. **Portal de administración → Configuración de capacidad** → la capacidad Premium → **Punto de conexión XMLA: Lectura y escritura** (para desplegar el modelo más adelante).
-4. **Gateway**: en *Administrar conexiones y puertas de enlace*, agregar la aplicación como usuario de las conexiones de BFBT1:
-   - SQL Server `192.168.1.15` / `BD_CR_MAESTRA`
-   - Carpeta compartida `\\192.168.1.9\supervisores\...` (Excel de METAS)
-
-## Paso 2. Área de trabajo: CR Cobranzas (producción)
-
-1. En **CR Cobranzas → Administrar acceso** → agregar la aplicación `github-deploy-pbi` como **Miembro**.
-2. WORKSPACE_ID = GUID de la URL: `https://app.powerbi.com/groups/<WORKSPACE_ID>/...`
-3. **Antes del primer despliegue**: descargar el reporte actual `Reporte_BFBT1` desde el servicio (Archivo → Descargar este archivo) como respaldo.
-4. Desde el primer push, el repo es la fuente oficial de BFBT1: no volver a publicar BFBT1 desde un .pbix antiguo.
-
-## Paso 3. Convertir BFBT1 a PBIP
-
-1. En Desktop: **Archivo → Opciones → Características en versión preliminar**, revisar que estén activas (si aparecen):
-   - "Guardar como proyecto de Power BI (.pbip)"
-   - "Almacenar el modelo semántico con formato TMDL"
-   - "Almacenar reportes con formato PBIR"
-2. Abrir `D:\BI\V6\Term_Parciales\Reporte_BFBT1_FINAL.pbix`.
-3. **Archivo → Guardar como** → tipo **Proyecto de Power BI (*.pbip)** → carpeta `D:\PBI EN CURSO\PILOTO_GIT_BFBT1\reportes\` → nombre **`Reporte_BFBT1`**.
-   (El .pbix original no cambia.)
-4. El modelo `Reporte_BFBT1` ya existe en CR Cobranzas (con su gateway y actualización programada), así que no hay que publicarlo.
-   La Action busca el modelo y el reporte **por nombre** (`Reporte_BFBT1`): si se renombra en el servicio o en el PBIP, hay que cambiar ambos.
-
-## Paso 4. Repositorio en GitHub
-
-1. Crear un repositorio **privado** en GitHub (sin README).
-2. **Settings → Secrets and variables → Actions → New repository secret**, uno por cada uno:
-   `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `WORKSPACE_ID`
-3. En la carpeta del piloto:
-   ```
-   git init -b main
-   git add .
-   git commit -m "Piloto BFBT1 en PBIP"
-   git remote add origin https://github.com/<usuario>/<repo>.git
-   git push -u origin main
-   ```
-4. Ver el resultado en la pestaña **Actions** del repositorio.
-
-## Uso diario
-
-1. Abrir `reportes\Reporte_BFBT1.pbip` en Desktop, hacer cambios y guardar (Ctrl+S).
-2. `git add .` → `git commit -m "qué cambió"` → `git push`.
-3. La Action publica el reporte en uno o dos minutos. Los datos no se tocan.
-
-## Cómo funciona la Action (3 pasos)
+## Cómo funciona la Action
 
 | Paso | Qué hace |
 |---|---|
-| **Validar** | Detecta qué carpetas `*.Report` cambiaron en el push y las revisa: que no se suban datos (`cache.abf`, `.pbix`), que ningún JSON esté dañado y que ningún visual, página o filtro use tablas, columnas o medidas que no existan en el modelo. Si hay errores, **no se despliega nada**. Los campos inexistentes en marcadores salen solo como aviso. |
-| **Desplegar** | Publica **solo los reportes que cambiaron**. Si el push no cambió ningún reporte (solo README, scripts o el modelo), no publica nada. |
-| **Notificar por correo** | Envía el resultado (desplegado, falló la validación con la lista de errores, o falló el despliegue) con el enlace a la ejecución. Si no cambió ningún reporte, no envía nada. |
+| **Validar** | 1. Detecta qué carpetas `*.Report` cambiaron respecto al push anterior.<br>2. Revisa que no se suban datos (`cache.abf`, `.pbix`, `localSettings.json`).<br>3. Revisa que ningún archivo JSON esté dañado y que el reporte apunte a su modelo.<br>4. Revisa que ningún visual, página o filtro use tablas, columnas o medidas que no existan en el modelo.<br>Si hay errores, **no se despliega nada**. Los campos inexistentes en marcadores salen solo como aviso. |
+| **Desplegar** | Publica **solo los reportes que cambiaron**, en el mismo lugar (mismo ID, enlace, permisos y aplicación). Si el push no cambió ningún reporte (solo README, scripts o modelo), se omite. |
 
-**Despliegue manual** (por ejemplo, para republicar todo): Actions → Desplegar reportes Power BI → Run workflow → escribir los nombres separados por coma, o `todos`.
+El resultado y los errores se ven en la pestaña **Actions**: al abrir una ejecución, el resumen muestra los reportes desplegados y, si falló la validación, la página y el visual con el problema. Si una ejecución falla, GitHub envía un correo a la cuenta que hizo el push.
+
+## Uso diario
+
+1. Abrir `reportes\<Reporte>.pbip` en Desktop, hacer los cambios y guardar (Ctrl+S).
+2. En la terminal (Git Bash), desde la carpeta del repositorio:
+   ```bash
+   git add .
+   git commit -m "qué cambió"
+   git push
+   ```
+3. Revisar en **Actions** que termine en verde (1 a 2 minutos).
 
 ## Agregar un reporte nuevo
 
-1. En Desktop: Archivo → Guardar como → `.pbip` → carpeta `reportes\`, con **el mismo nombre que tiene en CR Cobranzas**.
-2. Verificar que el modelo de ese reporte ya esté publicado en CR Cobranzas con ese nombre.
-3. `git add .` → `git commit` → `git push`. Solo se valida y despliega ese reporte.
+1. Abrir el `.pbix` en Desktop → **Archivo → Guardar como** → tipo **Proyecto de Power BI (*.pbip)** → carpeta `reportes\`, con **el mismo nombre que tiene en CR Cobranzas** (la Action busca el reporte y su modelo por nombre).
+2. Confirmar que el modelo de ese reporte ya está publicado en CR Cobranzas con ese nombre.
+3. Cerrar Desktop y revisar con `git status` que no aparezcan `cache.abf` ni `.pbix`.
+4. `git add .` → `git commit -m "Agrega <Reporte>"` → `git push`. Solo se valida y despliega ese reporte.
 
-## Configurar el correo (una sola vez)
+Si en Desktop no aparece el tipo `.pbip`: **Archivo → Opciones → Características en versión preliminar** → activar "Guardar como proyecto de Power BI", "Almacenar el modelo semántico con formato TMDL" y "Almacenar reportes con formato PBIR".
 
-La Action envía el correo desde una cuenta de Gmail con una **contraseña de aplicación** (no la contraseña normal):
+## Despliegue manual
 
-1. En la cuenta de Gmail que enviará los correos: **Cuenta de Google → Seguridad → Verificación en 2 pasos** (debe estar activa).
-2. **Cuenta de Google → Seguridad → Contraseñas de aplicaciones** → crear una llamada `github-powerbi` → copiar las 16 letras.
-3. En GitHub, **Settings → Secrets and variables → Actions**, crear:
+**Actions → Desplegar reportes Power BI → Run workflow**:
+- **Reportes**: nombres separados por coma (ej. `Reporte_BFBT1,Reporte_SANT`) o `todos`.
+- **Qué desplegar**: `Report` (normal). `Report,SemanticModel` solo para modelos **sin** actualización incremental y después de probarlo.
 
-| Secret | Valor |
+Sirve para republicar sin hacer cambios, o después de modificar los scripts de `deploy/`.
+
+## Configuración (ya realizada)
+
+Referencia por si hay que rehacerla o revisarla:
+
+| Dónde | Qué está configurado |
 |---|---|
-| `SMTP_USUARIO` | El correo de Gmail que envía (ej. la cuenta de la empresa) |
-| `SMTP_CLAVE` | La contraseña de aplicación de 16 letras (sin espacios) |
-| `CORREO_DESTINO` | Quién recibe; varios separados por coma |
+| Microsoft Entra ID → Registros de aplicaciones | Aplicación **`github-deploy-pbi`** con un secreto de cliente (vence a los 12 meses) |
+| Power BI → Portal de administración → Configuración de inquilinos | "Las entidades de servicio pueden llamar a las API públicas de Fabric": habilitado |
+| Power BI → CR Cobranzas → Administrar acceso | `github-deploy-pbi` como **Miembro** |
+| GitHub → Settings → Secrets and variables → Actions | `AZURE_TENANT_ID`, `AZURE_CLIENT_ID`, `AZURE_CLIENT_SECRET`, `WORKSPACE_ID` |
+| GitHub → Settings → Collaborators | Cuentas con permiso para hacer push |
 
-Opcionales, solo si se usa otro servidor distinto de Gmail: `SMTP_SERVIDOR` (por defecto `smtp.gmail.com`) y `SMTP_PUERTO` (por defecto `587`).
-Mientras no existan estos secrets, la Action funciona igual y solo muestra un aviso de que no envió correo.
+### Renovar el secreto (cada 12 meses)
 
-## Advertencias
+1. Entra ID → Registros de aplicaciones → `github-deploy-pbi` → **Certificados y secretos → Nuevo secreto de cliente**.
+2. Copiar la columna **Valor** (no el "Id. de secreto").
+3. GitHub → Settings → Secrets → `AZURE_CLIENT_SECRET` → **Update** → pegar.
+4. Borrar el secreto antiguo en Entra.
 
-- **El secreto** solo va en GitHub Secrets. Nunca en el código, en un commit ni en un chat. Tiene vencimiento: renovarlo antes de que expire o la Action fallará.
-- **No se suben datos**: `.gitignore` excluye `cache.abf` y los `.pbix`. Antes del primer commit, revisar con `git status` que no aparezcan.
-- **No se borra nada**: el script solo publica y actualiza; no elimina elementos del área de trabajo.
-- **Desplegar el modelo** (`Report,SemanticModel`): probarlo solo en el área de prueba y revisar después si se mantienen las particiones incrementales y la conexión al gateway.
-- Si algún día se cambia el nombre del reporte o del modelo, en el servicio se creará uno nuevo con el nombre nuevo.
+## Solución de problemas
+
+| Error en Actions | Causa | Solución |
+|---|---|---|
+| Validar: `la medida/columna ... no existe` | Un visual usa un campo que se borró o renombró en el modelo | Corregir el visual en Desktop o restaurar el campo |
+| Validar: `Archivo de datos en el repositorio` | Se subió `cache.abf`, un `.pbix` o `localSettings.json` | `git rm --cached <archivo>` y volver a hacer push |
+| Validar: `no existen en reportes/` | Nombre mal escrito en el despliegue manual | Usar el nombre exacto de la carpeta sin `.Report` |
+| Desplegar: `AADSTS7000215` / `invalid client secret` | Secreto vencido o mal copiado | Renovar el secreto (ver arriba) |
+| Desplegar: `401` / `403` / `Unauthorized` | La aplicación perdió acceso al área de trabajo o la opción del portal se desactivó | Revisar la tabla de configuración |
+| `Permission ... denied` al hacer push | La cuenta de GitHub no es colaboradora del repositorio | Agregarla en Settings → Collaborators |
+
+## Reglas
+
+- **El repositorio es la fuente oficial** de los reportes que están en él. No publicar esos reportes desde un `.pbix` antiguo: se pisarían los cambios.
+- **No subir datos**: el `.gitignore` excluye `cache.abf` y `.pbix`; revisar `git status` antes de cada commit.
+- **Los secretos** solo van en GitHub Secrets. Nunca en archivos, commits ni chats.
+- **No se borra nada**: los scripts solo publican y actualizan; un reporte quitado del repositorio sigue en el servicio.
+- **Renombrar** un reporte o modelo en el servicio o en el PBIP crea uno nuevo; si se hace, cambiar ambos al mismo nombre.
+- **Respaldo**: antes de un cambio grande, descargar el reporte desde el servicio (Archivo → Descargar este archivo).

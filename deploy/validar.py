@@ -227,10 +227,6 @@ def main():
                 f.write(f"- ❌ {e}\n")
             for a in avisos[:50]:
                 f.write(f"- ⚠️ {a}\n")
-    salida = os.environ.get("GITHUB_OUTPUT")
-    if salida:
-        with open(salida, "a", encoding="utf-8") as f:
-            f.write("errores<<FIN_ERRORES\n" + "\n".join(errores[:40]) + "\nFIN_ERRORES\n")
 
     print(f"Resultado: {len(errores)} errores, {len(avisos)} avisos en {len(reportes)} reporte(s)")
     sys.exit(1 if errores else 0)

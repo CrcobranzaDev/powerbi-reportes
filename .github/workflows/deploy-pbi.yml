@@ -36,7 +36,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       reportes: ${{ steps.cambios.outputs.reportes }}
-      errores: ${{ steps.validar.outputs.errores }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -56,7 +55,6 @@ jobs:
           ENTRADA: ${{ github.event.inputs.reportes }}
 
       - name: Validar que los reportes no estén rotos
-        id: validar
         if: steps.cambios.outputs.reportes != ''
         run: python deploy/validar.py
         env:
@@ -86,30 +84,3 @@ jobs:
           WORKSPACE_ID: ${{ secrets.WORKSPACE_ID }}
           REPORTES: ${{ needs.validar.outputs.reportes }}
           ITEM_TYPES: ${{ github.event.inputs.tipos || 'Report' }}
-
-  notificar:
-    name: Notificar por correo
-    needs: [validar, desplegar]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          sparse-checkout: deploy
-
-      - name: Enviar correo
-        run: python3 deploy/notificar.py
-        env:
-          RES_VALIDAR: ${{ needs.validar.result }}
-          RES_DESPLEGAR: ${{ needs.desplegar.result }}
-          REPORTES: ${{ needs.validar.outputs.reportes }}
-          ERRORES_VALIDACION: ${{ needs.validar.outputs.errores }}
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
-          AUTOR: ${{ github.actor }}
-          SHA: ${{ github.sha }}
-          URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          SMTP_SERVIDOR: ${{ secrets.SMTP_SERVIDOR }}
-          SMTP_PUERTO: ${{ secrets.SMTP_PUERTO }}
-          SMTP_USUARIO: ${{ secrets.SMTP_USUARIO }}
-          SMTP_CLAVE: ${{ secrets.SMTP_CLAVE }}
-          CORREO_DESTINO: ${{ secrets.CORREO_DESTINO }}
